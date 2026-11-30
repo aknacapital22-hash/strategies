@@ -13,20 +13,20 @@
    "start": "2022-11-25"
   },
   "metrics": {
-   "cagr": 37.28,
+   "cagr": 38.09,
    "maxDd": -37.74,
-   "vol": 26.75,
-   "sharpe": 1.1
+   "vol": 26.72,
+   "sharpe": 1.13
   },
-  "benchmarkCagr": 8.19,
-  "publishedCagr": 39.71,
-  "turnoverPerYear": 2264.0,
+  "benchmarkCagr": 8.99,
+  "publishedCagr": 37.28,
+  "turnoverPerYear": 2277.0,
   "calendar": {
    "2022": 2.5,
    "2023": 79.2,
    "2024": 87.3,
    "2025": -21.2,
-   "2026": 30.8
+   "2026": 34.7
   },
   "monthly": [
    {
@@ -267,7 +267,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": -1.24
+    "r": 1.73
    }
   ],
   "curve": [
@@ -1109,7 +1109,11 @@
    ],
    [
     "2026-11-29",
-    354.55
+    358.94
+   ],
+   [
+    "2026-12-06",
+    365.21
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -1118,101 +1122,101 @@
     "symbol": "CUPID",
     "weight": 6.67,
     "sector": "Fast Moving Consumer Goods",
-    "price": 362.15
+    "price": 419.95
    },
    {
     "symbol": "SHREEJISPG",
     "weight": 6.67,
     "sector": "Services",
-    "price": 910.0
+    "price": 922.55
    },
    {
     "symbol": "PVRINOX",
     "weight": 6.67,
     "sector": "Media Entertainment & Publication",
-    "price": 1699.7
+    "price": 1645.1
    },
    {
     "symbol": "SGMART",
     "weight": 6.67,
     "sector": "Metals & Mining",
-    "price": 1036.8
+    "price": 882.15
    },
    {
     "symbol": "SIGMAADV",
     "weight": 6.67,
     "sector": "Capital Goods",
-    "price": 939.4
+    "price": 974.9
    },
    {
     "symbol": "SUNTV",
     "weight": 6.67,
     "sector": "Media Entertainment & Publication",
-    "price": 678.8
+    "price": 642.95
    },
    {
     "symbol": "SOUTHBANK",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 58.87
+    "price": 57.97
    },
    {
     "symbol": "MBAPL",
     "weight": 6.67,
     "sector": "Chemicals",
-    "price": 192.2
+    "price": 192.46
    },
    {
     "symbol": "IGIL",
     "weight": 6.67,
     "sector": "Services",
-    "price": 431.1
+    "price": 470.9
    },
    {
     "symbol": "THELEELA",
     "weight": 6.67,
     "sector": "Consumer Services",
-    "price": 686.35
+    "price": 709.85
    },
    {
     "symbol": "SANSERA",
     "weight": 6.67,
     "sector": "Automobile and Auto Components",
-    "price": 4619.3
+    "price": 4871.1
    },
    {
     "symbol": "SKYGOLD",
     "weight": 6.67,
     "sector": "Consumer Durables",
-    "price": 819.45
+    "price": 872.4
    },
    {
     "symbol": "SAREGAMA",
     "weight": 6.67,
     "sector": "Media Entertainment & Publication",
-    "price": 657.6
+    "price": 604.4
    },
    {
     "symbol": "PNB",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 149.75
+    "price": 149.5
    },
    {
     "symbol": "LAURUSLABS",
     "weight": 6.67,
     "sector": "Healthcare",
-    "price": 2370.7
+    "price": 2573.7
    }
   ],
   "publishedLatestDate": "2026-11-09",
   "overlapWithPublishedLatest": 0.3,
-  "rebalances": 104,
+  "rebalances": 105,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "IGIL",
      "PNB",
@@ -1376,7 +1380,155 @@
    "everyWeeks": 2,
    "lastSignal": "2026-11-23",
    "next": "2026-12-07"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "IGIL",
+     "PNB",
+     "SANSERA",
+     "SAREGAMA",
+     "SGMART",
+     "SOUTHBANK",
+     "SUNTV"
+    ],
+    "out": [
+     "DIACABS",
+     "LOTUSDEV",
+     "PCJEWELLER",
+     "SHILPAMED",
+     "STLTECH",
+     "WELCORP",
+     "WELSPUNLIV"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "MBAPL",
+     "PVRINOX",
+     "THELEELA"
+    ],
+    "out": [
+     "CYIENT",
+     "E2E",
+     "HFCL"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "CYIENT",
+     "E2E",
+     "LAURUSLABS",
+     "LOTUSDEV",
+     "PCJEWELLER",
+     "SKYGOLD"
+    ],
+    "out": [
+     "EMIL",
+     "ENTERO",
+     "FINCABLES",
+     "QPOWER",
+     "TDPOWERSYS",
+     "UNIMECH"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "FINCABLES",
+     "HFCL",
+     "QPOWER",
+     "SHREEJISPG",
+     "TDPOWERSYS",
+     "WELSPUNLIV"
+    ],
+    "out": [
+     "AVALON",
+     "LAURUSLABS",
+     "MARKSANS",
+     "PAISALO",
+     "PAYTM",
+     "REDINGTON"
+    ]
+   },
+   {
+    "signal": "2026-09-28",
+    "status": "done",
+    "in": [
+     "AVALON",
+     "EMIL",
+     "LAURUSLABS",
+     "MARKSANS",
+     "PAISALO",
+     "PAYTM",
+     "REDINGTON",
+     "UNIMECH"
+    ],
+    "out": [
+     "ATHERENERG",
+     "BLUESTONE",
+     "E2E",
+     "HAPPYFORGE",
+     "HFCL",
+     "KALYANKJIL",
+     "MANYAVAR",
+     "MBAPL"
+    ]
+   },
+   {
+    "signal": "2026-09-14",
+    "status": "done",
+    "in": [
+     "BLUESTONE",
+     "ENTERO",
+     "MANYAVAR"
+    ],
+    "out": [
+     "EMIL",
+     "QUESS",
+     "SKYGOLD"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "ATHERENERG",
+     "QUESS"
+    ],
+    "out": [
+     "AEGISLOG",
+     "LAURUSLABS"
+    ]
+   },
+   {
+    "signal": "2026-08-17",
+    "status": "done",
+    "in": [
+     "EMIL",
+     "HAPPYFORGE",
+     "LAURUSLABS",
+     "SHILPAMED",
+     "SKYGOLD",
+     "WELCORP"
+    ],
+    "out": [
+     "ASTRAMICRO",
+     "CARTRADE",
+     "CEMPRO",
+     "PAISALO",
+     "QUESS",
+     "THANGAMAYL"
+    ]
+   }
+  ]
  },
  "midcap-smallcap": {
   "config": {
@@ -1392,21 +1544,21 @@
    "start": "2021-11-19"
   },
   "metrics": {
-   "cagr": 43.28,
+   "cagr": 43.66,
    "maxDd": -37.89,
-   "vol": 26.85,
-   "sharpe": 1.26
+   "vol": 26.83,
+   "sharpe": 1.27
   },
-  "benchmarkCagr": 7.79,
-  "publishedCagr": 43.06,
-  "turnoverPerYear": 2163.0,
+  "benchmarkCagr": 8.43,
+  "publishedCagr": 43.28,
+  "turnoverPerYear": 2174.0,
   "calendar": {
    "2021": 20.0,
    "2022": 36.4,
    "2023": 86.0,
    "2024": 101.0,
    "2025": -21.2,
-   "2026": 25.3
+   "2026": 27.9
   },
   "monthly": [
    {
@@ -1707,7 +1859,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": 0.51
+    "r": 2.55
    }
   ],
   "curve": [
@@ -2757,7 +2909,11 @@
    ],
    [
     "2026-11-29",
-    604.33
+    605.8
+   ],
+   [
+    "2026-12-06",
+    616.62
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -2766,101 +2922,101 @@
     "symbol": "CUPID",
     "weight": 6.67,
     "sector": "Fast Moving Consumer Goods",
-    "price": 362.15
+    "price": 419.95
    },
    {
     "symbol": "SHREEJISPG",
     "weight": 6.67,
     "sector": "Services",
-    "price": 910.0
+    "price": 922.55
    },
    {
     "symbol": "PVRINOX",
     "weight": 6.67,
     "sector": "Media Entertainment & Publication",
-    "price": 1699.7
+    "price": 1645.1
    },
    {
     "symbol": "SGMART",
     "weight": 6.67,
     "sector": "Metals & Mining",
-    "price": 1036.8
+    "price": 882.15
    },
    {
     "symbol": "SIGMAADV",
     "weight": 6.67,
     "sector": "Capital Goods",
-    "price": 939.4
+    "price": 974.9
    },
    {
     "symbol": "SUNTV",
     "weight": 6.67,
     "sector": "Media Entertainment & Publication",
-    "price": 678.8
+    "price": 642.95
    },
    {
     "symbol": "SOUTHBANK",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 58.87
+    "price": 57.97
    },
    {
     "symbol": "MBAPL",
     "weight": 6.67,
     "sector": "Chemicals",
-    "price": 192.2
+    "price": 192.46
    },
    {
     "symbol": "IGIL",
     "weight": 6.67,
     "sector": "Services",
-    "price": 431.1
+    "price": 470.9
    },
    {
     "symbol": "THELEELA",
     "weight": 6.67,
     "sector": "Consumer Services",
-    "price": 686.35
+    "price": 709.85
    },
    {
     "symbol": "SKYGOLD",
     "weight": 6.67,
     "sector": "Consumer Durables",
-    "price": 819.45
+    "price": 872.4
    },
    {
     "symbol": "SAREGAMA",
     "weight": 6.67,
     "sector": "Media Entertainment & Publication",
-    "price": 657.6
+    "price": 604.4
    },
    {
     "symbol": "PNB",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 149.75
+    "price": 149.5
    },
    {
     "symbol": "TANLA",
     "weight": 6.67,
     "sector": "Information Technology",
-    "price": 680.5
+    "price": 616.7
    },
    {
     "symbol": "ATHERENERG",
     "weight": 6.67,
     "sector": "Automobile and Auto Components",
-    "price": 1979.2
+    "price": 2002.8
    }
   ],
   "publishedLatestDate": "2026-11-09",
   "overlapWithPublishedLatest": 0.12,
-  "rebalances": 130,
+  "rebalances": 131,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "IGIL",
      "PNB",
@@ -3032,7 +3188,163 @@
    "everyWeeks": 2,
    "lastSignal": "2026-11-23",
    "next": "2026-12-07"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "IGIL",
+     "PNB",
+     "SAREGAMA",
+     "SGMART",
+     "SOUTHBANK",
+     "SUNTV",
+     "TANLA"
+    ],
+    "out": [
+     "DIACABS",
+     "LOTUSDEV",
+     "PCJEWELLER",
+     "SHILPAMED",
+     "SONACOMS",
+     "STLTECH",
+     "WELSPUNLIV"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "ATHERENERG",
+     "MBAPL",
+     "PVRINOX",
+     "SONACOMS"
+    ],
+    "out": [
+     "CYIENT",
+     "E2E",
+     "HFCL",
+     "WELENT"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "CYIENT",
+     "E2E",
+     "PCJEWELLER",
+     "SKYGOLD",
+     "THELEELA",
+     "WELENT"
+    ],
+    "out": [
+     "EMIL",
+     "ENTERO",
+     "FINCABLES",
+     "QPOWER",
+     "TDPOWERSYS",
+     "UNIMECH"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "FINCABLES",
+     "HFCL",
+     "LOTUSDEV",
+     "QPOWER",
+     "SHREEJISPG",
+     "TDPOWERSYS",
+     "WELSPUNLIV"
+    ],
+    "out": [
+     "AEGISLOG",
+     "MARKSANS",
+     "PAISALO",
+     "PAYTM",
+     "QUESS",
+     "RBA",
+     "REDINGTON"
+    ]
+   },
+   {
+    "signal": "2026-09-28",
+    "status": "done",
+    "in": [
+     "AEGISLOG",
+     "EMIL",
+     "MARKSANS",
+     "PAISALO",
+     "PAYTM",
+     "QUESS",
+     "RBA",
+     "REDINGTON",
+     "UNIMECH"
+    ],
+    "out": [
+     "ATHERENERG",
+     "BLUESTONE",
+     "E2E",
+     "HFCL",
+     "KALYANKJIL",
+     "LAURUSLABS",
+     "MANYAVAR",
+     "MBAPL",
+     "WELENT"
+    ]
+   },
+   {
+    "signal": "2026-09-14",
+    "status": "done",
+    "in": [
+     "BLUESTONE",
+     "ENTERO",
+     "LAURUSLABS",
+     "MANYAVAR",
+     "WELENT"
+    ],
+    "out": [
+     "EMIL",
+     "PAYTM",
+     "QUESS",
+     "SKYGOLD",
+     "SUNDRMFAST"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "PAYTM",
+     "QUESS",
+     "SUNDRMFAST"
+    ],
+    "out": [
+     "AEGISLOG",
+     "LAURUSLABS",
+     "WELCORP"
+    ]
+   },
+   {
+    "signal": "2026-08-17",
+    "status": "done",
+    "in": [
+     "ATHERENERG",
+     "EMIL",
+     "LAURUSLABS",
+     "SHILPAMED"
+    ],
+    "out": [
+     "ASTRAMICRO",
+     "CEMPRO",
+     "PAISALO",
+     "QUESS"
+    ]
+   }
+  ]
  },
  "microcap": {
   "config": {
@@ -3048,20 +3360,20 @@
    "start": "2022-11-25"
   },
   "metrics": {
-   "cagr": 39.52,
+   "cagr": 38.78,
    "maxDd": -41.94,
-   "vol": 25.92,
-   "sharpe": 1.19
+   "vol": 25.94,
+   "sharpe": 1.17
   },
-  "benchmarkCagr": 8.19,
-  "publishedCagr": 39.57,
-  "turnoverPerYear": 1825.0,
+  "benchmarkCagr": 8.99,
+  "publishedCagr": 39.52,
+  "turnoverPerYear": 1830.0,
   "calendar": {
    "2022": 2.2,
    "2023": 103.3,
    "2024": 109.0,
    "2025": -21.0,
-   "2026": 10.2
+   "2026": 8.5
   },
   "monthly": [
    {
@@ -3302,7 +3614,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": 2.47
+    "r": 0.93
    }
   ],
   "curve": [
@@ -4144,7 +4456,11 @@
    ],
    [
     "2026-11-29",
-    378.27
+    370.3
+   ],
+   [
+    "2026-12-06",
+    372.59
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -4153,101 +4469,101 @@
     "symbol": "SHREEJISPG",
     "weight": 6.67,
     "sector": "Services",
-    "price": 910.0
+    "price": 922.55
    },
    {
     "symbol": "SGMART",
     "weight": 6.67,
     "sector": "Metals & Mining",
-    "price": 1036.8
+    "price": 882.15
    },
    {
     "symbol": "SIGMAADV",
     "weight": 6.67,
     "sector": "Capital Goods",
-    "price": 939.4
+    "price": 974.9
    },
    {
     "symbol": "SOUTHBANK",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 58.87
+    "price": 57.97
    },
    {
     "symbol": "MBAPL",
     "weight": 6.67,
     "sector": "Chemicals",
-    "price": 192.2
+    "price": 192.46
    },
    {
     "symbol": "THELEELA",
     "weight": 6.67,
     "sector": "Consumer Services",
-    "price": 686.35
+    "price": 709.85
    },
    {
     "symbol": "SKYGOLD",
     "weight": 6.67,
     "sector": "Consumer Durables",
-    "price": 819.45
+    "price": 872.4
    },
    {
     "symbol": "SAREGAMA",
     "weight": 6.67,
     "sector": "Media Entertainment & Publication",
-    "price": 657.6
+    "price": 604.4
    },
    {
     "symbol": "TANLA",
     "weight": 6.67,
     "sector": "Information Technology",
-    "price": 680.5
+    "price": 616.7
    },
    {
     "symbol": "UNIMECH",
     "weight": 6.67,
     "sector": "Capital Goods",
-    "price": 1750.2
+    "price": 1863.8
    },
    {
     "symbol": "SHILPAMED",
     "weight": 6.67,
     "sector": "Healthcare",
-    "price": 857.2
+    "price": 890.85
    },
    {
     "symbol": "DIACABS",
     "weight": 6.67,
     "sector": "Capital Goods",
-    "price": 364.05
+    "price": 355.65
    },
    {
     "symbol": "ENTERO",
     "weight": 6.67,
     "sector": "Consumer Services",
-    "price": 1883.7
+    "price": 1838.8
    },
    {
     "symbol": "KMEW",
     "weight": 6.67,
     "sector": "Services",
-    "price": 709.4
+    "price": 705.4
    },
    {
     "symbol": "LOTUSDEV",
     "weight": 6.67,
     "sector": "Realty",
-    "price": 229.82
+    "price": 219.12
    }
   ],
   "publishedLatestDate": "2026-11-09",
   "overlapWithPublishedLatest": 0.3,
-  "rebalances": 104,
+  "rebalances": 105,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "ENTERO",
      "SAREGAMA",
@@ -4405,7 +4721,149 @@
    "everyWeeks": 2,
    "lastSignal": "2026-11-23",
    "next": "2026-12-07"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "ENTERO",
+     "SAREGAMA",
+     "TANLA",
+     "UNIMECH"
+    ],
+    "out": [
+     "NAZARA",
+     "PAISALO",
+     "PCJEWELLER",
+     "TIPSMUSIC"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "MBAPL",
+     "SGMART",
+     "SOUTHBANK",
+     "TIPSMUSIC"
+    ],
+    "out": [
+     "E2E",
+     "EBGNG",
+     "UNIMECH",
+     "WELENT"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "KMEW",
+     "NAZARA",
+     "PCJEWELLER",
+     "THELEELA",
+     "WELENT"
+    ],
+    "out": [
+     "AARTIPHARM",
+     "AXISCADES",
+     "EMIL",
+     "ENTERO",
+     "QPOWER"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "AARTIPHARM",
+     "AXISCADES",
+     "EBGNG",
+     "LOTUSDEV",
+     "QPOWER",
+     "SHREEJISPG"
+    ],
+    "out": [
+     "AVALON",
+     "HAPPYFORGE",
+     "MARKSANS",
+     "QUESS",
+     "RBA",
+     "SUNDRMFAST"
+    ]
+   },
+   {
+    "signal": "2026-09-28",
+    "status": "done",
+    "in": [
+     "EMIL",
+     "MARKSANS",
+     "PAISALO",
+     "RBA",
+     "UNIMECH"
+    ],
+    "out": [
+     "BLUESTONE",
+     "MANYAVAR",
+     "MBAPL",
+     "SHREEJISPG",
+     "WELENT"
+    ]
+   },
+   {
+    "signal": "2026-09-14",
+    "status": "done",
+    "in": [
+     "BLUESTONE",
+     "ENTERO",
+     "MANYAVAR",
+     "SHREEJISPG",
+     "WELENT"
+    ],
+    "out": [
+     "EMIL",
+     "PARAS",
+     "RBA",
+     "SENORES",
+     "SUVEN"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "AVALON",
+     "PARAS",
+     "RBA",
+     "SUVEN"
+    ],
+    "out": [
+     "EBGNG",
+     "LLOYDSENGG",
+     "PAISALO",
+     "PGIL"
+    ]
+   },
+   {
+    "signal": "2026-08-17",
+    "status": "done",
+    "in": [
+     "EBGNG",
+     "EMIL",
+     "HAPPYFORGE",
+     "PGIL",
+     "SUNDRMFAST"
+    ],
+    "out": [
+     "ASTRAMICRO",
+     "GREAVESCOT",
+     "PARAS",
+     "SUVEN",
+     "TMB"
+    ]
+   }
+  ]
  },
  "large-midcap": {
   "config": {
@@ -4421,20 +4879,20 @@
    "start": "2022-08-12"
   },
   "metrics": {
-   "cagr": 33.79,
+   "cagr": 34.38,
    "maxDd": -20.73,
    "vol": 23.16,
-   "sharpe": 1.12
+   "sharpe": 1.14
   },
-  "benchmarkCagr": 8.75,
-  "publishedCagr": 30.69,
-  "turnoverPerYear": 1791.0,
+  "benchmarkCagr": 9.5,
+  "publishedCagr": 33.79,
+  "turnoverPerYear": 1799.0,
   "calendar": {
    "2022": 25.3,
    "2023": 73.7,
    "2024": 42.3,
    "2025": 11.6,
-   "2026": 0.6
+   "2026": 3.1
   },
   "monthly": [
    {
@@ -4690,7 +5148,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": 9.19
+    "r": 11.91
    }
   ],
   "curve": [
@@ -5592,7 +6050,11 @@
    ],
    [
     "2026-11-29",
-    347.79
+    346.81
+   ],
+   [
+    "2026-12-06",
+    356.49
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -5601,101 +6063,101 @@
     "symbol": "PNB",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 149.75
+    "price": 149.5
    },
    {
     "symbol": "LAURUSLABS",
     "weight": 6.67,
     "sector": "Healthcare",
-    "price": 2370.7
+    "price": 2573.7
    },
    {
     "symbol": "INDHOTEL",
     "weight": 6.67,
     "sector": "Consumer Services",
-    "price": 906.0
+    "price": 894.3
    },
    {
     "symbol": "KOTAKBANK",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 502.85
+    "price": 511.55
    },
    {
     "symbol": "ICICIBANK",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 1585.5
+    "price": 1685.1
    },
    {
     "symbol": "KALYANKJIL",
     "weight": 6.67,
     "sector": "Consumer Durables",
-    "price": 652.9
+    "price": 660.65
    },
    {
     "symbol": "BHARTIARTL",
     "weight": 6.67,
     "sector": "Telecommunication",
-    "price": 2128.5
+    "price": 2146.3
    },
    {
     "symbol": "LTTS",
     "weight": 6.67,
     "sector": "Information Technology",
-    "price": 4222.6
+    "price": 4418.8
    },
    {
     "symbol": "TECHM",
     "weight": 6.67,
     "sector": "Information Technology",
-    "price": 1777.5
+    "price": 950.5
    },
    {
     "symbol": "ETERNAL",
     "weight": 6.67,
     "sector": "Consumer Services",
-    "price": 362.1
+    "price": 381.8
    },
    {
     "symbol": "PAYTM",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 1730.6
+    "price": 1838.7
    },
    {
     "symbol": "DRREDDY",
     "weight": 6.67,
     "sector": "Healthcare",
-    "price": 1380.1
+    "price": 1366.9
    },
    {
     "symbol": "MOTILALOFS",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 1235.0
+    "price": 1219.2
    },
    {
     "symbol": "PETRONET",
     "weight": 6.67,
     "sector": "Oil Gas & Consumable Fuels",
-    "price": 326.05
+    "price": 335.0
    },
    {
     "symbol": "UNIONBANK",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 208.2
+    "price": 213.85
    }
   ],
   "publishedLatestDate": "2026-11-09",
   "overlapWithPublishedLatest": 0.4,
-  "rebalances": 111,
+  "rebalances": 112,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "ICICIBANK",
      "KALYANKJIL",
@@ -5859,7 +6321,155 @@
    "everyWeeks": 2,
    "lastSignal": "2026-11-23",
    "next": "2026-12-07"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "ICICIBANK",
+     "KALYANKJIL",
+     "MOTILALOFS",
+     "PETRONET",
+     "UNIONBANK"
+    ],
+    "out": [
+     "ADANIPORTS",
+     "COFORGE",
+     "HCLTECH",
+     "NYKAA",
+     "ZYDUSLIFE"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "ADANIPORTS",
+     "BHARTIARTL",
+     "DRREDDY",
+     "HCLTECH",
+     "LTTS",
+     "PNB",
+     "ZYDUSLIFE"
+    ],
+    "out": [
+     "AUROPHARMA",
+     "BHEL",
+     "IPCALAB",
+     "KALYANKJIL",
+     "MCX",
+     "MOTILALOFS",
+     "RADICO"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "ETERNAL",
+     "INDHOTEL",
+     "KOTAKBANK",
+     "TECHM"
+    ],
+    "out": [
+     "AJANTPHARM",
+     "GLAXO",
+     "JSWINFRA",
+     "LODHA"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "AJANTPHARM",
+     "JSWINFRA",
+     "LODHA",
+     "MCX",
+     "MOTILALOFS",
+     "NYKAA"
+    ],
+    "out": [
+     "ANTHEM",
+     "APLAPOLLO",
+     "ETERNAL",
+     "MEDANTA",
+     "MOTHERSON",
+     "NAUKRI"
+    ]
+   },
+   {
+    "signal": "2026-09-28",
+    "status": "done",
+    "in": [
+     "AUROPHARMA",
+     "ETERNAL",
+     "MEDANTA"
+    ],
+    "out": [
+     "CRISIL",
+     "FLUOROCHEM",
+     "MCX"
+    ]
+   },
+   {
+    "signal": "2026-09-14",
+    "status": "done",
+    "in": [
+     "ANTHEM",
+     "APLAPOLLO",
+     "BHEL",
+     "CRISIL",
+     "MCX"
+    ],
+    "out": [
+     "ETERNAL",
+     "EXIDEIND",
+     "FEDERALBNK",
+     "LODHA",
+     "TVSMOTOR"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "COFORGE",
+     "ETERNAL",
+     "FEDERALBNK",
+     "GLAXO",
+     "IPCALAB",
+     "MOTHERSON"
+    ],
+    "out": [
+     "ADANIENSOL",
+     "CHOLAFIN",
+     "LLOYDSME",
+     "M&MFIN",
+     "MEDANTA",
+     "NYKAA"
+    ]
+   },
+   {
+    "signal": "2026-08-17",
+    "status": "done",
+    "in": [
+     "CHOLAFIN",
+     "M&MFIN",
+     "NAUKRI",
+     "PAYTM",
+     "TVSMOTOR"
+    ],
+    "out": [
+     "ADANIENT",
+     "BHARATFORG",
+     "BHEL",
+     "FEDERALBNK",
+     "GODREJIND"
+    ]
+   }
+  ]
  },
  "midcap": {
   "config": {
@@ -5875,21 +6485,21 @@
    "start": "2021-11-19"
   },
   "metrics": {
-   "cagr": 32.34,
+   "cagr": 32.89,
    "maxDd": -23.76,
    "vol": 22.09,
-   "sharpe": 1.11
+   "sharpe": 1.13
   },
-  "benchmarkCagr": 7.79,
-  "publishedCagr": 31.96,
-  "turnoverPerYear": 1676.0,
+  "benchmarkCagr": 8.43,
+  "publishedCagr": 32.34,
+  "turnoverPerYear": 1683.0,
   "calendar": {
    "2021": 10.4,
    "2022": 24.1,
    "2023": 77.3,
    "2024": 39.6,
    "2025": 10.0,
-   "2026": 8.9
+   "2026": 11.8
   },
   "monthly": [
    {
@@ -6190,7 +6800,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": 7.45
+    "r": 10.3
    }
   ],
   "curve": [
@@ -7240,7 +7850,11 @@
    ],
    [
     "2026-11-29",
-    406.19
+    406.65
+   ],
+   [
+    "2026-12-06",
+    416.96
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -7249,101 +7863,101 @@
     "symbol": "LAURUSLABS",
     "weight": 6.67,
     "sector": "Healthcare",
-    "price": 2370.7
+    "price": 2573.7
    },
    {
     "symbol": "INDHOTEL",
     "weight": 6.67,
     "sector": "Consumer Services",
-    "price": 906.0
+    "price": 894.3
    },
    {
     "symbol": "KALYANKJIL",
     "weight": 6.67,
     "sector": "Consumer Durables",
-    "price": 652.9
+    "price": 660.65
    },
    {
     "symbol": "LTTS",
     "weight": 6.67,
     "sector": "Information Technology",
-    "price": 4222.6
+    "price": 4418.8
    },
    {
     "symbol": "PAYTM",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 1730.6
+    "price": 1838.7
    },
    {
     "symbol": "MOTILALOFS",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 1235.0
+    "price": 1219.2
    },
    {
     "symbol": "PETRONET",
     "weight": 6.67,
     "sector": "Oil Gas & Consumable Fuels",
-    "price": 326.05
+    "price": 335.0
    },
    {
     "symbol": "COFORGE",
     "weight": 6.67,
     "sector": "Information Technology",
-    "price": 2142.3
+    "price": 2099.9
    },
    {
     "symbol": "MCX",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 3581.6
+    "price": 4100.7
    },
    {
     "symbol": "MARICO",
     "weight": 6.67,
     "sector": "Fast Moving Consumer Goods",
-    "price": 919.5
+    "price": 915.7
    },
    {
     "symbol": "PHOENIXLTD",
     "weight": 6.67,
     "sector": "Realty",
-    "price": 2276.2
+    "price": 2331.6
    },
    {
     "symbol": "AUROPHARMA",
     "weight": 6.67,
     "sector": "Healthcare",
-    "price": 1796.5
+    "price": 1858.0
    },
    {
     "symbol": "FEDERALBNK",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 359.8
+    "price": 377.6
    },
    {
     "symbol": "NYKAA",
     "weight": 6.67,
     "sector": "Consumer Services",
-    "price": 357.0
+    "price": 361.95
    },
    {
     "symbol": "GLENMARK",
     "weight": 6.67,
     "sector": "Healthcare",
-    "price": 2657.0
+    "price": 2779.0
    }
   ],
   "publishedLatestDate": "2026-11-09",
   "overlapWithPublishedLatest": 0.45,
-  "rebalances": 130,
+  "rebalances": 131,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "GLENMARK",
      "KALYANKJIL",
@@ -7501,7 +8115,149 @@
    "everyWeeks": 2,
    "lastSignal": "2026-11-23",
    "next": "2026-12-07"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "GLENMARK",
+     "KALYANKJIL",
+     "MARICO",
+     "MOTILALOFS",
+     "PETRONET"
+    ],
+    "out": [
+     "AJANTPHARM",
+     "APLAPOLLO",
+     "BHARTIHEXA",
+     "IPCALAB",
+     "MPHASIS"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "AJANTPHARM",
+     "BHARTIHEXA",
+     "FEDERALBNK",
+     "LTTS",
+     "MPHASIS",
+     "PHOENIXLTD"
+    ],
+    "out": [
+     "BHEL",
+     "FLUOROCHEM",
+     "JSWINFRA",
+     "KALYANKJIL",
+     "MOTILALOFS",
+     "RADICO"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "APLAPOLLO",
+     "FLUOROCHEM",
+     "INDHOTEL"
+    ],
+    "out": [
+     "AJANTPHARM",
+     "GLAXO",
+     "LODHA"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "AJANTPHARM",
+     "LODHA",
+     "MCX",
+     "MOTILALOFS"
+    ],
+    "out": [
+     "ANTHEM",
+     "APLAPOLLO",
+     "MEDANTA",
+     "NAUKRI"
+    ]
+   },
+   {
+    "signal": "2026-09-28",
+    "status": "done",
+    "in": [
+     "AUROPHARMA",
+     "JSWINFRA",
+     "MEDANTA",
+     "NYKAA"
+    ],
+    "out": [
+     "CRISIL",
+     "FLUOROCHEM",
+     "MCX",
+     "SAIL"
+    ]
+   },
+   {
+    "signal": "2026-09-14",
+    "status": "done",
+    "in": [
+     "ANTHEM",
+     "APLAPOLLO",
+     "BHEL",
+     "CRISIL",
+     "SAIL"
+    ],
+    "out": [
+     "AJANTPHARM",
+     "EXIDEIND",
+     "FEDERALBNK",
+     "LODHA",
+     "M&MFIN"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "AJANTPHARM",
+     "COFORGE",
+     "FEDERALBNK",
+     "GLAXO",
+     "IPCALAB",
+     "MCX"
+    ],
+    "out": [
+     "BHEL",
+     "JSWINFRA",
+     "LLOYDSME",
+     "MEDANTA",
+     "NYKAA",
+     "UNITDSPR"
+    ]
+   },
+   {
+    "signal": "2026-08-17",
+    "status": "done",
+    "in": [
+     "JSWINFRA",
+     "M&MFIN",
+     "NAUKRI",
+     "PAYTM",
+     "UNITDSPR"
+    ],
+    "out": [
+     "BHARATFORG",
+     "FEDERALBNK",
+     "GODREJIND",
+     "IDFCFIRSTB",
+     "PHOENIXLTD"
+    ]
+   }
+  ]
  },
  "focused-largecap-15": {
   "config": {
@@ -7517,21 +8273,21 @@
    "start": "2021-11-19"
   },
   "metrics": {
-   "cagr": 25.14,
+   "cagr": 25.72,
    "maxDd": -22.79,
-   "vol": 19.52,
-   "sharpe": 0.94
+   "vol": 19.54,
+   "sharpe": 0.96
   },
-  "benchmarkCagr": 7.79,
-  "publishedCagr": 20.28,
-  "turnoverPerYear": 1075.0,
+  "benchmarkCagr": 8.43,
+  "publishedCagr": 25.14,
+  "turnoverPerYear": 1087.0,
   "calendar": {
    "2021": 3.8,
    "2022": 41.1,
    "2023": 66.0,
    "2024": 30.6,
    "2025": 6.4,
-   "2026": -9.0
+   "2026": -6.5
   },
   "monthly": [
    {
@@ -7832,7 +8588,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": 5.82
+    "r": 8.75
    }
   ],
   "curve": [
@@ -8810,7 +9566,7 @@
    ],
    [
     "2026-07-26",
-    316.22
+    316.21
    ],
    [
     "2026-08-02",
@@ -8882,7 +9638,11 @@
    ],
    [
     "2026-11-29",
-    307.09
+    308.31
+   ],
+   [
+    "2026-12-06",
+    315.57
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -8891,101 +9651,101 @@
     "symbol": "PNB",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 149.75
+    "price": 149.5
    },
    {
     "symbol": "KOTAKBANK",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 502.85
+    "price": 511.55
    },
    {
     "symbol": "ICICIBANK",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 1585.5
+    "price": 1685.1
    },
    {
     "symbol": "BHARTIARTL",
     "weight": 6.67,
     "sector": "Telecommunication",
-    "price": 2128.5
+    "price": 2146.3
    },
    {
     "symbol": "TECHM",
     "weight": 6.67,
     "sector": "Information Technology",
-    "price": 1777.5
+    "price": 950.5
    },
    {
     "symbol": "ETERNAL",
     "weight": 6.67,
     "sector": "Consumer Services",
-    "price": 362.1
+    "price": 381.8
    },
    {
     "symbol": "DRREDDY",
     "weight": 6.67,
     "sector": "Healthcare",
-    "price": 1380.1
+    "price": 1366.9
    },
    {
     "symbol": "UNIONBANK",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 208.2
+    "price": 213.85
    },
    {
     "symbol": "DLF",
     "weight": 6.67,
     "sector": "Realty",
-    "price": 794.1
+    "price": 810.0
    },
    {
     "symbol": "HCLTECH",
     "weight": 6.67,
     "sector": "Information Technology",
-    "price": 1364.3
+    "price": 1434.8
    },
    {
     "symbol": "TVSMOTOR",
     "weight": 6.67,
     "sector": "Automobile and Auto Components",
-    "price": 4528.2
+    "price": 4613.9
    },
    {
     "symbol": "WIPRO",
     "weight": 6.67,
     "sector": "Information Technology",
-    "price": 187.29
+    "price": 193.56
    },
    {
     "symbol": "HDFCBANK",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 817.8
+    "price": 874.3
    },
    {
     "symbol": "SBIN",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 1132.65
+    "price": 1164.5
    },
    {
     "symbol": "ZYDUSLIFE",
     "weight": 6.67,
     "sector": "Healthcare",
-    "price": 1199.5
+    "price": 1177.4
    }
   ],
   "publishedLatestDate": "2026-10-26",
   "overlapWithPublishedLatest": 0.5,
-  "rebalances": 65,
+  "rebalances": 66,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "BHARTIARTL",
      "DRREDDY",
@@ -9171,7 +9931,177 @@
    "everyWeeks": 4,
    "lastSignal": "2026-11-23",
    "next": "2026-12-21"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "BHARTIARTL",
+     "DRREDDY",
+     "HDFCBANK",
+     "SBIN",
+     "UNIONBANK",
+     "WIPRO"
+    ],
+    "out": [
+     "ADANIPORTS",
+     "AXISBANK",
+     "HAL",
+     "MOTHERSON",
+     "TCS",
+     "TORNTPHARM"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "ADANIPORTS",
+     "AXISBANK",
+     "DLF",
+     "HCLTECH",
+     "ICICIBANK",
+     "TCS",
+     "TECHM"
+    ],
+    "out": [
+     "ADANIENT",
+     "CHOLAFIN",
+     "HYUNDAI",
+     "IDEA",
+     "SIEMENS",
+     "TITAN",
+     "UNIONBANK"
+    ]
+   },
+   {
+    "signal": "2026-09-28",
+    "status": "done",
+    "in": [
+     "CHOLAFIN",
+     "KOTAKBANK",
+     "PNB",
+     "TITAN",
+     "TORNTPHARM",
+     "UNIONBANK",
+     "ZYDUSLIFE"
+    ],
+    "out": [
+     "ADANIENSOL",
+     "DLF",
+     "GRASIM",
+     "HCLTECH",
+     "HINDALCO",
+     "NESTLEIND",
+     "PIDILITIND"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "DLF",
+     "GRASIM",
+     "HAL",
+     "HCLTECH",
+     "HINDALCO",
+     "HYUNDAI",
+     "IDEA",
+     "NESTLEIND",
+     "SIEMENS"
+    ],
+    "out": [
+     "ADANIGREEN",
+     "ADANIPORTS",
+     "ADANIPOWER",
+     "BAJFINANCE",
+     "CGPOWER",
+     "CHOLAFIN",
+     "ICICIBANK",
+     "SUNPHARMA",
+     "ZYDUSLIFE"
+    ]
+   },
+   {
+    "signal": "2026-08-03",
+    "status": "done",
+    "in": [
+     "BAJFINANCE",
+     "CHOLAFIN",
+     "ETERNAL",
+     "ICICIBANK",
+     "TVSMOTOR"
+    ],
+    "out": [
+     "BSE",
+     "ENRIN",
+     "GRASIM",
+     "IDEA",
+     "TORNTPHARM"
+    ]
+   },
+   {
+    "signal": "2026-07-06",
+    "status": "done",
+    "in": [
+     "ENRIN",
+     "PIDILITIND",
+     "SUNPHARMA",
+     "TORNTPHARM"
+    ],
+    "out": [
+     "HINDALCO",
+     "HINDZINC",
+     "SIEMENS",
+     "VBL"
+    ]
+   },
+   {
+    "signal": "2026-06-08",
+    "status": "done",
+    "in": [
+     "ADANIENT",
+     "GRASIM",
+     "HINDZINC",
+     "IDEA",
+     "MOTHERSON",
+     "VBL",
+     "ZYDUSLIFE"
+    ],
+    "out": [
+     "COALINDIA",
+     "NESTLEIND",
+     "NTPC",
+     "ONGC",
+     "PFC",
+     "TATAPOWER",
+     "TATASTEEL"
+    ]
+   },
+   {
+    "signal": "2026-05-11",
+    "status": "done",
+    "in": [
+     "ADANIENSOL",
+     "ADANIGREEN",
+     "ADANIPORTS",
+     "HINDALCO",
+     "NESTLEIND",
+     "SIEMENS",
+     "TATAPOWER"
+    ],
+    "out": [
+     "CUMMINSIND",
+     "DMART",
+     "POWERGRID",
+     "SHRIRAMFIN",
+     "TITAN",
+     "TORNTPHARM",
+     "VEDL"
+    ]
+   }
+  ]
  },
  "largecap-hybrid": {
   "config": {
@@ -9187,21 +10117,21 @@
    "start": "2021-11-19"
   },
   "metrics": {
-   "cagr": 21.35,
+   "cagr": 21.8,
    "maxDd": -16.44,
-   "vol": 15.65,
-   "sharpe": 0.92
+   "vol": 15.66,
+   "sharpe": 0.95
   },
-  "benchmarkCagr": 7.79,
-  "publishedCagr": 17.44,
-  "turnoverPerYear": 874.0,
+  "benchmarkCagr": 8.43,
+  "publishedCagr": 21.35,
+  "turnoverPerYear": 884.0,
   "calendar": {
    "2021": 3.1,
    "2022": 33.8,
    "2023": 52.3,
    "2024": 26.0,
    "2025": 6.3,
-   "2026": -6.4
+   "2026": -4.3
   },
   "monthly": [
    {
@@ -9502,7 +10432,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": 4.74
+    "r": 7.08
    }
   ],
   "curve": [
@@ -10264,7 +11194,7 @@
    ],
    [
     "2025-07-13",
-    271.52
+    271.51
    ],
    [
     "2025-07-20",
@@ -10552,7 +11482,11 @@
    ],
    [
     "2026-11-29",
-    263.31
+    264.23
+   ],
+   [
+    "2026-12-06",
+    269.19
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -10561,107 +11495,107 @@
     "symbol": "LIQUIDCASE",
     "weight": 20.0,
     "sector": "Debt",
-    "price": 117.06
+    "price": 117.16
    },
    {
     "symbol": "PNB",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 149.75
+    "price": 149.5
    },
    {
     "symbol": "KOTAKBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 502.85
+    "price": 511.55
    },
    {
     "symbol": "ICICIBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 1585.5
+    "price": 1685.1
    },
    {
     "symbol": "BHARTIARTL",
     "weight": 5.33,
     "sector": "Telecommunication",
-    "price": 2128.5
+    "price": 2146.3
    },
    {
     "symbol": "TECHM",
     "weight": 5.33,
     "sector": "Information Technology",
-    "price": 1777.5
+    "price": 950.5
    },
    {
     "symbol": "ETERNAL",
     "weight": 5.33,
     "sector": "Consumer Services",
-    "price": 362.1
+    "price": 381.8
    },
    {
     "symbol": "DRREDDY",
     "weight": 5.33,
     "sector": "Healthcare",
-    "price": 1380.1
+    "price": 1366.9
    },
    {
     "symbol": "UNIONBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 208.2
+    "price": 213.85
    },
    {
     "symbol": "DLF",
     "weight": 5.33,
     "sector": "Realty",
-    "price": 794.1
+    "price": 810.0
    },
    {
     "symbol": "HCLTECH",
     "weight": 5.33,
     "sector": "Information Technology",
-    "price": 1364.3
+    "price": 1434.8
    },
    {
     "symbol": "TVSMOTOR",
     "weight": 5.33,
     "sector": "Automobile and Auto Components",
-    "price": 4528.2
+    "price": 4613.9
    },
    {
     "symbol": "WIPRO",
     "weight": 5.33,
     "sector": "Information Technology",
-    "price": 187.29
+    "price": 193.56
    },
    {
     "symbol": "HDFCBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 817.8
+    "price": 874.3
    },
    {
     "symbol": "SBIN",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 1132.65
+    "price": 1164.5
    },
    {
     "symbol": "ZYDUSLIFE",
     "weight": 5.33,
     "sector": "Healthcare",
-    "price": 1199.5
+    "price": 1177.4
    }
   ],
   "publishedLatestDate": "2026-10-26",
   "overlapWithPublishedLatest": 0.55,
-  "rebalances": 65,
+  "rebalances": 66,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "BHARTIARTL",
      "DRREDDY",
@@ -10847,7 +11781,177 @@
    "everyWeeks": 4,
    "lastSignal": "2026-11-23",
    "next": "2026-12-21"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "BHARTIARTL",
+     "DRREDDY",
+     "HDFCBANK",
+     "SBIN",
+     "UNIONBANK",
+     "WIPRO"
+    ],
+    "out": [
+     "ADANIPORTS",
+     "AXISBANK",
+     "HAL",
+     "MOTHERSON",
+     "TCS",
+     "TORNTPHARM"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "ADANIPORTS",
+     "AXISBANK",
+     "DLF",
+     "HCLTECH",
+     "ICICIBANK",
+     "TCS",
+     "TECHM"
+    ],
+    "out": [
+     "ADANIENT",
+     "CHOLAFIN",
+     "HYUNDAI",
+     "IDEA",
+     "SIEMENS",
+     "TITAN",
+     "UNIONBANK"
+    ]
+   },
+   {
+    "signal": "2026-09-28",
+    "status": "done",
+    "in": [
+     "CHOLAFIN",
+     "KOTAKBANK",
+     "PNB",
+     "TITAN",
+     "TORNTPHARM",
+     "UNIONBANK",
+     "ZYDUSLIFE"
+    ],
+    "out": [
+     "ADANIENSOL",
+     "DLF",
+     "GRASIM",
+     "HCLTECH",
+     "HINDALCO",
+     "NESTLEIND",
+     "PIDILITIND"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "DLF",
+     "GRASIM",
+     "HAL",
+     "HCLTECH",
+     "HINDALCO",
+     "HYUNDAI",
+     "IDEA",
+     "NESTLEIND",
+     "SIEMENS"
+    ],
+    "out": [
+     "ADANIGREEN",
+     "ADANIPORTS",
+     "ADANIPOWER",
+     "BAJFINANCE",
+     "CGPOWER",
+     "CHOLAFIN",
+     "ICICIBANK",
+     "SUNPHARMA",
+     "ZYDUSLIFE"
+    ]
+   },
+   {
+    "signal": "2026-08-03",
+    "status": "done",
+    "in": [
+     "BAJFINANCE",
+     "CHOLAFIN",
+     "ETERNAL",
+     "ICICIBANK",
+     "TVSMOTOR"
+    ],
+    "out": [
+     "BSE",
+     "ENRIN",
+     "GRASIM",
+     "IDEA",
+     "TORNTPHARM"
+    ]
+   },
+   {
+    "signal": "2026-07-06",
+    "status": "done",
+    "in": [
+     "ENRIN",
+     "PIDILITIND",
+     "SUNPHARMA",
+     "TORNTPHARM"
+    ],
+    "out": [
+     "HINDALCO",
+     "HINDZINC",
+     "SIEMENS",
+     "VBL"
+    ]
+   },
+   {
+    "signal": "2026-06-08",
+    "status": "done",
+    "in": [
+     "ADANIENT",
+     "GRASIM",
+     "HINDZINC",
+     "IDEA",
+     "MOTHERSON",
+     "VBL",
+     "ZYDUSLIFE"
+    ],
+    "out": [
+     "COALINDIA",
+     "NESTLEIND",
+     "NTPC",
+     "ONGC",
+     "PFC",
+     "TATAPOWER",
+     "TATASTEEL"
+    ]
+   },
+   {
+    "signal": "2026-05-11",
+    "status": "done",
+    "in": [
+     "ADANIENSOL",
+     "ADANIGREEN",
+     "ADANIPORTS",
+     "HINDALCO",
+     "NESTLEIND",
+     "SIEMENS",
+     "TATAPOWER"
+    ],
+    "out": [
+     "CUMMINSIND",
+     "DMART",
+     "POWERGRID",
+     "SHRIRAMFIN",
+     "TITAN",
+     "TORNTPHARM",
+     "VEDL"
+    ]
+   }
+  ]
  },
  "largecap-multi-asset": {
   "config": {
@@ -10863,21 +11967,21 @@
    "start": "2021-11-19"
   },
   "metrics": {
-   "cagr": 22.99,
+   "cagr": 23.44,
    "maxDd": -16.57,
    "vol": 15.98,
-   "sharpe": 0.99
+   "sharpe": 1.02
   },
-  "benchmarkCagr": 7.79,
-  "publishedCagr": 19.17,
-  "turnoverPerYear": 875.0,
+  "benchmarkCagr": 8.43,
+  "publishedCagr": 22.99,
+  "turnoverPerYear": 885.0,
   "calendar": {
    "2021": 3.0,
    "2022": 34.6,
    "2023": 53.6,
    "2024": 27.5,
    "2025": 11.8,
-   "2026": -7.2
+   "2026": -5.1
   },
   "monthly": [
    {
@@ -11178,7 +12282,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": 3.67
+    "r": 5.98
    }
   ],
   "curve": [
@@ -12228,7 +13332,11 @@
    ],
    [
     "2026-11-29",
-    281.58
+    282.93
+   ],
+   [
+    "2026-12-06",
+    287.84
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -12237,113 +13345,113 @@
     "symbol": "LIQUIDCASE",
     "weight": 10.0,
     "sector": "Debt",
-    "price": 117.06
+    "price": 117.16
    },
    {
     "symbol": "GOLDBEES",
     "weight": 10.0,
     "sector": "Gold",
-    "price": 103.05
+    "price": 102.42
    },
    {
     "symbol": "PNB",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 149.75
+    "price": 149.5
    },
    {
     "symbol": "KOTAKBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 502.85
+    "price": 511.55
    },
    {
     "symbol": "ICICIBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 1585.5
+    "price": 1685.1
    },
    {
     "symbol": "BHARTIARTL",
     "weight": 5.33,
     "sector": "Telecommunication",
-    "price": 2128.5
+    "price": 2146.3
    },
    {
     "symbol": "TECHM",
     "weight": 5.33,
     "sector": "Information Technology",
-    "price": 1777.5
+    "price": 950.5
    },
    {
     "symbol": "ETERNAL",
     "weight": 5.33,
     "sector": "Consumer Services",
-    "price": 362.1
+    "price": 381.8
    },
    {
     "symbol": "DRREDDY",
     "weight": 5.33,
     "sector": "Healthcare",
-    "price": 1380.1
+    "price": 1366.9
    },
    {
     "symbol": "UNIONBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 208.2
+    "price": 213.85
    },
    {
     "symbol": "DLF",
     "weight": 5.33,
     "sector": "Realty",
-    "price": 794.1
+    "price": 810.0
    },
    {
     "symbol": "HCLTECH",
     "weight": 5.33,
     "sector": "Information Technology",
-    "price": 1364.3
+    "price": 1434.8
    },
    {
     "symbol": "TVSMOTOR",
     "weight": 5.33,
     "sector": "Automobile and Auto Components",
-    "price": 4528.2
+    "price": 4613.9
    },
    {
     "symbol": "WIPRO",
     "weight": 5.33,
     "sector": "Information Technology",
-    "price": 187.29
+    "price": 193.56
    },
    {
     "symbol": "HDFCBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 817.8
+    "price": 874.3
    },
    {
     "symbol": "SBIN",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 1132.65
+    "price": 1164.5
    },
    {
     "symbol": "ZYDUSLIFE",
     "weight": 5.33,
     "sector": "Healthcare",
-    "price": 1199.5
+    "price": 1177.4
    }
   ],
   "publishedLatestDate": "2026-10-26",
   "overlapWithPublishedLatest": 0.6,
-  "rebalances": 65,
+  "rebalances": 66,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "BHARTIARTL",
      "DRREDDY",
@@ -12529,7 +13637,177 @@
    "everyWeeks": 4,
    "lastSignal": "2026-11-23",
    "next": "2026-12-21"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "BHARTIARTL",
+     "DRREDDY",
+     "HDFCBANK",
+     "SBIN",
+     "UNIONBANK",
+     "WIPRO"
+    ],
+    "out": [
+     "ADANIPORTS",
+     "AXISBANK",
+     "HAL",
+     "MOTHERSON",
+     "TCS",
+     "TORNTPHARM"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "ADANIPORTS",
+     "AXISBANK",
+     "DLF",
+     "HCLTECH",
+     "ICICIBANK",
+     "TCS",
+     "TECHM"
+    ],
+    "out": [
+     "ADANIENT",
+     "CHOLAFIN",
+     "HYUNDAI",
+     "IDEA",
+     "SIEMENS",
+     "TITAN",
+     "UNIONBANK"
+    ]
+   },
+   {
+    "signal": "2026-09-28",
+    "status": "done",
+    "in": [
+     "CHOLAFIN",
+     "KOTAKBANK",
+     "PNB",
+     "TITAN",
+     "TORNTPHARM",
+     "UNIONBANK",
+     "ZYDUSLIFE"
+    ],
+    "out": [
+     "ADANIENSOL",
+     "DLF",
+     "GRASIM",
+     "HCLTECH",
+     "HINDALCO",
+     "NESTLEIND",
+     "PIDILITIND"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "DLF",
+     "GRASIM",
+     "HAL",
+     "HCLTECH",
+     "HINDALCO",
+     "HYUNDAI",
+     "IDEA",
+     "NESTLEIND",
+     "SIEMENS"
+    ],
+    "out": [
+     "ADANIGREEN",
+     "ADANIPORTS",
+     "ADANIPOWER",
+     "BAJFINANCE",
+     "CGPOWER",
+     "CHOLAFIN",
+     "ICICIBANK",
+     "SUNPHARMA",
+     "ZYDUSLIFE"
+    ]
+   },
+   {
+    "signal": "2026-08-03",
+    "status": "done",
+    "in": [
+     "BAJFINANCE",
+     "CHOLAFIN",
+     "ETERNAL",
+     "ICICIBANK",
+     "TVSMOTOR"
+    ],
+    "out": [
+     "BSE",
+     "ENRIN",
+     "GRASIM",
+     "IDEA",
+     "TORNTPHARM"
+    ]
+   },
+   {
+    "signal": "2026-07-06",
+    "status": "done",
+    "in": [
+     "ENRIN",
+     "PIDILITIND",
+     "SUNPHARMA",
+     "TORNTPHARM"
+    ],
+    "out": [
+     "HINDALCO",
+     "HINDZINC",
+     "SIEMENS",
+     "VBL"
+    ]
+   },
+   {
+    "signal": "2026-06-08",
+    "status": "done",
+    "in": [
+     "ADANIENT",
+     "GRASIM",
+     "HINDZINC",
+     "IDEA",
+     "MOTHERSON",
+     "VBL",
+     "ZYDUSLIFE"
+    ],
+    "out": [
+     "COALINDIA",
+     "NESTLEIND",
+     "NTPC",
+     "ONGC",
+     "PFC",
+     "TATAPOWER",
+     "TATASTEEL"
+    ]
+   },
+   {
+    "signal": "2026-05-11",
+    "status": "done",
+    "in": [
+     "ADANIENSOL",
+     "ADANIGREEN",
+     "ADANIPORTS",
+     "HINDALCO",
+     "NESTLEIND",
+     "SIEMENS",
+     "TATAPOWER"
+    ],
+    "out": [
+     "CUMMINSIND",
+     "DMART",
+     "POWERGRID",
+     "SHRIRAMFIN",
+     "TITAN",
+     "TORNTPHARM",
+     "VEDL"
+    ]
+   }
+  ]
  },
  "large-mid-hybrid": {
   "config": {
@@ -12545,21 +13823,21 @@
    "start": "2021-11-19"
   },
   "metrics": {
-   "cagr": 27.23,
+   "cagr": 27.62,
    "maxDd": -16.64,
    "vol": 18.74,
-   "sharpe": 1.06
+   "sharpe": 1.08
   },
-  "benchmarkCagr": 7.79,
-  "publishedCagr": 24.06,
-  "turnoverPerYear": 1450.0,
+  "benchmarkCagr": 8.43,
+  "publishedCagr": 27.23,
+  "turnoverPerYear": 1455.0,
   "calendar": {
    "2021": 7.7,
    "2022": 29.2,
    "2023": 58.1,
    "2024": 35.0,
    "2025": 10.6,
-   "2026": 1.6
+   "2026": 3.7
   },
   "monthly": [
    {
@@ -12860,7 +14138,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": 7.41
+    "r": 9.58
    }
   ],
   "curve": [
@@ -13910,7 +15188,11 @@
    ],
    [
     "2026-11-29",
-    333.52
+    332.83
+   ],
+   [
+    "2026-12-06",
+    340.24
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -13919,107 +15201,107 @@
     "symbol": "LIQUIDCASE",
     "weight": 20.0,
     "sector": "Debt",
-    "price": 117.06
+    "price": 117.16
    },
    {
     "symbol": "PNB",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 149.75
+    "price": 149.5
    },
    {
     "symbol": "LAURUSLABS",
     "weight": 5.33,
     "sector": "Healthcare",
-    "price": 2370.7
+    "price": 2573.7
    },
    {
     "symbol": "INDHOTEL",
     "weight": 5.33,
     "sector": "Consumer Services",
-    "price": 906.0
+    "price": 894.3
    },
    {
     "symbol": "KOTAKBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 502.85
+    "price": 511.55
    },
    {
     "symbol": "ICICIBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 1585.5
+    "price": 1685.1
    },
    {
     "symbol": "KALYANKJIL",
     "weight": 5.33,
     "sector": "Consumer Durables",
-    "price": 652.9
+    "price": 660.65
    },
    {
     "symbol": "BHARTIARTL",
     "weight": 5.33,
     "sector": "Telecommunication",
-    "price": 2128.5
+    "price": 2146.3
    },
    {
     "symbol": "LTTS",
     "weight": 5.33,
     "sector": "Information Technology",
-    "price": 4222.6
+    "price": 4418.8
    },
    {
     "symbol": "TECHM",
     "weight": 5.33,
     "sector": "Information Technology",
-    "price": 1777.5
+    "price": 950.5
    },
    {
     "symbol": "ETERNAL",
     "weight": 5.33,
     "sector": "Consumer Services",
-    "price": 362.1
+    "price": 381.8
    },
    {
     "symbol": "PAYTM",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 1730.6
+    "price": 1838.7
    },
    {
     "symbol": "DRREDDY",
     "weight": 5.33,
     "sector": "Healthcare",
-    "price": 1380.1
+    "price": 1366.9
    },
    {
     "symbol": "MOTILALOFS",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 1235.0
+    "price": 1219.2
    },
    {
     "symbol": "PETRONET",
     "weight": 5.33,
     "sector": "Oil Gas & Consumable Fuels",
-    "price": 326.05
+    "price": 335.0
    },
    {
     "symbol": "UNIONBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 208.2
+    "price": 213.85
    }
   ],
   "publishedLatestDate": "2026-11-09",
   "overlapWithPublishedLatest": 0.33,
-  "rebalances": 130,
+  "rebalances": 131,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "ICICIBANK",
      "KALYANKJIL",
@@ -14183,7 +15465,155 @@
    "everyWeeks": 2,
    "lastSignal": "2026-11-23",
    "next": "2026-12-07"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "ICICIBANK",
+     "KALYANKJIL",
+     "MOTILALOFS",
+     "PETRONET",
+     "UNIONBANK"
+    ],
+    "out": [
+     "ADANIPORTS",
+     "COFORGE",
+     "HCLTECH",
+     "NYKAA",
+     "ZYDUSLIFE"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "ADANIPORTS",
+     "BHARTIARTL",
+     "DRREDDY",
+     "HCLTECH",
+     "LTTS",
+     "PNB",
+     "ZYDUSLIFE"
+    ],
+    "out": [
+     "AUROPHARMA",
+     "BHEL",
+     "IPCALAB",
+     "KALYANKJIL",
+     "MCX",
+     "MOTILALOFS",
+     "RADICO"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "ETERNAL",
+     "INDHOTEL",
+     "KOTAKBANK",
+     "TECHM"
+    ],
+    "out": [
+     "AJANTPHARM",
+     "GLAXO",
+     "JSWINFRA",
+     "LODHA"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "AJANTPHARM",
+     "JSWINFRA",
+     "LODHA",
+     "MCX",
+     "MOTILALOFS",
+     "NYKAA"
+    ],
+    "out": [
+     "ANTHEM",
+     "APLAPOLLO",
+     "ETERNAL",
+     "MEDANTA",
+     "MOTHERSON",
+     "NAUKRI"
+    ]
+   },
+   {
+    "signal": "2026-09-28",
+    "status": "done",
+    "in": [
+     "AUROPHARMA",
+     "ETERNAL",
+     "MEDANTA"
+    ],
+    "out": [
+     "CRISIL",
+     "FLUOROCHEM",
+     "MCX"
+    ]
+   },
+   {
+    "signal": "2026-09-14",
+    "status": "done",
+    "in": [
+     "ANTHEM",
+     "APLAPOLLO",
+     "BHEL",
+     "CRISIL",
+     "MCX"
+    ],
+    "out": [
+     "ETERNAL",
+     "EXIDEIND",
+     "FEDERALBNK",
+     "LODHA",
+     "TVSMOTOR"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "COFORGE",
+     "ETERNAL",
+     "FEDERALBNK",
+     "GLAXO",
+     "IPCALAB",
+     "MOTHERSON"
+    ],
+    "out": [
+     "ADANIENSOL",
+     "CHOLAFIN",
+     "LLOYDSME",
+     "M&MFIN",
+     "MEDANTA",
+     "NYKAA"
+    ]
+   },
+   {
+    "signal": "2026-08-17",
+    "status": "done",
+    "in": [
+     "CHOLAFIN",
+     "M&MFIN",
+     "NAUKRI",
+     "PAYTM",
+     "TVSMOTOR"
+    ],
+    "out": [
+     "ADANIENT",
+     "BHARATFORG",
+     "BHEL",
+     "FEDERALBNK",
+     "GODREJIND"
+    ]
+   }
+  ]
  },
  "largemid-multi-asset": {
   "config": {
@@ -14199,21 +15629,21 @@
    "start": "2021-11-19"
   },
   "metrics": {
-   "cagr": 28.96,
+   "cagr": 29.34,
    "maxDd": -16.91,
-   "vol": 19.13,
-   "sharpe": 1.11
+   "vol": 19.12,
+   "sharpe": 1.13
   },
-  "benchmarkCagr": 7.79,
-  "publishedCagr": 25.75,
-  "turnoverPerYear": 1451.0,
+  "benchmarkCagr": 8.43,
+  "publishedCagr": 28.96,
+  "turnoverPerYear": 1457.0,
   "calendar": {
    "2021": 7.6,
    "2022": 30.1,
    "2023": 59.5,
    "2024": 36.6,
    "2025": 16.3,
-   "2026": 0.7
+   "2026": 2.7
   },
   "monthly": [
    {
@@ -14514,7 +15944,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": 6.26
+    "r": 8.36
    }
   ],
   "curve": [
@@ -15396,7 +16826,7 @@
    ],
    [
     "2026-02-08",
-    363.85
+    363.84
    ],
    [
     "2026-02-15",
@@ -15564,7 +16994,11 @@
    ],
    [
     "2026-11-29",
-    356.83
+    356.46
+   ],
+   [
+    "2026-12-06",
+    363.89
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -15573,113 +17007,113 @@
     "symbol": "LIQUIDCASE",
     "weight": 10.0,
     "sector": "Debt",
-    "price": 117.06
+    "price": 117.16
    },
    {
     "symbol": "GOLDBEES",
     "weight": 10.0,
     "sector": "Gold",
-    "price": 103.05
+    "price": 102.42
    },
    {
     "symbol": "PNB",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 149.75
+    "price": 149.5
    },
    {
     "symbol": "LAURUSLABS",
     "weight": 5.33,
     "sector": "Healthcare",
-    "price": 2370.7
+    "price": 2573.7
    },
    {
     "symbol": "INDHOTEL",
     "weight": 5.33,
     "sector": "Consumer Services",
-    "price": 906.0
+    "price": 894.3
    },
    {
     "symbol": "KOTAKBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 502.85
+    "price": 511.55
    },
    {
     "symbol": "ICICIBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 1585.5
+    "price": 1685.1
    },
    {
     "symbol": "KALYANKJIL",
     "weight": 5.33,
     "sector": "Consumer Durables",
-    "price": 652.9
+    "price": 660.65
    },
    {
     "symbol": "BHARTIARTL",
     "weight": 5.33,
     "sector": "Telecommunication",
-    "price": 2128.5
+    "price": 2146.3
    },
    {
     "symbol": "LTTS",
     "weight": 5.33,
     "sector": "Information Technology",
-    "price": 4222.6
+    "price": 4418.8
    },
    {
     "symbol": "TECHM",
     "weight": 5.33,
     "sector": "Information Technology",
-    "price": 1777.5
+    "price": 950.5
    },
    {
     "symbol": "ETERNAL",
     "weight": 5.33,
     "sector": "Consumer Services",
-    "price": 362.1
+    "price": 381.8
    },
    {
     "symbol": "PAYTM",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 1730.6
+    "price": 1838.7
    },
    {
     "symbol": "DRREDDY",
     "weight": 5.33,
     "sector": "Healthcare",
-    "price": 1380.1
+    "price": 1366.9
    },
    {
     "symbol": "MOTILALOFS",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 1235.0
+    "price": 1219.2
    },
    {
     "symbol": "PETRONET",
     "weight": 5.33,
     "sector": "Oil Gas & Consumable Fuels",
-    "price": 326.05
+    "price": 335.0
    },
    {
     "symbol": "UNIONBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 208.2
+    "price": 213.85
    }
   ],
   "publishedLatestDate": "2026-11-09",
   "overlapWithPublishedLatest": 0.35,
-  "rebalances": 130,
+  "rebalances": 131,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "ICICIBANK",
      "KALYANKJIL",
@@ -15843,7 +17277,155 @@
    "everyWeeks": 2,
    "lastSignal": "2026-11-23",
    "next": "2026-12-07"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "ICICIBANK",
+     "KALYANKJIL",
+     "MOTILALOFS",
+     "PETRONET",
+     "UNIONBANK"
+    ],
+    "out": [
+     "ADANIPORTS",
+     "COFORGE",
+     "HCLTECH",
+     "NYKAA",
+     "ZYDUSLIFE"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "ADANIPORTS",
+     "BHARTIARTL",
+     "DRREDDY",
+     "HCLTECH",
+     "LTTS",
+     "PNB",
+     "ZYDUSLIFE"
+    ],
+    "out": [
+     "AUROPHARMA",
+     "BHEL",
+     "IPCALAB",
+     "KALYANKJIL",
+     "MCX",
+     "MOTILALOFS",
+     "RADICO"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "ETERNAL",
+     "INDHOTEL",
+     "KOTAKBANK",
+     "TECHM"
+    ],
+    "out": [
+     "AJANTPHARM",
+     "GLAXO",
+     "JSWINFRA",
+     "LODHA"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "AJANTPHARM",
+     "JSWINFRA",
+     "LODHA",
+     "MCX",
+     "MOTILALOFS",
+     "NYKAA"
+    ],
+    "out": [
+     "ANTHEM",
+     "APLAPOLLO",
+     "ETERNAL",
+     "MEDANTA",
+     "MOTHERSON",
+     "NAUKRI"
+    ]
+   },
+   {
+    "signal": "2026-09-28",
+    "status": "done",
+    "in": [
+     "AUROPHARMA",
+     "ETERNAL",
+     "MEDANTA"
+    ],
+    "out": [
+     "CRISIL",
+     "FLUOROCHEM",
+     "MCX"
+    ]
+   },
+   {
+    "signal": "2026-09-14",
+    "status": "done",
+    "in": [
+     "ANTHEM",
+     "APLAPOLLO",
+     "BHEL",
+     "CRISIL",
+     "MCX"
+    ],
+    "out": [
+     "ETERNAL",
+     "EXIDEIND",
+     "FEDERALBNK",
+     "LODHA",
+     "TVSMOTOR"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "COFORGE",
+     "ETERNAL",
+     "FEDERALBNK",
+     "GLAXO",
+     "IPCALAB",
+     "MOTHERSON"
+    ],
+    "out": [
+     "ADANIENSOL",
+     "CHOLAFIN",
+     "LLOYDSME",
+     "M&MFIN",
+     "MEDANTA",
+     "NYKAA"
+    ]
+   },
+   {
+    "signal": "2026-08-17",
+    "status": "done",
+    "in": [
+     "CHOLAFIN",
+     "M&MFIN",
+     "NAUKRI",
+     "PAYTM",
+     "TVSMOTOR"
+    ],
+    "out": [
+     "ADANIENT",
+     "BHARATFORG",
+     "BHEL",
+     "FEDERALBNK",
+     "GODREJIND"
+    ]
+   }
+  ]
  },
  "allcap-multi-asset": {
   "config": {
@@ -15859,18 +17441,18 @@
    "start": "2024-11-15"
   },
   "metrics": {
-   "cagr": 6.29,
+   "cagr": 7.46,
    "maxDd": -28.27,
-   "vol": 21.37,
-   "sharpe": 0.09
+   "vol": 21.33,
+   "sharpe": 0.15
   },
-  "benchmarkCagr": 3.94,
-  "publishedCagr": 7.56,
-  "turnoverPerYear": 1881.0,
+  "benchmarkCagr": 5.5,
+  "publishedCagr": 6.29,
+  "turnoverPerYear": 1902.0,
   "calendar": {
    "2024": 3.1,
    "2025": -11.8,
-   "2026": 24.3
+   "2026": 27.2
   },
   "monthly": [
    {
@@ -15991,7 +17573,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": -2.02
+    "r": 0.3
    }
   ],
   "curve": [
@@ -16417,7 +17999,11 @@
    ],
    [
     "2026-11-29",
-    113.06
+    114.29
+   ],
+   [
+    "2026-12-06",
+    115.74
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -16426,113 +18012,113 @@
     "symbol": "LIQUIDCASE",
     "weight": 10.0,
     "sector": "Debt",
-    "price": 117.06
+    "price": 117.16
    },
    {
     "symbol": "GOLDBEES",
     "weight": 10.0,
     "sector": "Gold",
-    "price": 103.05
+    "price": 102.42
    },
    {
     "symbol": "CUPID",
     "weight": 5.33,
     "sector": "Fast Moving Consumer Goods",
-    "price": 362.15
+    "price": 419.95
    },
    {
     "symbol": "SHREEJISPG",
     "weight": 5.33,
     "sector": "Services",
-    "price": 910.0
+    "price": 922.55
    },
    {
     "symbol": "PVRINOX",
     "weight": 5.33,
     "sector": "Media Entertainment & Publication",
-    "price": 1699.7
+    "price": 1645.1
    },
    {
     "symbol": "SGMART",
     "weight": 5.33,
     "sector": "Metals & Mining",
-    "price": 1036.8
+    "price": 882.15
    },
    {
     "symbol": "SIGMAADV",
     "weight": 5.33,
     "sector": "Capital Goods",
-    "price": 939.4
+    "price": 974.9
    },
    {
     "symbol": "SUNTV",
     "weight": 5.33,
     "sector": "Media Entertainment & Publication",
-    "price": 678.8
+    "price": 642.95
    },
    {
     "symbol": "SOUTHBANK",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 58.87
+    "price": 57.97
    },
    {
     "symbol": "MBAPL",
     "weight": 5.33,
     "sector": "Chemicals",
-    "price": 192.2
+    "price": 192.46
    },
    {
     "symbol": "IGIL",
     "weight": 5.33,
     "sector": "Services",
-    "price": 431.1
+    "price": 470.9
    },
    {
     "symbol": "THELEELA",
     "weight": 5.33,
     "sector": "Consumer Services",
-    "price": 686.35
+    "price": 709.85
    },
    {
     "symbol": "SANSERA",
     "weight": 5.33,
     "sector": "Automobile and Auto Components",
-    "price": 4619.3
+    "price": 4871.1
    },
    {
     "symbol": "SKYGOLD",
     "weight": 5.33,
     "sector": "Consumer Durables",
-    "price": 819.45
+    "price": 872.4
    },
    {
     "symbol": "SAREGAMA",
     "weight": 5.33,
     "sector": "Media Entertainment & Publication",
-    "price": 657.6
+    "price": 604.4
    },
    {
     "symbol": "PNB",
     "weight": 5.33,
     "sector": "Financial Services",
-    "price": 149.75
+    "price": 149.5
    },
    {
     "symbol": "LAURUSLABS",
     "weight": 5.33,
     "sector": "Healthcare",
-    "price": 2370.7
+    "price": 2573.7
    }
   ],
   "publishedLatestDate": "2026-11-09",
   "overlapWithPublishedLatest": 0.35,
-  "rebalances": 52,
+  "rebalances": 53,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "IGIL",
      "PNB",
@@ -16696,7 +18282,155 @@
    "everyWeeks": 2,
    "lastSignal": "2026-11-23",
    "next": "2026-12-07"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "IGIL",
+     "PNB",
+     "SANSERA",
+     "SAREGAMA",
+     "SGMART",
+     "SOUTHBANK",
+     "SUNTV"
+    ],
+    "out": [
+     "DIACABS",
+     "LOTUSDEV",
+     "PCJEWELLER",
+     "SHILPAMED",
+     "STLTECH",
+     "WELCORP",
+     "WELSPUNLIV"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "MBAPL",
+     "PVRINOX",
+     "THELEELA"
+    ],
+    "out": [
+     "CYIENT",
+     "E2E",
+     "HFCL"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "CYIENT",
+     "E2E",
+     "LAURUSLABS",
+     "LOTUSDEV",
+     "PCJEWELLER",
+     "SKYGOLD"
+    ],
+    "out": [
+     "EMIL",
+     "ENTERO",
+     "FINCABLES",
+     "QPOWER",
+     "TDPOWERSYS",
+     "UNIMECH"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "FINCABLES",
+     "HFCL",
+     "QPOWER",
+     "SHREEJISPG",
+     "TDPOWERSYS",
+     "WELSPUNLIV"
+    ],
+    "out": [
+     "AVALON",
+     "LAURUSLABS",
+     "MARKSANS",
+     "PAISALO",
+     "PAYTM",
+     "REDINGTON"
+    ]
+   },
+   {
+    "signal": "2026-09-28",
+    "status": "done",
+    "in": [
+     "AVALON",
+     "EMIL",
+     "LAURUSLABS",
+     "MARKSANS",
+     "PAISALO",
+     "PAYTM",
+     "REDINGTON",
+     "UNIMECH"
+    ],
+    "out": [
+     "ATHERENERG",
+     "BLUESTONE",
+     "E2E",
+     "HAPPYFORGE",
+     "HFCL",
+     "KALYANKJIL",
+     "MANYAVAR",
+     "MBAPL"
+    ]
+   },
+   {
+    "signal": "2026-09-14",
+    "status": "done",
+    "in": [
+     "BLUESTONE",
+     "ENTERO",
+     "MANYAVAR"
+    ],
+    "out": [
+     "EMIL",
+     "QUESS",
+     "SKYGOLD"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "ATHERENERG",
+     "QUESS"
+    ],
+    "out": [
+     "AEGISLOG",
+     "LAURUSLABS"
+    ]
+   },
+   {
+    "signal": "2026-08-17",
+    "status": "done",
+    "in": [
+     "EMIL",
+     "HAPPYFORGE",
+     "LAURUSLABS",
+     "SHILPAMED",
+     "SKYGOLD",
+     "WELCORP"
+    ],
+    "out": [
+     "ASTRAMICRO",
+     "CARTRADE",
+     "CEMPRO",
+     "PAISALO",
+     "QUESS",
+     "THANGAMAYL"
+    ]
+   }
+  ]
  },
  "focused-alpha-5": {
   "config": {
@@ -16712,21 +18446,21 @@
    "start": "2021-11-19"
   },
   "metrics": {
-   "cagr": 22.72,
+   "cagr": 23.61,
    "maxDd": -44.47,
-   "vol": 30.64,
-   "sharpe": 0.62
+   "vol": 30.62,
+   "sharpe": 0.65
   },
-  "benchmarkCagr": 7.79,
-  "publishedCagr": 46.5,
-  "turnoverPerYear": 1168.0,
+  "benchmarkCagr": 8.43,
+  "publishedCagr": 22.72,
+  "turnoverPerYear": 1188.0,
   "calendar": {
    "2021": 2.8,
    "2022": 22.7,
    "2023": 87.7,
    "2024": 48.4,
    "2025": -9.9,
-   "2026": -12.0
+   "2026": -8.4
   },
   "monthly": [
    {
@@ -17027,7 +18761,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": 5.17
+    "r": 9.51
    }
   ],
   "curve": [
@@ -18077,7 +19811,11 @@
    ],
    [
     "2026-11-29",
-    278.4
+    281.63
+   ],
+   [
+    "2026-12-06",
+    289.89
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -18086,41 +19824,41 @@
     "symbol": "LAURUSLABS",
     "weight": 20.0,
     "sector": "Healthcare",
-    "price": 2370.7
+    "price": 2573.7
    },
    {
     "symbol": "PAYTM",
     "weight": 20.0,
     "sector": "Financial Services",
-    "price": 1730.6
+    "price": 1838.7
    },
    {
     "symbol": "INDHOTEL",
     "weight": 20.0,
     "sector": "Consumer Services",
-    "price": 906.0
+    "price": 894.3
    },
    {
     "symbol": "KALYANKJIL",
     "weight": 20.0,
     "sector": "Consumer Durables",
-    "price": 652.9
+    "price": 660.65
    },
    {
     "symbol": "ETERNAL",
     "weight": 20.0,
     "sector": "Consumer Services",
-    "price": 362.1
+    "price": 381.8
    }
   ],
   "publishedLatestDate": "2026-11-02",
   "overlapWithPublishedLatest": 0.2,
-  "rebalances": 87,
+  "rebalances": 88,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "ETERNAL",
      "INDHOTEL",
@@ -18234,7 +19972,105 @@
    "everyWeeks": 3,
    "lastSignal": "2026-11-23",
    "next": "2026-12-14"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "ETERNAL",
+     "INDHOTEL",
+     "KALYANKJIL"
+    ],
+    "out": [
+     "COFORGE",
+     "DIVISLAB",
+     "TECHM"
+    ]
+   },
+   {
+    "signal": "2026-11-02",
+    "status": "done",
+    "in": [
+     "COFORGE",
+     "TECHM"
+    ],
+    "out": [
+     "KALYANKJIL",
+     "RADICO"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [],
+    "out": []
+   },
+   {
+    "signal": "2026-09-21",
+    "status": "done",
+    "in": [
+     "KALYANKJIL"
+    ],
+    "out": [
+     "FLUOROCHEM"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "DIVISLAB",
+     "FLUOROCHEM",
+     "PAYTM"
+    ],
+    "out": [
+     "ADANIENSOL",
+     "M&MFIN",
+     "NYKAA"
+    ]
+   },
+   {
+    "signal": "2026-08-10",
+    "status": "done",
+    "in": [
+     "M&MFIN",
+     "RADICO"
+    ],
+    "out": [
+     "ADANIGREEN",
+     "PHOENIXLTD"
+    ]
+   },
+   {
+    "signal": "2026-07-20",
+    "status": "done",
+    "in": [
+     "ADANIENSOL",
+     "LAURUSLABS",
+     "NYKAA",
+     "PHOENIXLTD"
+    ],
+    "out": [
+     "BHEL",
+     "GVT&D",
+     "IDEA",
+     "THERMAX"
+    ]
+   },
+   {
+    "signal": "2026-06-29",
+    "status": "done",
+    "in": [
+     "GVT&D",
+     "IDEA"
+    ],
+    "out": [
+     "ADANIPOWER",
+     "LLOYDSME"
+    ]
+   }
+  ]
  },
  "energy-basket": {
   "config": {
@@ -18250,21 +20086,21 @@
    "start": "2021-11-19"
   },
   "metrics": {
-   "cagr": 26.07,
+   "cagr": 25.98,
    "maxDd": -35.0,
-   "vol": 24.57,
+   "vol": 24.53,
    "sharpe": 0.82
   },
-  "benchmarkCagr": 7.79,
-  "publishedCagr": 20.51,
-  "turnoverPerYear": 1994.0,
+  "benchmarkCagr": 8.43,
+  "publishedCagr": 26.07,
+  "turnoverPerYear": 1991.0,
   "calendar": {
    "2021": -0.5,
    "2022": 3.5,
    "2023": 114.7,
    "2024": 33.6,
    "2025": -4.4,
-   "2026": 13.0
+   "2026": 13.1
   },
   "monthly": [
    {
@@ -18565,7 +20401,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": 2.89
+    "r": 2.98
    }
   ],
   "curve": [
@@ -18827,7 +20663,7 @@
    ],
    [
     "2023-02-19",
-    104.66
+    104.65
    ],
    [
     "2023-02-26",
@@ -19179,7 +21015,7 @@
    ],
    [
     "2024-10-27",
-    299.48
+    299.47
    ],
    [
     "2024-11-03",
@@ -19615,80 +21451,92 @@
    ],
    [
     "2026-11-29",
-    318.66
+    317.94
+   ],
+   [
+    "2026-12-06",
+    318.94
    ]
   ],
-  "portfolioAsOf": "2026-11-23",
+  "portfolioAsOf": "2026-11-30",
   "portfolio": [
    {
     "symbol": "PETRONET",
     "weight": 10.0,
     "sector": "Oil Gas & Consumable Fuels",
-    "price": 326.05
-   },
-   {
-    "symbol": "AEGISLOG",
-    "weight": 10.0,
-    "sector": "Oil Gas & Consumable Fuels",
-    "price": 1158.6
+    "price": 335.0
    },
    {
     "symbol": "GAIL",
     "weight": 10.0,
     "sector": "Oil Gas & Consumable Fuels",
-    "price": 185.6
-   },
-   {
-    "symbol": "CASTROLIND",
-    "weight": 10.0,
-    "sector": "Oil Gas & Consumable Fuels",
-    "price": 190.35
-   },
-   {
-    "symbol": "HINDPETRO",
-    "weight": 10.0,
-    "sector": "Oil Gas & Consumable Fuels",
-    "price": 385.0
-   },
-   {
-    "symbol": "BHEL",
-    "weight": 10.0,
-    "sector": "Capital Goods",
-    "price": 415.7
+    "price": 190.63
    },
    {
     "symbol": "RELIANCE",
     "weight": 10.0,
     "sector": "Oil Gas & Consumable Fuels",
-    "price": 1351.0
+    "price": 1383.4
    },
    {
     "symbol": "IOC",
     "weight": 10.0,
     "sector": "Oil Gas & Consumable Fuels",
-    "price": 145.0
+    "price": 142.91
+   },
+   {
+    "symbol": "AEGISLOG",
+    "weight": 10.0,
+    "sector": "Oil Gas & Consumable Fuels",
+    "price": 1286.5
+   },
+   {
+    "symbol": "HINDPETRO",
+    "weight": 10.0,
+    "sector": "Oil Gas & Consumable Fuels",
+    "price": 386.0
+   },
+   {
+    "symbol": "BHEL",
+    "weight": 10.0,
+    "sector": "Capital Goods",
+    "price": 434.5
    },
    {
     "symbol": "ADANIGREEN",
     "weight": 10.0,
     "sector": "Power",
-    "price": 1391.0
+    "price": 1274.8
+   },
+   {
+    "symbol": "CASTROLIND",
+    "weight": 10.0,
+    "sector": "Oil Gas & Consumable Fuels",
+    "price": 188.66
    },
    {
     "symbol": "ADANIENSOL",
     "weight": 10.0,
     "sector": "Power",
-    "price": 1470.0
+    "price": 1328.9
    }
   ],
   "publishedLatestDate": "2026-11-16",
   "overlapWithPublishedLatest": 0.9,
-  "rebalances": 261,
+  "rebalances": 262,
   "changes": [
    {
-    "signal": "2026-11-23",
+    "signal": "2026-11-30",
     "exec": null,
     "status": "pending",
+    "size": 10,
+    "in": [],
+    "out": []
+   },
+   {
+    "signal": "2026-11-23",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "RELIANCE"
     ],
@@ -19784,27 +21632,107 @@
      "OIL"
     ],
     "size": 10
-   },
-   {
-    "signal": "2026-10-05",
-    "exec": "2026-10-06",
-    "status": "done",
-    "in": [
-     "OIL",
-     "PETRONET"
-    ],
-    "out": [
-     "ABB",
-     "ADANIENSOL"
-    ],
-    "size": 10
    }
   ],
   "schedule": {
    "everyWeeks": 1,
-   "lastSignal": "2026-11-23",
-   "next": "2026-11-30"
-  }
+   "lastSignal": "2026-11-30",
+   "next": "2026-12-07"
+  },
+  "computed": [
+   {
+    "signal": "2026-11-30",
+    "status": "pending",
+    "in": [],
+    "out": []
+   },
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "RELIANCE"
+    ],
+    "out": [
+     "NHPC"
+    ]
+   },
+   {
+    "signal": "2026-11-16",
+    "status": "done",
+    "in": [
+     "HINDPETRO",
+     "IOC"
+    ],
+    "out": [
+     "OIL",
+     "TDPOWERSYS"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "ADANIENSOL",
+     "NHPC"
+    ],
+    "out": [
+     "CGPOWER",
+     "COALINDIA"
+    ]
+   },
+   {
+    "signal": "2026-11-02",
+    "status": "done",
+    "in": [
+     "CGPOWER",
+     "GAIL"
+    ],
+    "out": [
+     "ADANIENSOL",
+     "ADANIPOWER"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "ADANIENSOL",
+     "ADANIPOWER",
+     "COALINDIA",
+     "OIL"
+    ],
+    "out": [
+     "ABB",
+     "CGPOWER",
+     "GVT&D",
+     "SIEMENS"
+    ]
+   },
+   {
+    "signal": "2026-10-19",
+    "status": "done",
+    "in": [
+     "ABB",
+     "GVT&D"
+    ],
+    "out": [
+     "ADANIENSOL",
+     "ADANIPOWER"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "ADANIENSOL",
+     "ADANIPOWER"
+    ],
+    "out": [
+     "GAIL",
+     "OIL"
+    ]
+   }
+  ]
  },
  "healthcare-basket": {
   "config": {
@@ -19820,21 +21748,21 @@
    "start": "2021-11-19"
   },
   "metrics": {
-   "cagr": 22.34,
+   "cagr": 23.12,
    "maxDd": -27.14,
    "vol": 17.98,
-   "sharpe": 0.87
+   "sharpe": 0.91
   },
-  "benchmarkCagr": 7.79,
-  "publishedCagr": 19.35,
-  "turnoverPerYear": 1555.0,
+  "benchmarkCagr": 8.43,
+  "publishedCagr": 22.34,
+  "turnoverPerYear": 1553.0,
   "calendar": {
    "2021": 2.9,
    "2022": -18.9,
    "2023": 59.7,
    "2024": 48.3,
    "2025": 4.1,
-   "2026": 33.3
+   "2026": 38.1
   },
   "monthly": [
    {
@@ -20135,7 +22063,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": 2.44
+    "r": 6.13
    }
   ],
   "curve": [
@@ -21185,80 +23113,96 @@
    ],
    [
     "2026-11-29",
-    274.22
+    278.78
+   ],
+   [
+    "2026-12-06",
+    284.12
    ]
   ],
-  "portfolioAsOf": "2026-11-23",
+  "portfolioAsOf": "2026-11-30",
   "portfolio": [
    {
     "symbol": "LAURUSLABS",
     "weight": 10.0,
     "sector": "Healthcare",
-    "price": 2370.7
-   },
-   {
-    "symbol": "GLAND",
-    "weight": 10.0,
-    "sector": "Healthcare",
-    "price": 3297.4
+    "price": 2573.7
    },
    {
     "symbol": "SAILIFE",
     "weight": 10.0,
     "sector": "Healthcare",
-    "price": 1809.1
+    "price": 1827.6
+   },
+   {
+    "symbol": "GLAND",
+    "weight": 10.0,
+    "sector": "Healthcare",
+    "price": 3468.8
    },
    {
     "symbol": "PPLPHARMA",
     "weight": 10.0,
     "sector": "Healthcare",
-    "price": 236.89
-   },
-   {
-    "symbol": "ACUTAAS",
-    "weight": 10.0,
-    "sector": "Healthcare",
-    "price": 3875.0
-   },
-   {
-    "symbol": "AUROPHARMA",
-    "weight": 10.0,
-    "sector": "Healthcare",
-    "price": 1796.5
+    "price": 239.93
    },
    {
     "symbol": "GLENMARK",
     "weight": 10.0,
     "sector": "Healthcare",
-    "price": 2657.0
+    "price": 2779.0
+   },
+   {
+    "symbol": "ACUTAAS",
+    "weight": 10.0,
+    "sector": "Healthcare",
+    "price": 4085.0
+   },
+   {
+    "symbol": "SYNGENE",
+    "weight": 10.0,
+    "sector": "Healthcare",
+    "price": 450.95
    },
    {
     "symbol": "LALPATHLAB",
     "weight": 10.0,
     "sector": "Healthcare",
-    "price": 2040.5
+    "price": 2006.2
+   },
+   {
+    "symbol": "AUROPHARMA",
+    "weight": 10.0,
+    "sector": "Healthcare",
+    "price": 1858.0
    },
    {
     "symbol": "MANKIND",
     "weight": 10.0,
     "sector": "Healthcare",
-    "price": 2615.1
-   },
-   {
-    "symbol": "ANTHEM",
-    "weight": 10.0,
-    "sector": "Healthcare",
-    "price": 957.35
+    "price": 2730.0
    }
   ],
   "publishedLatestDate": "2026-11-16",
   "overlapWithPublishedLatest": 0.9,
-  "rebalances": 261,
+  "rebalances": 262,
   "changes": [
    {
-    "signal": "2026-11-23",
+    "signal": "2026-11-30",
     "exec": null,
     "status": "pending",
+    "size": 10,
+    "in": [
+     "SYNGENE"
+    ],
+    "out": [
+     "ANTHEM"
+    ]
+   },
+   {
+    "signal": "2026-11-23",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "MANKIND"
     ],
@@ -21342,27 +23286,99 @@
      "WOCKPHARMA"
     ],
     "size": 10
-   },
-   {
-    "signal": "2026-10-05",
-    "exec": "2026-10-06",
-    "status": "done",
-    "in": [
-     "AJANTPHARM",
-     "LALPATHLAB"
-    ],
-    "out": [
-     "ANTHEM",
-     "PPLPHARMA"
-    ],
-    "size": 10
    }
   ],
   "schedule": {
    "everyWeeks": 1,
-   "lastSignal": "2026-11-23",
-   "next": "2026-11-30"
-  }
+   "lastSignal": "2026-11-30",
+   "next": "2026-12-07"
+  },
+  "computed": [
+   {
+    "signal": "2026-11-30",
+    "status": "pending",
+    "in": [
+     "SYNGENE"
+    ],
+    "out": [
+     "ANTHEM"
+    ]
+   },
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "MANKIND"
+    ],
+    "out": [
+     "IPCALAB"
+    ]
+   },
+   {
+    "signal": "2026-11-16",
+    "status": "done",
+    "in": [
+     "ANTHEM",
+     "GLENMARK"
+    ],
+    "out": [
+     "AJANTPHARM",
+     "GRANULES"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [],
+    "out": []
+   },
+   {
+    "signal": "2026-11-02",
+    "status": "done",
+    "in": [
+     "AJANTPHARM"
+    ],
+    "out": [
+     "WOCKPHARMA"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "GRANULES",
+     "WOCKPHARMA"
+    ],
+    "out": [
+     "AJANTPHARM",
+     "ANTHEM"
+    ]
+   },
+   {
+    "signal": "2026-10-19",
+    "status": "done",
+    "in": [
+     "ACUTAAS",
+     "PPLPHARMA"
+    ],
+    "out": [
+     "GLAXO",
+     "GRANULES"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "ANTHEM",
+     "GRANULES"
+    ],
+    "out": [
+     "MEDANTA",
+     "WOCKPHARMA"
+    ]
+   }
+  ]
  },
  "dynamic-asset-allocator": {
   "config": {
@@ -21374,20 +23390,20 @@
    "start": "2022-11-25"
   },
   "metrics": {
-   "cagr": 42.34,
+   "cagr": 42.93,
    "maxDd": -18.94,
    "vol": 21.08,
-   "sharpe": 1.51
+   "sharpe": 1.53
   },
-  "benchmarkCagr": 8.19,
-  "publishedCagr": 42.97,
-  "turnoverPerYear": 1832.0,
+  "benchmarkCagr": 8.99,
+  "publishedCagr": 42.34,
+  "turnoverPerYear": 1863.0,
   "calendar": {
    "2022": 2.5,
    "2023": 83.0,
    "2024": 85.8,
    "2025": 7.7,
-   "2026": 9.2
+   "2026": 11.7
   },
   "monthly": [
    {
@@ -21628,7 +23644,7 @@
    {
     "y": 2026,
     "m": 11,
-    "r": -2.95
+    "r": -0.67
    }
   ],
   "curve": [
@@ -22470,7 +24486,11 @@
    ],
    [
     "2026-11-29",
-    409.72
+    412.16
+   ],
+   [
+    "2026-12-06",
+    419.35
    ]
   ],
   "portfolioAsOf": "2026-11-23",
@@ -22479,101 +24499,101 @@
     "symbol": "CUPID",
     "weight": 6.67,
     "sector": "Fast Moving Consumer Goods",
-    "price": 362.15
+    "price": 419.95
    },
    {
     "symbol": "SHREEJISPG",
     "weight": 6.67,
     "sector": "Services",
-    "price": 910.0
+    "price": 922.55
    },
    {
     "symbol": "PVRINOX",
     "weight": 6.67,
     "sector": "Media Entertainment & Publication",
-    "price": 1699.7
+    "price": 1645.1
    },
    {
     "symbol": "SGMART",
     "weight": 6.67,
     "sector": "Metals & Mining",
-    "price": 1036.8
+    "price": 882.15
    },
    {
     "symbol": "SIGMAADV",
     "weight": 6.67,
     "sector": "Capital Goods",
-    "price": 939.4
+    "price": 974.9
    },
    {
     "symbol": "SUNTV",
     "weight": 6.67,
     "sector": "Media Entertainment & Publication",
-    "price": 678.8
+    "price": 642.95
    },
    {
     "symbol": "SOUTHBANK",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 58.87
+    "price": 57.97
    },
    {
     "symbol": "MBAPL",
     "weight": 6.67,
     "sector": "Chemicals",
-    "price": 192.2
+    "price": 192.46
    },
    {
     "symbol": "IGIL",
     "weight": 6.67,
     "sector": "Services",
-    "price": 431.1
+    "price": 470.9
    },
    {
     "symbol": "THELEELA",
     "weight": 6.67,
     "sector": "Consumer Services",
-    "price": 686.35
+    "price": 709.85
    },
    {
     "symbol": "SANSERA",
     "weight": 6.67,
     "sector": "Automobile and Auto Components",
-    "price": 4619.3
+    "price": 4871.1
    },
    {
     "symbol": "SKYGOLD",
     "weight": 6.67,
     "sector": "Consumer Durables",
-    "price": 819.45
+    "price": 872.4
    },
    {
     "symbol": "SAREGAMA",
     "weight": 6.67,
     "sector": "Media Entertainment & Publication",
-    "price": 657.6
+    "price": 604.4
    },
    {
     "symbol": "PNB",
     "weight": 6.67,
     "sector": "Financial Services",
-    "price": 149.75
+    "price": 149.5
    },
    {
     "symbol": "LAURUSLABS",
     "weight": 6.67,
     "sector": "Healthcare",
-    "price": 2370.7
+    "price": 2573.7
    }
   ],
   "publishedLatestDate": "2026-11-09",
   "overlapWithPublishedLatest": 0.29,
-  "rebalances": 104,
+  "rebalances": 105,
   "changes": [
    {
     "signal": "2026-11-23",
-    "exec": null,
-    "status": "pending",
+    "exec": "2026-11-25",
+    "status": "done",
     "in": [
      "IGIL",
      "PNB",
@@ -22738,6 +24758,155 @@
    "everyWeeks": 2,
    "lastSignal": "2026-11-23",
    "next": "2026-12-07"
-  }
+  },
+  "computed": [
+   {
+    "signal": "2026-11-23",
+    "status": "done",
+    "in": [
+     "IGIL",
+     "PNB",
+     "SANSERA",
+     "SAREGAMA",
+     "SGMART",
+     "SOUTHBANK",
+     "SUNTV"
+    ],
+    "out": [
+     "DIACABS",
+     "GOLDBEES",
+     "LOTUSDEV",
+     "PCJEWELLER",
+     "SHILPAMED",
+     "STLTECH",
+     "WELCORP",
+     "WELSPUNLIV"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "MBAPL",
+     "PVRINOX",
+     "THELEELA"
+    ],
+    "out": [
+     "CYIENT",
+     "E2E",
+     "HFCL"
+    ]
+   },
+   {
+    "signal": "2026-10-26",
+    "status": "done",
+    "in": [
+     "CYIENT",
+     "E2E",
+     "LAURUSLABS",
+     "LOTUSDEV",
+     "PCJEWELLER",
+     "SKYGOLD"
+    ],
+    "out": [
+     "EMIL",
+     "ENTERO",
+     "FINCABLES",
+     "QPOWER",
+     "TDPOWERSYS",
+     "UNIMECH"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "FINCABLES",
+     "HFCL",
+     "QPOWER",
+     "SHREEJISPG",
+     "TDPOWERSYS",
+     "WELSPUNLIV"
+    ],
+    "out": [
+     "AVALON",
+     "LAURUSLABS",
+     "MARKSANS",
+     "PAISALO",
+     "PAYTM",
+     "REDINGTON"
+    ]
+   },
+   {
+    "signal": "2026-09-28",
+    "status": "done",
+    "in": [
+     "AVALON",
+     "EMIL",
+     "LAURUSLABS",
+     "MARKSANS",
+     "PAISALO",
+     "PAYTM",
+     "REDINGTON",
+     "UNIMECH"
+    ],
+    "out": [
+     "ATHERENERG",
+     "BLUESTONE",
+     "E2E",
+     "HAPPYFORGE",
+     "HFCL",
+     "KALYANKJIL",
+     "MANYAVAR",
+     "MBAPL"
+    ]
+   },
+   {
+    "signal": "2026-09-14",
+    "status": "done",
+    "in": [
+     "BLUESTONE",
+     "ENTERO",
+     "MANYAVAR"
+    ],
+    "out": [
+     "EMIL",
+     "QUESS",
+     "SKYGOLD"
+    ]
+   },
+   {
+    "signal": "2026-08-31",
+    "status": "done",
+    "in": [
+     "ATHERENERG",
+     "QUESS"
+    ],
+    "out": [
+     "AEGISLOG",
+     "LAURUSLABS"
+    ]
+   },
+   {
+    "signal": "2026-08-17",
+    "status": "done",
+    "in": [
+     "EMIL",
+     "HAPPYFORGE",
+     "LAURUSLABS",
+     "SHILPAMED",
+     "SKYGOLD",
+     "WELCORP"
+    ],
+    "out": [
+     "ASTRAMICRO",
+     "CARTRADE",
+     "CEMPRO",
+     "PAISALO",
+     "QUESS",
+     "THANGAMAYL"
+    ]
+   }
+  ]
  }
 }
