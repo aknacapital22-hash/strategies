@@ -69,7 +69,6 @@ export default function IndexFinder({ baskets }: { baskets: CardData[] }) {
           <div className="mt-4 rounded-2xl bg-[var(--gain-ink)]/10 p-4">
             <p className="text-sm text-pmuted">₹1 lakh would have become, <b>before charges</b></p>
             <p className="num up mt-1 text-4xl font-extrabold">{lakh(found.value)}</p>
-            <p className="num mt-1 text-sm font-bold" data-after>After trading charges: {lakh(found.after)}</p>
             <p className="num mt-1 text-sm text-pmuted">in {duration(found.start, found.end)}. {found.bmName} gave {lakh(found.bmValue)}.</p>
             <p className="num mt-2 text-sm font-semibold">Risk: {riskWord(found.risk)} · Start with just {found.minimum}</p>
           </div>

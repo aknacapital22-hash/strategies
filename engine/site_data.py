@@ -96,7 +96,7 @@ def entry(old, nav, rebalances, result, market, net_nav=None):
     """One basket's website entry. `old` supplies the name, kind, risk label and wording.
 
     `nav` is the back test before trading charges, which the website shows as its main figures. `net_nav` is the same
-    test after them: it is shown beside the main figures and used for every comparison with the market.
+    test after them: it is kept in the data for the safety checks and is not shown on the website.
     """
     e = dict(old)
     net_nav = nav if net_nav is None else net_nav
@@ -125,9 +125,9 @@ def entry(old, nav, rebalances, result, market, net_nav=None):
     e["universe"] = re.sub(r"every (?:\d+ )?weeks?", cadence, re.sub(r"\b\d+ stocks\b", f"{count} stocks", old["universe"]))
     summary = re.sub(r"holds \d+ stocks", f"holds {count} stocks", old["summary"])
     summary = re.sub(r"rebalanced (?:weekly|every (?:\d+ )?weeks?)", f"rebalanced {cadence}", summary)
-    figure = (f"Model CAGR {minus(e['cagr'], 1)}% before trading charges and {minus(e['net']['cagr'], 1)}% after them"
+    figure = (f"Model CAGR {minus(e['cagr'], 1)}% before charges"
               if e["tested"] else "Past results are not shown yet")
-    summary = re.sub(r"Model CAGR [−\-\d.]+%(?: before trading charges and [−\-\d.]+% after them)?|Past results are not shown yet", lambda _: figure, summary)
+    summary = re.sub(r"Model CAGR [−\-\d.]+%(?: before charges| before trading charges(?: and [−\-\d.]+% after them)?)?|Past results are not shown yet", lambda _: figure, summary)
     e["summary"] = re.sub(r"as of \d{1,2} \w{3} \d{4}", f"as of {end}", summary)
     sched = result["schedule"]
     e["rebalances"] = dict(count=str(rebalances), latest=day(sched["lastSignal"]), next=day(sched["next"]))
@@ -138,7 +138,7 @@ def backtest_line(e):
     if not e["tested"]:
         return "Past results are not shown: who was in this basket's index on past dates is not known yet."
     since = f"a year since inception on {e['growth']['start']}"
-    return (f"{minus(e['cagr'])}% {since}, to {e['growth']['end']}, before trading charges ({minus(e['net']['cagr'])}% after estimated charges), against "
+    return (f"{minus(e['cagr'])}% {since}, to {e['growth']['end']}, before charges, against "
             f"{minus(e['benchmark']['cagr'])}% for the {e['benchmark']['name']} over the same window. Deepest fall before charges {minus(e['maxDdExact'])}%. "
             "Not a promise of future returns.")
 

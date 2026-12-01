@@ -79,7 +79,7 @@ async function Baskets() {
 
                   <dl className="num mt-4 grid grid-cols-3 gap-2 border-t border-pline pt-4 text-sm">
                     {s.net ? (
-                      <div><dt className="text-[11px] text-pmuted">₹1 lakh became, before charges*</dt><dd className="up font-bold">{lakh(s.growth!.model)}</dd><dd className="text-[11px] text-pmuted">after trading charges {lakh(s.net.model)}, in {duration(s.growth!.start, s.growth!.end)}</dd></div>
+                      <div><dt className="text-[11px] text-pmuted">₹1 lakh became, before charges*</dt><dd className="up font-bold">{lakh(s.growth!.model)}</dd><dd className="text-[11px] text-pmuted">in {duration(s.growth!.start, s.growth!.end)}</dd></div>
                     ) : (
                       <div><dt className="text-[11px] text-pmuted">Past results</dt><dd className="font-bold">Not shown yet</dd></div>
                     )}

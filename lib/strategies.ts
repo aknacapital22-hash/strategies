@@ -14,7 +14,7 @@ export type Strategy = {
   /** cagr, maxDd, growth, calendar, monthly, drawdowns and rolling are all before trading charges. */
   cagr: number;
   maxDd: number;
-  /** The same test after estimated trading charges. Every comparison with the market uses this. null when not tested. */
+  /** The same test after estimated trading charges. Kept for checks; the website does not show it. null when not tested. */
   net: { cagr: number; maxDd: number; model: number } | null;
   minimum: string;
   /** Finished trades of the back test. The biggest gains are always shown with how many of all trades gained. */

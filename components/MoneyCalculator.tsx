@@ -14,10 +14,9 @@ export default function MoneyCalculator({ baskets, first }: { baskets: CardData[
   const [amount, setAmount] = useState(AMOUNTS[0]);
   const [slug, setSlug] = useState(first);
   const s = baskets.find((b) => b.slug === slug) ?? baskets[0];
-  const best = baskets.reduce((a, b) => (b.after > a.after ? b : a));
+  const best = baskets.reduce((a, b) => (b.value > a.value ? b : a));
   const times = amount / 100000;
-  const result = s.value * times, after = s.after * times, index = s.bmValue * times; // on the "₹1 lakh = 100" scale, so lakh() reads it
-  const extra = after - index; // compared after trading charges
+  const result = s.value * times, index = s.bmValue * times; // on the "₹1 lakh = 100" scale, so lakh() reads it
   const top = Math.max(result, index);
 
   return (
@@ -39,15 +38,11 @@ export default function MoneyCalculator({ baskets, first }: { baskets: CardData[
         <p className="text-sm text-pmuted">{label(amount)} would have become, <b>before charges</b></p>
         <p className="num up mt-1 text-5xl font-extrabold" data-result>{lakh(result)}</p>
         <p className="mt-1 text-sm text-pmuted">in {duration(s.start, s.end)} ({s.start} to {s.end})</p>
-        <p className="num mt-2 text-lg font-bold" data-after>After trading charges: {lakh(after)}</p>
-        <p className="num mt-3 inline-block rounded-full bg-page2 px-3 py-1.5 text-sm font-bold">
-          {extra >= 0 ? "🏆 " : ""}{lakh(Math.abs(extra))} {extra >= 0 ? "more" : "less"} than {s.bmName}, after charges
-        </p>
         <div className="mt-3 text-[var(--gain-ink)]" aria-hidden><SparkSvg line={s.spark} /></div>
       </div>
 
       <ul className="mt-4 space-y-3">
-        {([[`${s.name}, before charges`, result, "bg-aink opacity-50"], [`${s.name}, after trading charges`, after, "bg-aink"], [`Market (${s.bmName})`, index, "bg-[var(--page-muted)] opacity-60"]] as const).map(([name, v, tone]) => (
+        {([[`${s.name}, before charges`, result, "bg-aink"], [`Market (${s.bmName})`, index, "bg-[var(--page-muted)] opacity-60"]] as const).map(([name, v, tone]) => (
           <li key={name} className="text-sm">
             <div className="flex justify-between gap-3"><span>{name}</span><b className="num">{lakh(v)}</b></div>
             <div className="mt-1.5 h-2.5 rounded-full bg-page3" aria-hidden><div className={`h-2.5 rounded-full transition-all duration-500 ${tone}`} style={{ width: `${(v / top) * 100}%` }} /></div>
@@ -57,8 +52,8 @@ export default function MoneyCalculator({ baskets, first }: { baskets: CardData[
 
       <Link href={`/strategies/${s.slug}#holdings`} className="btn btn-primary mt-5 w-full !py-3.5 !text-base">See what&apos;s inside {s.name} →</Link>
       <p className="mt-3 text-xs leading-relaxed text-pmuted">
-        {s.slug === best.slug ? `This is the top result after charges of the ${baskets.length} baskets we sell. Others did less. We stopped selling some weaker ones. ` : ""}
-        Before charges means no costs are taken out. After trading charges takes out only a guess for trading costs, not our price, other charges or tax. {PAST_NOTE} <Link href={`/strategies/${s.slug}#risk`} className="font-medium text-aink hover:underline">See the risks</Link>
+        {s.slug === best.slug ? `This is the top result of the ${baskets.length} baskets we sell. Others did less. We stopped selling some weaker ones. ` : ""}
+        Before charges means no costs or tax are taken out, so you would keep less. {PAST_NOTE} <Link href={`/strategies/${s.slug}#risk`} className="font-medium text-aink hover:underline">See the risks</Link>
       </p>
     </div>
   );

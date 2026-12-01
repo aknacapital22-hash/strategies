@@ -38,7 +38,7 @@ export default function Home() {
   const cards = list.map(cardData);
   const tested = list.filter((s) => s.tested); // only these have past results to draw or compare
   const testedCards = cards.filter((c) => c.tested);
-  const best = testedCards.reduce((a, b) => (b.after > a.after ? b : a));
+  const best = testedCards.reduce((a, b) => (b.value > a.value ? b : a));
 
   return (
     <>

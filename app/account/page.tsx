@@ -56,7 +56,7 @@ async function Account() {
             <li key={s.slug} className="flex flex-wrap items-center justify-between gap-3 p-4" data-basket={s.slug}>
               <div>
                 <Link href={`/strategies/${s.slug}`} className="font-semibold hover:underline">{s.name}</Link>
-                <p className="num text-sm text-pmuted">{s.net ? `₹1 lakh became ${lakh(s.growth!.model)} before charges (${lakh(s.net.model)} after trading charges) in ${duration(s.growth!.start, s.growth!.end)}*` : "Past results not shown yet"} · {riskWord(s.risk)} risk</p>
+                <p className="num text-sm text-pmuted">{s.net ? `₹1 lakh became ${lakh(s.growth!.model)} before charges in ${duration(s.growth!.start, s.growth!.end)}*` : "Past results not shown yet"} · {riskWord(s.risk)} risk</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {mine.kind === "active" && <span className="num mr-2 text-xs text-pmuted">Active until {dateIN(mine.until)}{mine.canRenew ? ` · ${mine.daysLeft} day${mine.daysLeft === 1 ? "" : "s"} left` : ""}</span>}

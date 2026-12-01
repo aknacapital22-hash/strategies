@@ -4,12 +4,11 @@ import { SparkSvg } from "./Sparkline";
 import { NOT_SHOWN, duration, kindWord, lakh, riskWord } from "@/lib/plain";
 
 /** Only the fields a card shows, so the full strategy data never ships to the browser. */
-export type CardData = { slug: string; name: string; kind: string; risk: string; about: string; minimum: string; spark: string; tested: boolean; value: number; after: number; start: string; end: string; bmName: string; bmValue: number };
+export type CardData = { slug: string; name: string; kind: string; risk: string; about: string; minimum: string; spark: string; tested: boolean; value: number; start: string; end: string; bmName: string; bmValue: number };
 
 /** One basket, told the simple way: what ₹1 lakh would have become, next to the index over the same time. */
 export default function BasketCard({ s, extra, level = "h3" }: { s: CardData; extra?: ReactNode; level?: "h2" | "h3" }) {
   const Title = level;
-  const ahead = s.after - s.bmValue; // compared after trading charges, never before them
   return (
     <Link href={`/strategies/${s.slug}`} className="card card-link flex flex-col p-5" data-card={s.slug}>
       <span className="chip w-fit">{kindWord(s.kind)}</span>
@@ -22,9 +21,7 @@ export default function BasketCard({ s, extra, level = "h3" }: { s: CardData; ex
             <p className="text-xs text-pmuted">₹1 lakh would have become, <b>before charges</b></p>
             <p className="num up mt-1 text-3xl font-extrabold">{lakh(s.value)}</p>
             <p className="text-xs text-pmuted">in {duration(s.start, s.end)}</p>
-            <p className="num mt-2 text-sm font-bold" data-after>After trading charges: {lakh(s.after)}</p>
-            <p className="num mt-2 border-t border-pline pt-2 text-sm font-bold">{ahead >= 0 ? "🏆 " : ""}{lakh(Math.abs(ahead))} {ahead >= 0 ? "more" : "less"} than {s.bmName}, after charges</p>
-            <p className="num mt-0.5 text-xs text-pmuted">{s.bmName} gave: {lakh(s.bmValue)}</p>
+            <p className="num mt-2 border-t border-pline pt-2 text-xs text-pmuted">{s.bmName} gave: {lakh(s.bmValue)}</p>
           </div>
           <div className="mt-3"><SparkSvg line={s.spark} /></div>
         </>
