@@ -1,4 +1,5 @@
 // The buttons for one basket on its strategy page, chosen by where the visitor stands with it.
+import { RETIRED_NOTE, isOnSale } from "@/lib/offer";
 import Link from "next/link";
 import { PER_DAY, PRICE_LINE, dateIN } from "@/lib/pricing";
 import { payHref, type BasketState } from "@/lib/subscription";
@@ -23,11 +24,13 @@ export function basketActions(slug: string, s: BasketState): { main: Action; oth
     return { main: holdings, other: { href: "#rebalance", label: "Rebalance" } };
   }
   if (s.kind === "pending") return { main: { href: payHref(s.request.slug, s.request.id), label: "Payment status" } };
+  if (!isOnSale(slug)) return { main: { href: "/strategies", label: "See our baskets" } };
   if (s.kind === "expired") return { main: { href: subscribe, label: "Renew" } };
   return { main: { href: subscribe, label: "See what's inside" } };
 }
 
-export function basketNote(s: BasketState): string {
+export function basketNote(s: BasketState, slug: string): string {
+  if (!isOnSale(slug) && s.kind !== "pending") return s.kind === "active" ? `Your plan is on till ${dateIN(s.until)}. ${RETIRED_NOTE}` : RETIRED_NOTE;
   if (s.kind === "active") {
     if (s.viaAll) return `Your plan is on till ${dateIN(s.until)}.`;
     if (s.request) return `Subscribed, active until ${dateIN(s.until)}. Your renewal is waiting for approval.`;
@@ -47,9 +50,9 @@ export function HeroView({ slug, state }: { slug: string; state: BasketState }) 
       <div className="flex flex-wrap items-center gap-3">
         <Go href={main.href} className="btn btn-primary !px-6 !py-3">{main.label} →</Go>
         {other && <Go href={other.href} className="btn btn-ghost !px-6 !py-3">{other.label}</Go>}
-        {state.kind !== "active" && <a href="#performance" className="btn btn-ghost !px-6 !py-3">See how it grew</a>}
+        {state.kind !== "active" && isOnSale(slug) && <a href="#performance" className="btn btn-ghost !px-6 !py-3">See how it grew</a>}
       </div>
-      <p className="mt-2 text-xs text-pmuted">{basketNote(state)}</p>
+      <p className="mt-2 text-xs text-pmuted">{basketNote(state, slug)}</p>
     </div>
   );
 }
@@ -57,7 +60,7 @@ export function HeroView({ slug, state }: { slug: string; state: BasketState }) 
 /** The button that stays in the sticky section bar. */
 export function BarView({ slug, state }: { slug: string; state: BasketState }) {
   const { main } = basketActions(slug, state);
-  const label = state.kind === "none" ? "Get it" : main.label;
+  const label = state.kind === "none" && isOnSale(slug) ? "Get it" : main.label;
   return <Go href={main.href} className="btn btn-primary !min-h-0 !py-1.5 whitespace-nowrap">{label}</Go>;
 }
 
@@ -67,13 +70,13 @@ export function BannerView({ slug, name, state }: { slug: string; name: string; 
   return (
     <>
       <div>
-        <h2 className="h2 !text-white">{state.kind === "active" ? `You are subscribed to ${name}` : `Curious what ${name} has right now?`}</h2>
-        <p className="mt-2 text-sm text-teal-100/90">{state.kind === "none" ? `See every share, how much to put in each, and how many to buy. About ${PER_DAY} a day on the yearly plan.` : basketNote(state)}</p>
+        <h2 className="h2 !text-white">{state.kind === "active" ? `You are subscribed to ${name}` : isOnSale(slug) ? `Curious what ${name} has right now?` : `${name} is no longer sold`}</h2>
+        <p className="mt-2 text-sm text-teal-100/90">{state.kind === "none" && isOnSale(slug) ? `See every share, how much to put in each, and how many to buy. About ${PER_DAY} a day on the yearly plan.` : basketNote(state, slug)}</p>
       </div>
       <div className="flex flex-wrap gap-3">
         <Go href={main.href} className="btn btn-light">{main.label}</Go>
         {other && <Go href={other.href} className="btn btn-outline-light">{other.label}</Go>}
-        {state.kind === "none" && <Link href="/start" className="btn btn-outline-light">Not sure? Answer 3 questions</Link>}
+        {state.kind === "none" && isOnSale(slug) && <Link href="/start" className="btn btn-outline-light">Not sure? Answer 3 questions</Link>}
       </div>
     </>
   );

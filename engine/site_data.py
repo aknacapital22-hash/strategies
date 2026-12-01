@@ -92,25 +92,42 @@ def sleeves_of(portfolio):
     return [dict(name=k, weight=float(round(v))) for k, v in w.items() if v > 0.01]
 
 
-def entry(old, nav, rebalances, result, nifty50):
-    """One basket's website entry. `old` supplies the name, kind, risk label and wording."""
+def entry(old, nav, rebalances, result, market, net_nav=None):
+    """One basket's website entry. `old` supplies the name, kind, risk label and wording.
+
+    `nav` is the back test before trading charges, which the website shows as its main figures. `net_nav` is the same
+    test after them: it is shown beside the main figures and used for every comparison with the market.
+    """
     e = dict(old)
-    perf = performance(nav, nifty50)
+    net_nav = nav if net_nav is None else net_nav
+    perf = performance(nav, market)
     end = perf["growth"]["end"]
     port = result["portfolio"]
     stocks = len([p for p in port if p["symbol"] not in FUNDS])
     cfg = result["config"]
     count = cfg["holdings"] if cfg["sleeves"] is None else stocks
     e.update(perf)
-    e["cagr"] = result["metrics"]["cagr"]
-    e["maxDd"] = round(result["metrics"]["maxDd"], 1)
+    e["tested"] = bool(result["tested"])
+    if e["tested"]:
+        e["cagr"] = result["metricsGross"]["cagr"]
+        e["maxDd"] = round(result["metricsGross"]["maxDd"], 1)
+        e["net"] = dict(cagr=result["metrics"]["cagr"], maxDd=round(result["metrics"]["maxDd"], 1),
+                        model=float(round(net_nav.iloc[-1] / net_nav.iloc[0] * 100)))
+    else:  # past members of this list are not known, so no past result is published at all
+        e.update(cagr=0, maxDd=0, net=None, calendar=[], monthly=[], drawdowns=[], rolling=[],
+                 growth=dict(start=perf["growth"]["start"], end=perf["growth"]["end"], model=0.0, nifty=0.0))
     e["holdings"] = holdings_of(port, tagged=len(port) > stocks)
     e["holdingCount"] = len(port)
     e["sleeves"] = sleeves_of(port)
     e["sectors"] = sectors_of(port)
-    e["universe"] = re.sub(r"\b\d+ stocks\b", f"{count} stocks", old["universe"])
+    every = result["schedule"]["everyWeeks"]
+    cadence = "every week" if every == 1 else f"every {every} weeks"
+    e["universe"] = re.sub(r"every (?:\d+ )?weeks?", cadence, re.sub(r"\b\d+ stocks\b", f"{count} stocks", old["universe"]))
     summary = re.sub(r"holds \d+ stocks", f"holds {count} stocks", old["summary"])
-    summary = re.sub(r"Model CAGR [−\-\d.]+%", f"Model CAGR {minus(e['cagr'], 1)}%", summary)
+    summary = re.sub(r"rebalanced (?:weekly|every (?:\d+ )?weeks?)", f"rebalanced {cadence}", summary)
+    figure = (f"Model CAGR {minus(e['cagr'], 1)}% before trading charges and {minus(e['net']['cagr'], 1)}% after them"
+              if e["tested"] else "Past results are not shown yet")
+    summary = re.sub(r"Model CAGR [−\-\d.]+%(?: before trading charges and [−\-\d.]+% after them)?|Past results are not shown yet", lambda _: figure, summary)
     e["summary"] = re.sub(r"as of \d{1,2} \w{3} \d{4}", f"as of {end}", summary)
     sched = result["schedule"]
     e["rebalances"] = dict(count=str(rebalances), latest=day(sched["lastSignal"]), next=day(sched["next"]))
@@ -118,9 +135,12 @@ def entry(old, nav, rebalances, result, nifty50):
 
 
 def backtest_line(e):
+    if not e["tested"]:
+        return "Past results are not shown: who was in this basket's index on past dates is not known yet."
     since = f"a year since inception on {e['growth']['start']}"
-    return (f"{minus(e['cagr'])}% {since}, to {e['growth']['end']}, after estimated trading charges, against {minus(e['benchmark']['cagr'])}% "
-            f"for the {e['benchmark']['name']} over the same window. Deepest fall {minus(e['maxDdExact'])}%. Not a promise of future returns.")
+    return (f"{minus(e['cagr'])}% {since}, to {e['growth']['end']}, before trading charges ({minus(e['net']['cagr'])}% after estimated charges), against "
+            f"{minus(e['benchmark']['cagr'])}% for the {e['benchmark']['name']} over the same window. Deepest fall before charges {minus(e['maxDdExact'])}%. "
+            "Not a promise of future returns.")
 
 
 def load_module(name):
@@ -156,13 +176,13 @@ def main():
     out = []
     for old in site:
         slug = old["slug"]
-        nav, count = E.RUNS[slug]
-        out.append(entry(old, nav, count, results[slug], E.nifty))
+        net_nav, count, gross_nav = E.RUNS[slug]
+        out.append({**entry(old, gross_nav, count, results[slug], E.broad, net_nav), "trades": E.TRADES[slug]})
     json.dump(out, open(SITE, "w", encoding="utf8"), ensure_ascii=False, indent=2)
     runpy.run_path(os.path.join(HERE, "benchmarks.py"))  # adds startDate and each basket's own benchmark
     out = json.load(open(SITE, encoding="utf8"))
     for e in out:
-        e["maxDdExact"] = results[e["slug"]]["metrics"]["maxDd"]
+        e["maxDdExact"] = results[e["slug"]]["metricsGross"]["maxDd"]
         e["backtest"] = backtest_line(e)
         del e["maxDdExact"]
     json.dump(out, open(SITE, "w", encoding="utf8"), ensure_ascii=False, indent=2)

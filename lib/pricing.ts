@@ -2,7 +2,7 @@
 export const NOTIFY_LINE = "We email you at every list update.";
 /** What the back tested returns do and do not take off. It must stay true to COST in engine/engine.py. */
 export const RETURNS_NOTE =
-  "Growth numbers show how each basket's rules would have done on old prices, not with real money. We have taken out a guess for trading costs (0.32% of every amount bought or sold). We have not taken out our price, other share-app charges, small price changes while you buy or sell, or tax.";
+  "Growth numbers show how each basket's rules would have done on old prices, not with real money. Unless they say after charges, they are before all costs: trading costs, share-app charges, our price, price changes while you buy or sell, and tax are not taken out. Figures marked after charges take out only a guess for trading costs (0.32% of every amount bought or sold).";
 
 // One place for the prices, so every page and calculation agrees. Prices are per basket.
 export type PlanId = "month" | "quarter" | "year" | "all";

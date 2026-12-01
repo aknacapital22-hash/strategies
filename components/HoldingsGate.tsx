@@ -1,3 +1,4 @@
+import { RETIRED_NOTE, isOnSale } from "@/lib/offer";
 import Link from "next/link";
 import type { getBasket } from "@/lib/auth/basket";
 import { payHref, type BasketState } from "@/lib/subscription";
@@ -31,6 +32,7 @@ function LockedRows({ count }: { count: number }) {
 
 /** The lock panel. Holds no holdings data, so nothing leaks to people who are not subscribed. */
 export function Locked({ slug, name, loggedIn, returnTo, state, count, next }: { slug: string; name: string; loggedIn: boolean; returnTo: string; state: BasketState; count: number; next?: string }) {
+  if (!isOnSale(slug) && state.kind !== "pending") return <div className="card p-6 text-pmuted" data-retired>{RETIRED_NOTE} {!loggedIn && <Link href={`/login?next=${encodeURIComponent(returnTo)}`} className="font-medium text-aink hover:underline">Log in</Link>}</div>;
   const q = encodeURIComponent(returnTo);
   const waiting = state.kind === "pending";
   const lapsed = state.kind === "expired";

@@ -1,3 +1,4 @@
+import { isOnSale } from "@/lib/offer";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -51,7 +52,7 @@ async function Panel({ searchParams }: { searchParams: Promise<SP> }) {
   // A mobile number is only searched when the query looks like one (with or without +91, spaces or dashes).
   const digits = /^[+\d\s-]+$/.test(q) ? q.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "") : "";
   const match = (u?: { name: string; email: string; phone?: string }) => !q || (!!u && (u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q) || (digits !== "" && (u.phone ?? "").includes(digits))));
-  const options = strategies.map((s) => ({ slug: s.slug, name: s.name })).sort((a, b) => a.name.localeCompare(b.name));
+  const options = strategies.filter((s) => isOnSale(s.slug)).map((s) => ({ slug: s.slug, name: s.name })).sort((a, b) => a.name.localeCompare(b.name));
   // The success message is read back from the stored plan, so a hand-typed address cannot claim an activation.
   const done = sp.result === "ok" ? byId.get(sp.user ?? "") : undefined;
   const doneSub = done?.subs.find((s) => s.slug === sp.basket);

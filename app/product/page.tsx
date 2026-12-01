@@ -138,7 +138,7 @@ export default function Product() {
       <section className="mt-12" aria-labelledby="steps">
         <h2 id="steps" className="mb-5 text-xl font-extrabold">See each step</h2>
         <Tabs tabs={tabs} />
-        <p className="mt-3 text-[11px] text-pmuted">Pictures are from this site, with company names blurred. Numbers are from old prices and do not promise future growth.</p>
+        <p className="mt-3 text-[11px] text-pmuted">Pictures are from this site, with company names blurred. Numbers are from old prices, before charges unless marked, and do not promise future growth.</p>
       </section>
 
       <Words className="mt-14" />

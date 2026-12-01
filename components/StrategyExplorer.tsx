@@ -14,10 +14,13 @@ const SHARPE_STEPS = [0, 0.75, 1, 1.25];
 const sharpeLabel = (n: number) => (n === 0 ? "Any" : `${n.toFixed(2)} or more`);
 const RISKS: Record<string, string> = { Moderate: "#bdd15a", "Moderately High": "#f5c451", High: "#fb9a4b", "Very High": "#f87171" };
 
+/** Baskets without past results go last whichever past figure is being sorted by. */
+const shownFirst = (a: Card, b: Card) => Number(b.tested) - Number(a.tested);
+
 const sorts = {
-  cagr: { label: "CAGR", fn: (a: Card, b: Card) => b.cagr - a.cagr },
-  sharpe: { label: "Sharpe ratio", fn: (a: Card, b: Card) => b.sharpe - a.sharpe },
-  dd: { label: "Max drawdown", fn: (a: Card, b: Card) => Math.abs(a.maxDd) - Math.abs(b.maxDd) }, // smallest fall first
+  cagr: { label: "CAGR", fn: (a: Card, b: Card) => shownFirst(a, b) || b.cagr - a.cagr },
+  sharpe: { label: "Sharpe ratio", fn: (a: Card, b: Card) => shownFirst(a, b) || b.sharpe - a.sharpe },
+  dd: { label: "Max drawdown", fn: (a: Card, b: Card) => shownFirst(a, b) || Math.abs(a.maxDd) - Math.abs(b.maxDd) }, // smallest fall first
   minimum: { label: "Lowest minimum", fn: (a: Card, b: Card) => a.minimumValue - b.minimumValue || b.cagr - a.cagr },
 } as const;
 
@@ -88,7 +91,7 @@ export default function CardExplorer({ list }: { list: Card[] }) {
   const byRisk = (s: Card, r: string) => r === "Any" || s.risk === r;
   // Each count says how many cards that button would show, with the other filters left as they are.
   // compared as printed on the card, so a card reading 1.00 is part of "1.00 or more"
-  const bySharpe = (s: Card, n: number) => n === 0 || Number(s.sharpe.toFixed(2)) >= n;
+  const bySharpe = (s: Card, n: number) => n === 0 || (s.tested && Number(s.sharpe.toFixed(2)) >= n);
   const typeCount = (t: string) => named.filter((s) => byType(s, t) && byRisk(s, risk) && bySharpe(s, minSharpe)).length;
   const riskCount = (r: string) => named.filter((s) => byType(s, type) && byRisk(s, r) && bySharpe(s, minSharpe)).length;
   const sharpeCount = (n: number) => named.filter((s) => byType(s, type) && byRisk(s, risk) && bySharpe(s, n)).length;
@@ -141,7 +144,7 @@ export default function CardExplorer({ list }: { list: Card[] }) {
 
       <div className="mt-5 flex min-h-8 flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p className="text-sm text-pmuted" aria-live="polite">
-          <strong className="num text-ptext">{shown.length}</strong> of {list.length} baskets{(sort === "sharpe" || minSharpe > 0) && " · Sharpe uses model monthly returns and a 6.5% risk-free rate"}{sort === "dd" && " · Smallest fall first"}
+          <strong className="num text-ptext">{shown.length}</strong> of {list.length} baskets{(sort === "sharpe" || minSharpe > 0) && " · Sharpe uses model monthly returns before charges and a 6.5% risk-free rate"}{sort === "dd" && " · Smallest fall first"}
         </p>
         {filtered && <button type="button" className="chip" onClick={reset}><span aria-hidden>✕</span> Reset filters</button>}
       </div>
@@ -152,8 +155,8 @@ export default function CardExplorer({ list }: { list: Card[] }) {
             key={s.slug} s={s} level="h2"
             extra={
               <div className="num mt-3 grid grid-cols-2 gap-2 border-t border-pline pt-3 text-sm" data-measures>
-                <div><span className="block text-xs text-pmuted">Max drawdown (biggest fall)</span><b className="down">▼ {Math.abs(s.maxDd).toFixed(1)}%</b></div>
-                <div><span className="block text-xs text-pmuted">Sharpe ratio</span><b>{s.sharpe.toFixed(2)}</b></div>
+                <div><span className="block text-xs text-pmuted">Max drawdown, before charges</span>{s.tested ? <b className="down">▼ {Math.abs(s.maxDd).toFixed(1)}%</b> : <b className="text-pmuted">Not shown yet</b>}</div>
+                <div><span className="block text-xs text-pmuted">Sharpe ratio, before charges</span>{s.tested ? <b>{s.sharpe.toFixed(2)}</b> : <b className="text-pmuted">Not shown yet</b>}</div>
               </div>
             }
           />

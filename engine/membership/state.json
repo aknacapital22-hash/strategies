@@ -1,0 +1,14 @@
+{
+ "source": "https://raw.githubusercontent.com/aditya-jha/nse-historical-membership/main/index_history/data/index_membership_history.csv",
+ "newestChange": "2026-10-13",
+ "official": {
+  "total_market": "2026-11-25",
+  "nifty500": "2026-11-25",
+  "niftylargemidcap250": "2026-11-25",
+  "nifty100": "2026-11-25",
+  "niftymidcap150": "2026-11-25",
+  "microcap250": "2026-11-25",
+  "niftyenergy": "2026-11-25",
+  "midsmall_healthcare": "2026-11-25"
+ }
+}

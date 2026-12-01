@@ -75,10 +75,14 @@ async function Baskets() {
 
                   <h2 className="mt-4 text-xl font-semibold">{s.name}</h2>
                   <p className="mt-1 text-sm text-pmuted">{aboutBasket(s.slug)}</p>
-                  <div className="mt-4"><Sparkline s={s} /></div>
+                  {s.tested && <div className="mt-4"><Sparkline s={s} /></div>}
 
                   <dl className="num mt-4 grid grid-cols-3 gap-2 border-t border-pline pt-4 text-sm">
-                    <div><dt className="text-[11px] text-pmuted">₹1 lakh became*</dt><dd className="up font-bold">{lakh(s.growth!.model)}</dd><dd className="text-[11px] text-pmuted">in {duration(s.growth!.start, s.growth!.end)}</dd></div>
+                    {s.net ? (
+                      <div><dt className="text-[11px] text-pmuted">₹1 lakh became, before charges*</dt><dd className="up font-bold">{lakh(s.growth!.model)}</dd><dd className="text-[11px] text-pmuted">after trading charges {lakh(s.net.model)}, in {duration(s.growth!.start, s.growth!.end)}</dd></div>
+                    ) : (
+                      <div><dt className="text-[11px] text-pmuted">Past results</dt><dd className="font-bold">Not shown yet</dd></div>
+                    )}
                     <div><dt className="text-[11px] text-pmuted">Risk</dt><dd className="font-bold">{riskWord(s.risk)}</dd></div>
                     <div><dt className="text-[11px] text-pmuted">Start with</dt><dd className="font-bold">{s.minimum}</dd></div>
                   </dl>

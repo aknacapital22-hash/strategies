@@ -2,20 +2,21 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbs, graph, pageMeta, webPage } from "@/lib/seo";
 import { abs } from "@/lib/site";
-import { strategies, DATA_AS_OF } from "@/lib/strategies";
+import { forSale, DATA_AS_OF } from "@/lib/strategies";
+import { SELECTION_NOTE } from "@/lib/offer";
 import { minimumFor } from "@/lib/minimum";
 import { sharpeRatio } from "@/lib/growth";
 import { cardData } from "@/lib/cards";
-import { PAST_NOTE } from "@/lib/plain";
+import { PAST_NOTE, RULES_NOTE } from "@/lib/plain";
 import StrategyExplorer from "@/components/StrategyExplorer";
 import Words from "@/components/Words";
 
-const TITLE = `${strategies.length} Rules-Based Stock Baskets: Returns and Risk`;
-const DESCRIPTION = `Compare ${strategies.length} rules-based Indian stock baskets: back-tested growth, index comparison, risk level and starting amount. Past data, not a promise.`;
+const TITLE = `${forSale.length} Rules-Based Stock Baskets: Returns and Risk`;
+const DESCRIPTION = `Compare ${forSale.length} rules-based Indian stock baskets: back-tested growth, index comparison, risk level and starting amount. Past data, not a promise.`;
 export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: "/strategies" });
 
 export default function Strategies() {
-  const list = [...strategies].sort((a, b) => b.cagr - a.cagr);
+  const list = [...forSale].sort((a, b) => b.cagr - a.cagr);
   const cards = list.map((s) => ({ ...cardData(s), cagr: s.cagr, maxDd: s.maxDd, minimumValue: minimumFor(s.slug), sharpe: sharpeRatio(s.monthly) }));
   return (
     <div className="wrap py-10 md:py-14">
@@ -31,7 +32,7 @@ export default function Strategies() {
       <p className="lead mt-4 max-w-3xl">
         {list.length} ready-made share lists. Tap one to see every number. The number of years is different for each, so check that too. Prices up to {DATA_AS_OF}.
       </p>
-      <p className="mt-3 max-w-3xl text-sm text-pmuted">{PAST_NOTE}</p>
+      <p className="mt-3 max-w-3xl text-sm text-pmuted">{PAST_NOTE} Large figures are before charges. Comparisons with Nifty 500 are after trading charges. {RULES_NOTE} {SELECTION_NOTE}</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href="/start" className="btn btn-primary">🎯 See which basket suits you →</Link>
       </div>

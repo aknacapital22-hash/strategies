@@ -11,7 +11,8 @@ import GrowthArt from "@/components/GrowthArt";
 import StickyCta from "@/components/StickyCta";
 import Words from "@/components/Words";
 import OpenOnJump from "@/components/OpenOnJump";
-import { strategies, DATA_AS_OF } from "@/lib/strategies";
+import { forSale, DATA_AS_OF } from "@/lib/strategies";
+import { SELECTION_NOTE } from "@/lib/offer";
 import MoneyCalculator from "@/components/MoneyCalculator";
 import { cardData } from "@/lib/cards";
 import { minimumRange } from "@/lib/strategies";
@@ -33,10 +34,11 @@ const more: [string, string, string][] = [
 ];
 
 export default function Home() {
-  const list = [...strategies].sort((a, b) => b.cagr - a.cagr);
+  const list = [...forSale].sort((a, b) => b.cagr - a.cagr);
   const cards = list.map(cardData);
-  const best = cards.reduce((a, b) => (b.value > a.value ? b : a));
-  const allAhead = cards.every((c) => c.value > c.bmValue); // the proud line shows only while it is true
+  const tested = list.filter((s) => s.tested); // only these have past results to draw or compare
+  const testedCards = cards.filter((c) => c.tested);
+  const best = testedCards.reduce((a, b) => (b.after > a.after ? b : a));
 
   return (
     <>
@@ -47,7 +49,7 @@ export default function Home() {
       </div>
 
       <div className="art-stage">
-      <GrowthArt series={list} lead={best.slug} />
+      <GrowthArt series={tested} lead={best.slug} />
       <section className="wrap grid items-center gap-8 pb-8 pt-8 md:pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:py-20">
         <div>
           <h1 className="h1">Systematic investing for <span className="text-aink">wealth creation.</span></h1>
@@ -64,9 +66,9 @@ export default function Home() {
           <p className="mt-3 text-xs text-pmuted">Look around free. No account needed.</p>
         </div>
 
-        <MoneyCalculator baskets={cards} first={best.slug} />
+        <MoneyCalculator baskets={testedCards} first={best.slug} />
       </section>
-      <p className="wrap pb-2 text-right text-[11px] text-pmuted">The faint lines show all {list.length} baskets on old prices.</p>
+      <p className="wrap pb-2 text-right text-[11px] text-pmuted">The faint lines show {tested.length} baskets on old prices, before charges.</p>
       </div>
 
       <section className="wrap grid items-start gap-6 py-8 md:py-10 lg:grid-cols-2">
@@ -75,7 +77,7 @@ export default function Home() {
           <p className="mb-5 mt-2 text-pmuted">Just 3 taps. No sign-up. No finance knowledge needed.</p>
           <IndexFinder baskets={cards.filter((c) => QUIZ_SLUGS.includes(c.slug))} />
         </div>
-        <section aria-labelledby="race"><Race list={list} /></section>
+        <section aria-labelledby="race"><Race list={tested} /></section>
       </section>
 
       <section className="wrap defer py-8 md:py-10" aria-labelledby="how">
@@ -93,8 +95,8 @@ export default function Home() {
 
       <section className="wrap defer py-8 md:py-10" aria-labelledby="baskets">
         <h2 id="baskets" className="h2">What ₹1 lakh would have become</h2>
-        {allAhead && <p className="mt-3 inline-block rounded-full bg-[var(--gain-ink)]/10 px-4 py-2 text-sm font-bold up" data-all-ahead>🏆 In our test, all {list.length} baskets grew more than the market</p>}
         <p className="mb-6 mt-3 max-w-2xl text-pmuted">The number of years is different for each basket, so check that too. {PAST_NOTE}</p>
+        <p className="-mt-3 mb-6 max-w-3xl text-xs text-pmuted" data-selection-note>{SELECTION_NOTE}</p>
         <StrategyRail cards={cards} />
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-pmuted">Prices up to {DATA_AS_OF}. Swipe to see more.</p>

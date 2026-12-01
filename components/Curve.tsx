@@ -46,7 +46,7 @@ export default function Curve({ s }: { s: Pick<Strategy, "name" | "slug" | "grow
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs text-pmuted">{label(cur)}</p>
-          <p className="num text-3xl font-bold">{lakh(value)} <span className="text-sm font-medium text-pmuted">from ₹1 lakh</span></p>
+          <p className="num text-3xl font-bold">{lakh(value)} <span className="text-sm font-medium text-pmuted">from ₹1 lakh, before charges</span></p>
           <p className="num mt-1 text-sm text-pmuted">Market ({s.benchmark.name}): {lakh(bmValue)}</p>
         </div>
       </div>
@@ -85,7 +85,7 @@ export default function Curve({ s }: { s: Pick<Strategy, "name" | "slug" | "grow
         )}
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-pmuted">
-        Solid line: {s.name}. Dotted line: market. Equal steps up the chart mean equal % growth.
+        Solid line: {s.name}, before charges. Dotted line: market. Equal steps up the chart mean equal % growth.
         {s.growth && ` Old prices from ${s.growth.start} to ${s.growth.end}.`} Not a promise of future growth.
       </figcaption>
     </figure>

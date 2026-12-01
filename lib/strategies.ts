@@ -1,15 +1,24 @@
 import raw from "./strategies.json";
 
 // Model, back tested strategy data, rebuilt from the engine by engine/site_data.py.
+export type PastTrade = { symbol: string; bought: string; sold: string; change: number; days: number };
+
 export type Strategy = {
   slug: string;
   name: string;
   kind: string;
   risk: string;
   universe: string;
+  /** False when past index members are not known: then no past result may be shown (the figures are empty). */
+  tested: boolean;
+  /** cagr, maxDd, growth, calendar, monthly, drawdowns and rolling are all before trading charges. */
   cagr: number;
   maxDd: number;
+  /** The same test after estimated trading charges. Every comparison with the market uses this. null when not tested. */
+  net: { cagr: number; maxDd: number; model: number } | null;
   minimum: string;
+  /** Finished trades of the back test. The biggest gains are always shown with how many of all trades gained. */
+  trades?: { count: number; gained: number; typical: number; best: PastTrade[] } | null;
   summary: string;
   backtest: string;
   growth?: { start: string; end: string; model: number; nifty: number };
@@ -26,6 +35,7 @@ export type Strategy = {
 };
 
 import { fullLabel, minimumFor, shortLabel } from "./minimum";
+import { isOnSale } from "./offer";
 
 // The source data lists its own minimum for each strategy. Here each basket's minimum is worked out from the
 // prices and weights of its current stocks (capped at ₹2 lakh), in the field and in the sentence that quotes it.
@@ -41,9 +51,12 @@ export const strategies = (raw as Strategy[]).map((s) => {
   };
 });
 
-/** Lowest and highest minimum across all baskets, for headings. */
+/** The baskets listed and sold. `strategies` also has the ones kept only for people who already have a plan. */
+export const forSale = strategies.filter((s) => isOnSale(s.slug));
+
+/** Lowest and highest minimum across the baskets on sale, for headings. */
 export const minimumRange = () => {
-  const all = strategies.map((s) => minimumFor(s.slug));
+  const all = forSale.map((s) => minimumFor(s.slug));
   return { low: Math.min(...all), high: Math.max(...all) };
 };
 

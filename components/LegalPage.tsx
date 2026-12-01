@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/payment";
 
 /** The date the policy pages were last changed. Update it whenever their wording changes. */
-export const LEGAL_UPDATED = "26 November 2026";
+export const LEGAL_UPDATED = "1 December 2026";
 
 export const LEGAL_PAGES: [string, string][] = [
   ["Terms and Conditions", "/terms"],

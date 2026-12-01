@@ -5,6 +5,7 @@
 export const RENEW_WINDOW_DAYS = 15;
 
 import { ALL_ACCESS } from "./pricing";
+import { isOnSale } from "./offer";
 
 export type OpenRequest = { id: string; slug: string; utr?: string };
 
@@ -41,7 +42,7 @@ export function basketState(user: Subscriber, slug: string, pending: OpenRequest
     if (slug !== ALL_ACCESS && user.allAccessUntil) return { kind: "active", until, daysLeft, canRenew: false, viaAll: true };
     // an All Access request already waiting means no basket should also be bought
     const covered = pending.some((r) => r.slug === ALL_ACCESS);
-    return { kind: "active", until, daysLeft, canRenew: !request && !covered && daysLeft <= RENEW_WINDOW_DAYS, request };
+    return { kind: "active", until, daysLeft, canRenew: isOnSale(slug) && !request && !covered && daysLeft <= RENEW_WINDOW_DAYS, request };
   }
   if (request) return { kind: "pending", request };
   const forAll = pending.find((r) => r.slug === ALL_ACCESS);

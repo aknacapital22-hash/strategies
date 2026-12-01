@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import strategies from "../strategies.json";
+import { isOnSale } from "../offer";
 import { PLANS, planFits, type PlanId } from "../pricing";
 import { query, transaction, uniqueViolation } from "../db";
 import { callBackend, usesRemoteBackend } from "../backend";
@@ -142,7 +143,7 @@ const toRequest = (r: ReqRow): SubRequest => ({
 /** A user asks for a plan. One open request per user and basket: asking again updates it. */
 export async function createRequest(userId: string, slug: string, plan: PlanId): Promise<SubRequest | null> {
   if (usesRemoteBackend()) return callBackend("createRequest", [userId, slug, plan]);
-  if (!isProduct(slug) || !PLANS[plan] || !planFits(slug, plan) || !isUuid(userId)) return null;
+  if (!isProduct(slug) || !isOnSale(slug) || !PLANS[plan] || !planFits(slug, plan) || !isUuid(userId)) return null;
   const [r] = await query<ReqRow>(
     `insert into requests (id, user_id, slug, plan, amount)
      select $1, id, $3, $4, $5 from users where id = $2

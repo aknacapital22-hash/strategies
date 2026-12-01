@@ -5,6 +5,8 @@ Rules implemented (inferred from the reference strategy pages, calibrated on the
   universe -> price filter -> risk adjusted momentum composite -> top N equal weight
   -> fixed calendar rebalance -> optional debt/gold sleeves. Signal at close of day t,
   trades executed at the close of day t+1 (no look ahead).
+Each basket checks every `wk` weeks and keeps a stock it holds while it still ranks within the top n + buffer.
+A back test date chooses from the companies in the index on that date (lists.py); a new list from today's.
 """
 import importlib.util, json, os
 import numpy as np
@@ -13,6 +15,10 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("core", os.path.join(HERE, "core.py"))
 core = importlib.util.module_from_spec(spec); spec.loader.exec_module(core)
+spec = importlib.util.spec_from_file_location("lists", os.path.join(HERE, "lists.py"))
+lists = importlib.util.module_from_spec(spec); spec.loader.exec_module(lists)
+spec = importlib.util.spec_from_file_location("trades", os.path.join(HERE, "trades.py"))
+trade_log = importlib.util.module_from_spec(spec); spec.loader.exec_module(trade_log)
 
 # Calibrated against the published Allcap lists (see calibrate.py).
 SIGNAL = dict(lookbacks=(42, 84, 126, 252), skip=5, vol_mode="year")
@@ -23,27 +29,33 @@ DEBT_FALLBACK = 0.065  # annual accrual used before LIQUIDCASE listed
 
 MAX_STOCKS = 15  # no basket may hold more than 15 stocks
 S = lambda **k: {**k, "n": min(k["n"], MAX_STOCKS)}
+# wk: weeks between list checks. buffer: a stock already held stays while it ranks within n + buffer.
 STRATEGIES = {
-    "allcap": S(uni="total_market", maxp=5000, n=40, wk=2, w=(1, 0, 0), start="2022-11-25"),
-    "midcap-smallcap": S(uni="total_market", maxp=2000, n=40, wk=2, w=(1, 0, 0), start="2021-11-19"),
-    "microcap": S(uni="microcap250", maxp=5000, n=40, wk=2, w=(1, 0, 0), start="2022-11-25"),
-    "large-midcap": S(uni="niftylargemidcap250", maxp=5000, n=30, wk=2, w=(1, 0, 0), start="2022-08-12"),
-    "midcap": S(uni="niftymidcap150", maxp=5000, n=20, wk=2, w=(1, 0, 0), start="2021-11-19"),
-    "focused-largecap-15": S(uni="nifty100", maxp=5000, n=15, wk=4, w=(1, 0, 0), start="2021-11-19"),
-    "largecap-hybrid": S(uni="nifty100", maxp=5000, n=20, wk=4, w=(0.8, 0.2, 0), start="2021-11-19"),
-    "largecap-multi-asset": S(uni="nifty100", maxp=5000, n=20, wk=4, w=(0.8, 0.1, 0.1), start="2021-11-19"),
-    "large-mid-hybrid": S(uni="niftylargemidcap250", maxp=5000, n=40, wk=2, w=(0.8, 0.2, 0), start="2021-11-19"),
-    "largemid-multi-asset": S(uni="niftylargemidcap250", maxp=5000, n=40, wk=2, w=(0.8, 0.1, 0.1), start="2021-11-19"),
-    "allcap-multi-asset": S(uni="total_market", maxp=5000, n=40, wk=2, w=(0.8, 0.1, 0.1), start="2024-11-15"),
-    "focused-alpha-5": S(uni="alpha50", maxp=10000, n=5, wk=3, w=(1, 0, 0), start="2021-11-19", buffer=5),
-    "energy-basket": S(uni="niftyenergy", maxp=20000, n=10, wk=1, w=(1, 0, 0), start="2021-11-19"),
-    "healthcare-basket": S(uni="midsmall_healthcare", maxp=5000, n=10, wk=1, w=(1, 0, 0), start="2021-11-19"),
-    "dynamic-asset-allocator": S(uni="total_market", maxp=5000, n=41, wk=2, w=None, start="2022-11-25"),
+    "allcap": S(uni="total_market", maxp=5000, n=40, wk=8, buffer=30, w=(1, 0, 0), start="2022-11-25"),
+    "midcap-smallcap": S(uni="total_market", maxp=2000, n=40, wk=4, buffer=30, w=(1, 0, 0), start="2021-11-19"),
+    "microcap": S(uni="microcap250", maxp=5000, n=40, wk=8, buffer=30, w=(1, 0, 0), start="2022-11-25"),
+    "large-midcap": S(uni="niftylargemidcap250", maxp=5000, n=30, wk=2, buffer=5, w=(1, 0, 0), start="2022-08-12"),
+    "midcap": S(uni="niftymidcap150", maxp=5000, n=20, wk=2, buffer=5, w=(1, 0, 0), start="2021-11-19"),
+    "focused-largecap-15": S(uni="nifty100", maxp=5000, n=15, wk=2, buffer=10, w=(1, 0, 0), start="2021-11-19"),
+    "largecap-hybrid": S(uni="nifty100", maxp=5000, n=20, wk=2, buffer=10, w=(0.8, 0.2, 0), start="2021-11-19"),
+    "largecap-multi-asset": S(uni="nifty100", maxp=5000, n=20, wk=2, buffer=10, w=(0.8, 0.1, 0.1), start="2021-11-19"),
+    "large-mid-hybrid": S(uni="niftylargemidcap250", maxp=5000, n=40, wk=2, buffer=5, w=(0.8, 0.2, 0), start="2021-11-19"),
+    "largemid-multi-asset": S(uni="niftylargemidcap250", maxp=5000, n=40, wk=2, buffer=5, w=(0.8, 0.1, 0.1), start="2021-11-19"),
+    "allcap-multi-asset": S(uni="total_market", maxp=5000, n=40, wk=8, buffer=8, w=(0.8, 0.1, 0.1), start="2024-11-15"),
+    "focused-alpha-5": S(uni="alpha50", maxp=10000, n=5, wk=8, buffer=15, w=(1, 0, 0), start="2021-11-19"),
+    "energy-basket": S(uni="niftyenergy", maxp=20000, n=10, wk=6, buffer=10, w=(1, 0, 0), start="2021-11-19"),
+    "healthcare-basket": S(uni="midsmall_healthcare", maxp=5000, n=10, wk=8, buffer=5, w=(1, 0, 0), start="2021-11-19"),
+    "dynamic-asset-allocator": S(uni="total_market", maxp=5000, n=41, wk=8, buffer=30, w=None, start="2022-11-25"),
 }
+# The first list check under these rules. Every basket counts its weeks from this Monday, forwards and (in the back
+# test) backwards. It was set as the first Monday after the rules changed, not picked for its past results.
+# Until then each basket keeps the list already published, and the first new list starts from those holdings.
+RULES_FROM = pd.Timestamp("2026-12-07")
 
 adj, raw = core.load_prices()
 scorer = core.Scorer(adj, **SIGNAL)
 nifty = adj["^NSEI"].dropna()
+broad = adj["^CRSLDX"].dropna()  # Nifty 500, the index the website compares with
 
 # --- debt and gold proxies on the same index ---------------------------------
 idx = adj.index
@@ -81,14 +93,14 @@ def published_phase(slug):
 
 
 def rebalance_dates(slug, cfg):
-    anchor = published_phase(slug)
+    anchor = RULES_FROM
     step = pd.Timedelta(weeks=cfg["wk"])
     dates, d = [], anchor
     start = pd.Timestamp(cfg["start"])
     while d >= start - step:
         dates.append(d)
         d -= step
-    dates = sorted(dates)
+    dates = sorted(d for d in dates if d <= adj.index.max())
     nxt = anchor + step
     while nxt <= adj.index.max():
         dates.append(nxt)
@@ -96,11 +108,23 @@ def rebalance_dates(slug, cfg):
     return dates
 
 
+HISTORY = lists.read_history()
+LISTS_AS_OF = pd.Timestamp(lists.state()["newestChange"])
+
+
+def list_on(name, date):
+    """The companies of a list on a date. From the newest recorded change on, that is today's list; earlier dates use
+    who was in the index then. A list with no history (healthcare) can only give today's: its back test is not shown."""
+    if name in lists.LISTS and pd.Timestamp(date) < LISTS_AS_OF:
+        return lists.members_on(HISTORY, lists.LISTS[name], date)
+    return core.load_universe(name)["Symbol"].tolist()
+
+
 def universe_symbols(cfg, date):
     if cfg["uni"] != "alpha50":
-        return core.load_universe(cfg["uni"])["Symbol"].tolist()
+        return list_on(cfg["uni"], date)
     # Nifty Alpha 50 approximation: top 50 Jensen alpha vs Nifty 500 over 252d, from the large+mid 250
-    base = [s + ".NS" for s in core.load_universe("niftylargemidcap250")["Symbol"]]
+    base = [s + ".NS" for s in list_on("niftylargemidcap250", date)]
     i = adj.index.searchsorted(date, side="right") - 1
     win = adj.iloc[max(0, i - 252) : i + 1]
     r = win.pct_change(fill_method=None).iloc[1:]
@@ -144,7 +168,7 @@ def target_weights(slug, cfg, date, incumbents=()):
     return wts
 
 
-def backtest(slug, cfg):
+def backtest(slug, cfg, cost_rate=COST):
     px = price_all.ffill()
     dates = rebalance_dates(slug, cfg)
     start = pd.Timestamp(cfg["start"])
@@ -176,7 +200,7 @@ def backtest(slug, cfg):
                 old_val = {k: sh * px.at[t, k] for k, sh in shares.items()}
                 traded = sum(abs(new_val.get(k, 0) - old_val.get(k, 0)) for k in set(new_val) | set(old_val))
                 traded = traded if shares else sum(new_val.values())
-                cost = traded * COST
+                cost = traded * cost_rate
                 value -= cost
                 turnover_total += traded / max(value, 1e-9)
                 shares = {k: (v * (value / sum(new_val.values()))) / px.at[t, k] for k, v in new_val.items() if not np.isnan(px.at[t, k])}
@@ -199,12 +223,33 @@ def metrics(nav):
 RUNS = {}  # slug -> (daily values, number of rebalances) from the last run_all(), for site_data.py
 
 
+def portfolio_rows(wts):
+    """A list of weights as it is published: symbol, weight, sector and latest price."""
+    port = [dict(symbol=k.replace(".NS", ""), weight=round(v * 100, 2),
+                 sector=SECTORS.get(k, "Debt" if k == "DEBT" else "Gold" if k == gold_col else "Other"),
+                 price=round(float(raw["LIQUIDCASE.NS" if k == "DEBT" else k].ffill().iloc[-1]), 2) if ("LIQUIDCASE.NS" if k == "DEBT" else k) in raw.columns else None)
+            for k, v in sorted(wts.items(), key=lambda kv: -kv[1])]
+    for p in port:
+        if p["symbol"] == "DEBT":
+            p["symbol"], p["sector"] = "LIQUIDCASE", "Debt"
+        if p["symbol"] == "GOLDBEES":
+            p["sector"] = "Gold"
+    return port
+
+
+TRADES = {}  # slug -> the finished trades the website shows, from the last run_all()
+
+
 def run_all():
+    results_path = os.path.join(HERE, "out", "results.json")
+    published = json.load(open(results_path, encoding="utf8")) if os.path.exists(results_path) else {}
     pub_cagr = {s["slug"]: s["cagr"] for s in json.load(open(os.path.join(HERE, "..", "lib", "strategies.json"), encoding="utf8"))}
     out = {}
     for slug, cfg in STRATEGIES.items():
         nav, hist, pending, turn, held = backtest(slug, cfg)
-        RUNS[slug] = (nav, len(hist))
+        gross = backtest(slug, cfg, 0.0)[0]  # the same lists with no trading charges
+        dates = rebalance_dates(slug, cfg)
+        RUNS[slug] = (nav, len(hist), gross)
         m = metrics(nav)
         n50 = nifty[nifty.index >= nav.index[0]]
         bm = (n50.iloc[-1] / n50.iloc[0]) ** (365.25 / (n50.index[-1] - n50.index[0]).days) - 1
@@ -213,42 +258,58 @@ def run_all():
         cal = nav.resample("YE").last().pct_change() * 100
         first_year = nav.index[0].year
         cal.iloc[0] = (nav.resample("YE").last().iloc[0] / nav.iloc[0] - 1) * 100
-        # latest portfolio: pending (signal today) if present, else last executed
-        last_sig = pending or pd.Timestamp(hist[-1]["signal"])
-        wts = target_weights(slug, cfg, last_sig, held)  # same incumbents as the backtest, so buffers apply
-        port = [dict(symbol=k.replace(".NS", ""), weight=round(v * 100, 2),
-                     sector=SECTORS.get(k, "Debt" if k == "DEBT" else "Gold" if k == gold_col else None),
-                     price=round(float(raw["LIQUIDCASE.NS" if k == "DEBT" else k].ffill().iloc[-1]), 2) if ("LIQUIDCASE.NS" if k == "DEBT" else k) in raw.columns else None)
-                for k, v in sorted(wts.items(), key=lambda kv: -kv[1])]
-        for p in port:
-            if p["symbol"] == "DEBT":
-                p["symbol"], p["sector"] = "LIQUIDCASE", "Debt"
-            if p["symbol"] == "GOLDBEES":
-                p["sector"] = "Gold"
-        # --- rebalance log: what came in and went out at each rebalance, plus the next scheduled date
         def eq(names):
             return {n.replace(".NS", "") for n in names if n.endswith(".NS")}
+
+        def stock_names(rows):
+            return {p["symbol"] for p in rows} - {"LIQUIDCASE", "GOLDBEES"}
         log, prev = [], None
         for h in hist:
             cur = eq(h["holdings"])
             if prev is not None:
                 log.append({"signal": h["signal"], "exec": h["exec"], "status": "done", "in": sorted(cur - prev), "out": sorted(prev - cur), "size": len(cur)})
             prev = cur
-        if pending is not None and prev is not None:  # the latest signal, whose trades happen next session
-            cur = eq(wts)
-            log.append({"signal": str(last_sig.date()), "exec": None, "status": "pending", "in": sorted(cur - prev), "out": sorted(prev - cur), "size": len(cur)})
-        log = log[-8:][::-1]  # newest first
-        nxt = last_sig + pd.Timedelta(weeks=cfg["wk"])
-        while nxt <= adj.index.max():
+        was = published.get(slug)
+        if was is None:  # nothing published yet: the back test's own latest list
+            last_sig = pending or pd.Timestamp(hist[-1]["signal"])
+            wts = target_weights(slug, cfg, last_sig, held)
+            if pending is not None and prev is not None:
+                log.append({"signal": str(last_sig.date()), "exec": None, "status": "pending", "in": sorted(eq(wts) - prev), "out": sorted(prev - eq(wts)), "size": len(eq(wts))})
+            port = portfolio_rows(wts)
+            changes = log[-8:][::-1]  # newest first
+        else:
+            published_sig = pd.Timestamp(was["schedule"]["lastSignal"])
+            due = [d for d in dates if d >= RULES_FROM and published_sig < d <= adj.index.max()]
+            changes = []
+            for c in was["changes"]:  # trades happen at the first session after a signal: fill that in once it has passed
+                after = adj.index[adj.index > pd.Timestamp(c["signal"])]
+                traded_now = c["status"] == "pending" and len(after)
+                changes.append({**c, "status": "done", "exec": str(after[0].date())} if traded_now else dict(c))
+            if due:
+                last_sig = due[-1]
+                # what is kept is what subscribers were given, while it still ranks well enough, not what the back test holds
+                incumbents = [s + ".NS" for s in sorted(stock_names(was["portfolio"]))]
+                port = portfolio_rows(target_weights(slug, cfg, last_sig, incumbents))
+                after = adj.index[adj.index > last_sig]
+                new_, old_ = stock_names(port), stock_names(was["portfolio"])
+                changes.insert(0, {"signal": str(last_sig.date()), "exec": str(after[0].date()) if len(after) else None,
+                                   "status": "done" if len(after) else "pending", "in": sorted(new_ - old_), "out": sorted(old_ - new_), "size": len(new_)})
+            else:
+                last_sig = published_sig
+                port = [dict(p) for p in was["portfolio"]]
+            changes = changes[:8]
+        nxt = RULES_FROM
+        while nxt <= last_sig or nxt <= adj.index.max():
             nxt += pd.Timedelta(weeks=cfg["wk"])
         schedule = dict(everyWeeks=cfg["wk"], lastSignal=str(last_sig.date()), next=str(nxt.date()))
+        TRADES[slug] = trade_log.summary(hist, price_all.ffill(), adj.index.max(), hidden={p["symbol"] for p in port}) if lists.has_history(cfg["uni"]) else None
         pub_path = os.path.join(HERE, "published", slug + ".csv")
         pdf = pd.read_csv(pub_path)
         pl = pdf[pdf["Action"] == "REBALANCE"].iloc[0]
         pub_names = {s.strip() for s in pl["Details"].split(",")}
         mine = {p["symbol"] for p in port}
         out[slug] = dict(
-            config=dict(universe=cfg["uni"], maxPrice=cfg["maxp"], holdings=cfg["n"], everyWeeks=cfg["wk"], sleeves=cfg["w"], start=cfg["start"]),
+            config=dict(universe=cfg["uni"], maxPrice=cfg["maxp"], holdings=cfg["n"], everyWeeks=cfg["wk"], keepBuffer=cfg["buffer"], pastMembers=True, sleeves=cfg["w"], start=cfg["start"]),
             metrics={k: round(v, 2) for k, v in m.items()},
             benchmarkCagr=round(bm * 100, 2), publishedCagr=pub_cagr.get(slug),
             turnoverPerYear=round(turn / ((nav.index[-1] - nav.index[0]).days / 365.25) * 100, 0),
@@ -257,7 +318,8 @@ def run_all():
             curve=[[str(d.date()), round(float(v) * 100, 2)] for d, v in nav.resample("W").last().items()],
             portfolioAsOf=str(last_sig.date()), portfolio=port,
             publishedLatestDate=str(pl["Date"]), overlapWithPublishedLatest=round(len(mine & pub_names) / max(1, len(pub_names - {"LIQUIDCASE", "GOLDBEES"})), 2),
-            rebalances=len(hist), changes=log, schedule=schedule,
+            rebalances=len(hist), changes=changes, computed=log[-8:][::-1], schedule=schedule,
+            metricsGross={k: round(v, 2) for k, v in metrics(gross).items()}, tested=lists.has_history(cfg["uni"]),
         )
         print(f"{slug:26s} mine CAGR {m['cagr']:6.1f}  published {pub_cagr.get(slug)}  maxDD {m['maxDd']:6.1f}  bench {bm*100:5.1f}  overlap-latest {out[slug]['overlapWithPublishedLatest']}")
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)

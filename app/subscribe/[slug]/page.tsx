@@ -1,3 +1,4 @@
+import { isOnSale } from "@/lib/offer";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -5,7 +6,7 @@ import { getBasket } from "@/lib/auth/basket";
 import { RENEW_WINDOW_DAYS, canRequest, payHref } from "@/lib/subscription";
 import { requestSubscription } from "@/app/auth/actions";
 import { strategies } from "@/lib/strategies";
-import { PAST_NOTE, aboutBasket, duration, lakh, riskWord } from "@/lib/plain";
+import { NOT_SHOWN, PAST_NOTE, aboutBasket, duration, lakh, riskWord } from "@/lib/plain";
 import { BASKET_PLANS, NOTIFY_LINE, SAVING_ON_MONTHLY, TWELVE_MONTHS, dateIN, inr, isBasketPlan, perDay } from "@/lib/pricing";
 
 export const metadata = { title: "Subscribe to a basket", robots: { index: false, follow: true } };
@@ -31,6 +32,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ slug: string 
   const { user, state } = await getBasket(slug);
   // One short path: sign up (or log in) comes back here, then a single click subscribes.
   if (!user) redirect(`/signup?next=${encodeURIComponent(here)}`);
+  if (!isOnSale(slug) && (state.kind === "none" || state.kind === "expired")) redirect(`/strategies/${slug}`);
   const activeUntil = state.kind === "active" ? state.until : null; // renewing adds time on top
   const request = state.kind === "pending" || state.kind === "active" ? state.request : undefined;
 
@@ -72,12 +74,16 @@ async function Inner({ params, searchParams }: { params: Promise<{ slug: string 
         <p className="mt-1 text-sm text-pmuted">{aboutBasket(s.slug)}</p>
 
         <dl className="num mt-6 grid grid-cols-3 gap-3 rounded-xl border border-pline bg-page p-4 text-sm">
-          <div><dt className="text-[11px] text-pmuted">₹1 lakh would have become*</dt><dd className="up font-bold">{lakh(s.growth!.model)}</dd><dd className="text-[11px] text-pmuted">in {duration(s.growth!.start, s.growth!.end)}</dd></div>
+          {s.net ? (
+            <div><dt className="text-[11px] text-pmuted">₹1 lakh would have become, before charges*</dt><dd className="up font-bold">{lakh(s.growth!.model)}</dd><dd className="text-[11px] text-pmuted">after trading charges {lakh(s.net.model)}, in {duration(s.growth!.start, s.growth!.end)}</dd></div>
+          ) : (
+            <div><dt className="text-[11px] text-pmuted">Past results</dt><dd className="font-bold">Not shown yet</dd></div>
+          )}
           <div><dt className="text-[11px] text-pmuted">Risk</dt><dd className="font-bold">{riskWord(s.risk)}</dd></div>
           <div><dt className="text-[11px] text-pmuted">Start with just</dt><dd className="font-bold">{s.minimum}</dd></div>
         </dl>
 
-        <p className="mt-2 text-xs text-pmuted">* {PAST_NOTE} <Link href={`/strategies/${slug}#risk`} className="font-medium text-aink hover:underline">See the risks</Link></p>
+        <p className="mt-2 text-xs text-pmuted">{s.net ? `* ${PAST_NOTE}` : NOT_SHOWN} <Link href={`/strategies/${slug}#risk`} className="font-medium text-aink hover:underline">See the risks</Link></p>
 
         <ul className="mt-6 space-y-2.5 text-sm">
           {includes.map((c) => (

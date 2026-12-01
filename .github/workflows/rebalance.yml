@@ -44,6 +44,10 @@ jobs:
       - name: Install engine packages
         run: pip install -r engine/requirements.txt
 
+      # Today's index lists, used for every new pick. A doubtful or unreachable source leaves the saved lists in place.
+      - name: Get the newest index lists
+        run: python engine/lists.py
+
       - name: Run the engine and rebuild the website figures
         env:
           REVIEWED: ${{ inputs.reviewed }}
@@ -86,14 +90,14 @@ jobs:
         run: |
           git config user.name "rebalance-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add engine/out/results.json lib/strategies.json
+          git add engine/out/results.json lib/strategies.json engine/universe engine/membership
           git commit -m "Rebalance: publish new model portfolios"
           git pull --rebase origin main
           git push origin HEAD:main
 
       - name: Keep the published files when nothing is new
         if: steps.check.outputs.publish != 'true'
-        run: git checkout -- engine/out/results.json lib/strategies.json
+        run: git checkout -- engine/out/results.json lib/strategies.json engine/universe engine/membership
 
       - name: Email subscribers
         env:

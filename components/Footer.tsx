@@ -1,8 +1,10 @@
+import { SELECTION_NOTE } from "@/lib/offer";
 import { DATA_AS_OF } from "@/lib/strategies";
 import Brand from "@/components/Brand";
 import { LEGAL_PAGES } from "@/components/LegalPage";
 import { RESEARCH_LINE, RESEARCH_PATH } from "@/lib/research";
 import { RETURNS_NOTE } from "@/lib/pricing";
+import { PAST_LISTS_NOTE, RULES_NOTE } from "@/lib/plain";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/payment";
 
@@ -47,9 +49,8 @@ export default function Footer() {
               Important disclosures <span className="plus inline-block transition-transform" aria-hidden>+</span>
             </summary>
             <p className="mt-3 max-w-3xl leading-relaxed">
-              All growth numbers come from testing each basket&apos;s rules on old prices (a back test). They do not promise future growth. The tests use the companies
-              that are in each market list today, so past results look better than they would really have been (survivorship bias). Share prices carry market risk.
-              Nothing here is advice made for you personally.
+              All growth numbers come from testing each basket&apos;s rules on old prices (a back test). They do not promise future growth. {PAST_LISTS_NOTE} {RULES_NOTE} {SELECTION_NOTE}{" "}
+              Share prices carry market risk. Nothing here is advice made for you personally.
             </p>
           </details>
           <p className="mt-4 text-xs text-pmuted">

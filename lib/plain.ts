@@ -11,6 +11,16 @@ export function duration(start: string, end: string): string {
   return `${n} year${n === 1 ? "" : "s"}`;
 }
 
+/** Shown instead of past results for a basket whose past index members are not known. */
+export const NOT_SHOWN = "We do not show past results for this basket yet. We do not know which companies were in its index in past years, so a test could look much better than real life.";
+
+/** How past dates are tested, and what is still wrong with that. */
+export const PAST_LISTS_NOTE =
+  "For past dates, the test picks from the companies that were in each index at that time, using a record rebuilt from index change notices. That record is not complete: some dates are estimates, and some companies that have left have no price data. So past results may still look better than real life would have been.";
+
+/** The rules changed on this date, so the past figures are not a record of what was published. */
+export const RULES_NOTE = "The current rules start from 7 December 2026. Past results show a test of these rules on old prices, not the lists we published at that time. The rules were chosen after looking at past results.";
+
 /** Said next to every "would have become" figure. */
 export const PAST_NOTE = "This is from old prices, not real money. The future can be different, and you can lose money.";
 
@@ -58,7 +68,7 @@ export const WORDS: [string, string][] = [
   ["Share", "A tiny part of a company. Its price goes up and down."],
   ["Share app (broker)", "The app or company you use to buy and sell shares, such as Zerodha."],
   ["Your share account (demat)", "Your own account where your shares are kept. You open it through your share app."],
-  ["The market (index)", "A standard list of companies, such as Nifty 50. It shows how shares did in general. We compare each basket with one."],
+  ["The market (index)", "A standard list of companies. It shows how shares did in general. We compare every basket with Nifty 500, a broad list of 500 companies."],
   ["Debt fund", "A fund that mostly lends money to the government or companies. Its price usually moves much less than shares, but it can still fall."],
   ["List update (rebalance)", "On fixed dates the list is checked. Some shares may be sold and others bought."],
   ["Test on old prices (back test)", "We use the rules on old prices to see what would have happened. No real money was used."],

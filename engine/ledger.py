@@ -6,7 +6,8 @@ published file:
   - a basket with no new signal keeps its published stocks, weights and history (only prices are refreshed);
   - a basket with a new signal takes the new stocks, keeps its older history as published, and states what was added
     and removed compared with the portfolio that was actually published.
-A deliberate change to a basket's rules (its `config`) starts that basket's record again.
+A change to a basket's rules (its `config`) keeps the published record too: it is what subscribers were told. Past dates
+worked out under the new rules are then not compared with the old ones, as different rules are meant to differ.
 
 To notice bad price data, each publication also keeps what the engine itself computed (`computed`). The next run is
 compared with that, not with the published record: differences from the record only ever add up, while differences
@@ -40,10 +41,11 @@ def revisions(old, new):
 
 def freeze_basket(old, new, prices=None):
     """Returns (the result to publish, past entries compared, past entries computed differently than last time)."""
-    computed = record(new["changes"])
-    if old is None or old["config"] != new["config"] or new["schedule"]["lastSignal"] < old["schedule"]["lastSignal"]:
-        return {**new, "computed": computed}, 0, 0  # a new basket or new rules; a signal going backwards is left for the safety checks
-    compared, revised = revisions(old, new)
+    mine = new.get("computed", new["changes"])  # what this run's back test says happened
+    computed = record(mine)
+    if old is None or new["schedule"]["lastSignal"] < old["schedule"]["lastSignal"]:
+        return {**new, "computed": computed}, 0, 0  # a new basket; a signal going backwards is left for the safety checks
+    compared, revised = revisions(old, {**new, "changes": mine}) if old["config"] == new["config"] else (0, 0)
     fresh = {c["signal"]: c for c in new["changes"]}
     published = copy.deepcopy(old["changes"])
     for c in published:

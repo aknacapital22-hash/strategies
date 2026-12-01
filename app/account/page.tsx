@@ -1,3 +1,4 @@
+import { isOnSale } from "@/lib/offer";
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -15,7 +16,8 @@ export const metadata = { title: "My account", robots: { index: false, follow: f
 async function Account() {
   const { user, requests: reqs, pending: waiting } = await getViewer();
   if (!user) redirect("/login?next=/account");
-  const list = [...strategies].sort((a, b) => b.cagr - a.cagr);
+  // everything on sale, plus a basket this person has (or had a request for) that is no longer sold
+  const list = strategies.filter((s) => isOnSale(s.slug) || user.subs.includes(s.slug) || waiting.some((r) => r.slug === s.slug)).sort((a, b) => b.cagr - a.cagr);
   const mine = list.filter((s) => user.subs.includes(s.slug));
   const pending = new Map(waiting.map((r) => [r.slug, r]));
   const rejected = new Map(reqs.filter((r) => r.status === "rejected").reverse().map((r) => [r.slug, r]));
@@ -54,7 +56,7 @@ async function Account() {
             <li key={s.slug} className="flex flex-wrap items-center justify-between gap-3 p-4" data-basket={s.slug}>
               <div>
                 <Link href={`/strategies/${s.slug}`} className="font-semibold hover:underline">{s.name}</Link>
-                <p className="num text-sm text-pmuted">₹1 lakh became {lakh(s.growth!.model)} in {duration(s.growth!.start, s.growth!.end)}* · {riskWord(s.risk)} risk</p>
+                <p className="num text-sm text-pmuted">{s.net ? `₹1 lakh became ${lakh(s.growth!.model)} before charges (${lakh(s.net.model)} after trading charges) in ${duration(s.growth!.start, s.growth!.end)}*` : "Past results not shown yet"} · {riskWord(s.risk)} risk</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {mine.kind === "active" && <span className="num mr-2 text-xs text-pmuted">Active until {dateIN(mine.until)}{mine.canRenew ? ` · ${mine.daysLeft} day${mine.daysLeft === 1 ? "" : "s"} left` : ""}</span>}
@@ -78,7 +80,7 @@ async function Account() {
                     <ConfirmButton message={`Cancel your ${s.name} subscription? You will lose access to its holdings straight away.`} className="btn btn-ghost !min-h-0 !py-1.5 text-xs">Cancel</ConfirmButton>
                   </form>
                 )}
-                {!on && !pend && mine.kind !== "pending" && <Link href={`/subscribe/${s.slug}`} className="btn btn-primary !min-h-0 !py-2">{mine.kind === "expired" ? "Renew" : "Subscribe"}</Link>}
+                {!on && !pend && mine.kind !== "pending" && isOnSale(s.slug) && <Link href={`/subscribe/${s.slug}`} className="btn btn-primary !min-h-0 !py-2">{mine.kind === "expired" ? "Renew" : "Subscribe"}</Link>}
               </div>
             </li>
           );

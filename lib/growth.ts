@@ -10,6 +10,7 @@ export function growthSeries(s: { monthly: Monthly }): number[] {
 
 /** Yearly Sharpe ratio from monthly returns, with the same 6.5% risk-free rate as the engine. */
 export function sharpeRatio(monthly: Monthly): number {
+  if (monthly.length < 2) return 0;
   const r = monthly.map((m) => m.r / 100);
   const mean = r.reduce((a, x) => a + x, 0) / r.length;
   const sd = Math.sqrt(r.reduce((a, x) => a + (x - mean) ** 2, 0) / (r.length - 1));
@@ -18,6 +19,7 @@ export function sharpeRatio(monthly: Monthly): number {
 
 /** SVG path for a 160x44 log-scale sparkline. */
 export function sparkPath(monthly: Monthly): string {
+  if (!monthly.length) return "";
   const v = growthSeries({ monthly });
   const W = 160, H = 44, P = 3;
   const lo = Math.log(Math.min(...v)), hi = Math.log(Math.max(...v));

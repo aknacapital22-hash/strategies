@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { DATA_AS_OF, strategies } from "@/lib/strategies";
+import { DATA_AS_OF, forSale } from "@/lib/strategies";
 import { posts } from "@/lib/blog";
 import { isoDate } from "@/lib/seo";
 import { abs } from "@/lib/site";
@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...["/", "/strategies"].map((p) => ({ url: abs(p), lastModified: dataDate })),
     ...["/product", "/pricing", "/learn", "/about", "/start", "/terms", "/privacy", "/refunds", "/risk", "/contact"].map((p) => ({ url: abs(p) })),
     { url: abs("/blog"), lastModified: newestPost },
-    ...strategies.map((s) => ({ url: abs(`/strategies/${s.slug}`), lastModified: dataDate })),
+    ...forSale.map((s) => ({ url: abs(`/strategies/${s.slug}`), lastModified: dataDate })),
     ...posts.map((p) => ({ url: abs(`/blog/${p.slug}`), lastModified: p.updated ?? p.date })),
   ];
 }

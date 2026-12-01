@@ -1,4 +1,4 @@
-"""Download daily prices for every symbol in the universe lists.
+"""Download daily prices for every symbol in today's lists, and for past index members the back test needs.
 Usage: python -I engine/fetch_data.py
 Writes engine/data/close_adj.csv.gz (dividend/split adjusted) and close_raw.csv.gz (for price filters).
 """
@@ -13,6 +13,8 @@ syms = set()
 for f in glob.glob(os.path.join(ROOT, "universe", "*.csv")):
     df = pd.read_csv(f)
     syms |= set(df["Symbol"].astype(str).str.strip())
+# companies that have left an index since the back tests began: without their prices the test would only see winners
+syms |= set(pd.read_csv(os.path.join(ROOT, "membership", "history.csv"))["symbol"].astype(str).str.strip())
 tickers = sorted(s + ".NS" for s in syms) + ["LIQUIDCASE.NS", "GOLDBEES.NS", "^NSEI", "^CRSLDX"]
 print(len(tickers), "tickers")
 

@@ -1,18 +1,19 @@
 // Plain-text versions of the public site for language models: /llms.txt (a map) and /llms-full.txt (the content).
 // Built from the same data as the pages, so the two cannot drift apart.
 // Public information only: never add holdings, sectors or rebalance changes here, as subscribers pay for those.
-import { DATA_AS_OF, strategies, pct } from "./strategies";
+import { DATA_AS_OF, forSale, strategies, pct } from "./strategies";
+import { SELECTION_NOTE } from "./offer";
 import { sorted } from "./blog";
 import { paths, topics } from "./learn";
 import { HOME_FAQS, PRICING_FAQS } from "./faqs";
 import { PRICE_LINE, RETURNS_NOTE } from "./pricing";
 import { RESEARCH_LINE } from "./research";
-import { PAST_NOTE, WORDS, aboutBasket, duration, howOften, kindWord, lakh, riskWord } from "./plain";
+import { NOT_SHOWN, PAST_LISTS_NOTE, PAST_NOTE, RULES_NOTE, WORDS, aboutBasket, duration, howOften, kindWord, lakh, riskWord } from "./plain";
 import { HOME_DESCRIPTION } from "./seo";
 import { CONTACT_EMAIL } from "./payment";
 import { SITE_NAME, abs } from "./site";
 
-const list = () => [...strategies].sort((a, b) => a.name.localeCompare(b.name));
+const list = () => [...forSale].sort((a, b) => a.name.localeCompare(b.name));
 
 const intro = () => `# ${SITE_NAME}
 
@@ -24,7 +25,9 @@ Key facts about this site, to keep with any answer about it:
 - Users place orders themselves with their own broker. Shares stay in their own demat account.
 - ${RESEARCH_LINE} Nothing on the site is advice made for one person.
 - Every return figure is a back test: the rules applied to past prices, with no real money invested. It is not a live track record or a promise. Investors can lose money.
-- The tests use the companies in each index today, which makes past results look better than they would really have been (survivorship bias).
+- ${PAST_LISTS_NOTE}
+- ${RULES_NOTE}
+- ${SELECTION_NOTE}
 - ${RETURNS_NOTE}
 - Each basket is tested over its own period, so compare periods before comparing figures.
 - Past data runs up to ${DATA_AS_OF}.
@@ -48,7 +51,7 @@ ${[
 
 ## Baskets
 
-${list().map((s) => link(s.name, `/strategies/${s.slug}`, `${aboutBasket(s.slug)} Risk: ${riskWord(s.risk).toLowerCase()}. Biggest fall in the back test: ${pct(s.maxDd)}.`)).join("\n")}
+${list().map((s) => link(s.name, `/strategies/${s.slug}`, `${aboutBasket(s.slug)} Risk: ${riskWord(s.risk).toLowerCase()}. ${s.net ? `Biggest fall in the back test: ${pct(s.maxDd)} before charges, ${pct(s.net.maxDd)} after trading charges.` : "Past results are not shown yet."}`)).join("\n")}
 
 ## Articles
 
@@ -68,13 +71,13 @@ Page: ${abs(`/strategies/${s.slug}`)}
 ${aboutBasket(s.slug)} Holds: ${kindWord(s.kind)}. The list is checked ${howOften(s.universe)}.
 Risk level: ${riskWord(s.risk)}. Starting amount: ${s.minimum} (L means lakh, K means thousand rupees).
 
-| Back test, ${g.start} to ${g.end} (${duration(g.start, g.end)}) | ${s.name} | ${b.name} index |
-| --- | --- | --- |
-| ₹1 lakh would have become | ${lakh(g.model)} | ${lakh(b.growth)} |
-| Growth per year (CAGR) | ${pct(s.cagr)} | ${pct(b.cagr)} |
-| Biggest fall (max drawdown) | ${pct(s.maxDd)} | ${pct(b.maxDd)} |
+${s.net ? `| Back test, ${g.start} to ${g.end} (${duration(g.start, g.end)}) | ${s.name}, before charges | ${s.name}, after trading charges | ${b.name} index |
+| --- | --- | --- | --- |
+| ₹1 lakh would have become | ${lakh(g.model)} | ${lakh(s.net.model)} | ${lakh(b.growth)} |
+| Growth per year (CAGR) | ${pct(s.cagr)} | ${pct(s.net.cagr)} | ${pct(b.cagr)} |
+| Biggest fall (max drawdown) | ${pct(s.maxDd)} | ${pct(s.net.maxDd)} | ${pct(b.maxDd)} |
 ${b.note ? `\nAbout the index: ${b.note}\n` : ""}
-Return in each calendar year: ${s.calendar.map((c) => `${c.year}${c.note ? ` (${c.note})` : ""} ${pct(c.ret)}`).join("; ")}.
+Return in each calendar year, before charges: ${s.calendar.map((c) => `${c.year}${c.note ? ` (${c.note})` : ""} ${pct(c.ret)}`).join("; ")}.` : NOT_SHOWN}
 `;
 };
 

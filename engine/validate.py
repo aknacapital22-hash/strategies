@@ -19,7 +19,18 @@ MAX_SWAPPED = 0.85
 MAX_MISSED_DAYS = 35  # after a longer outage a person looks before publishing resumes
 
 
-def check_prices(raw, now, max_age_days):
+def current_tickers():
+    """Members of today's lists: these are the ones that must have a price."""
+    folder = os.path.join(HERE, "universe")
+    return {s.strip() + ".NS" for f in os.listdir(folder) if f.endswith(".csv") for s in pd.read_csv(os.path.join(folder, f))["Symbol"].astype(str)}
+
+
+def no_recent_price(raw, current):
+    recent = raw.tail(5)
+    return sorted(t.replace(".NS", "") for t in current if not t.startswith("DUMMY") and (t not in recent.columns or recent[t].isna().all()))
+
+
+def check_prices(raw, now, max_age_days, current=None):
     """Problems with the downloaded prices. `raw` is the unadjusted close table, indexed by date."""
     problems = []
     last = raw.index.max().date()
@@ -30,6 +41,8 @@ def check_prices(raw, now, max_age_days):
     if last >= today and (now.hour, now.minute) < (16, 0):
         problems.append(f"prices for {last} were taken before the market closed")
     row = raw.iloc[-1]
+    if current is not None:  # companies that have since left an index may have stopped trading
+        row = row[[c for c in row.index if c in current or c in KEY_SERIES]]
     coverage = row.notna().mean()
     if coverage < MIN_COVERAGE:
         problems.append(f"only {coverage:.1%} of tickers have a price on {last}")
@@ -99,8 +112,19 @@ def check_site(results, site):
         e = by[slug]
         if [h["sym"] for h in e["holdings"]] != [p["symbol"] for p in r["portfolio"]]:
             problems.append(f"{slug}: the website holdings differ from the portfolio")
-        if abs(e["cagr"] - r["metrics"]["cagr"]) > 0.005:
+        if e["tested"] != r["tested"]:
+            problems.append(f"{slug}: the website and engine disagree on whether past results can be shown")
+        if not r["tested"]:
+            if e["monthly"] or e["calendar"] or e["drawdowns"] or e["rolling"] or e["net"] is not None or e["cagr"] or e["maxDd"] or e["growth"]["model"] or e.get("trades"):
+                problems.append(f"{slug}: past results are shown for a basket whose past lists are not known")
+            continue
+        t = e.get("trades")
+        if t and (not 0 <= t["gained"] <= t["count"] or {x["symbol"] for x in t["best"]} & {p["symbol"] for p in r["portfolio"]}):
+            problems.append(f"{slug}: past trades need a true count of gains, and no share in the current list")
+        if e["net"] is None or abs(e["cagr"] - r["metricsGross"]["cagr"]) > 0.005 or abs(e["net"]["cagr"] - r["metrics"]["cagr"]) > 0.005:
             problems.append(f"{slug}: the website return differs from the engine")
+        elif e["net"]["cagr"] > e["cagr"]:
+            problems.append(f"{slug}: the return after charges is above the return before them")
         if not e["monthly"] or not e["benchmark"]["monthly"] or e["growth"]["model"] <= 0:
             problems.append(f"{slug}: performance or benchmark figures are missing")
     return problems
@@ -120,7 +144,10 @@ def main():
     old, new = load(args.previous), load(os.path.join(HERE, "out", "results.json"))
     raw = pd.read_csv(os.path.join(HERE, "data", "close_raw.csv.gz"), index_col=0, parse_dates=True)
     site = load(os.path.join(HERE, "..", "lib", "strategies.json"))
-    problems = (check_prices(raw, datetime.now(IST), args.data_date_max_age) + check_results(old, new, args.allow_large_swap)
+    gone = no_recent_price(raw, current_tickers())
+    if gone:  # printed apart from the result: a renamed or delisted company means a list is out of date
+        print(f"::warning title=Index lists::No price in the last 5 sessions for {len(gone)} companies in today's lists: {', '.join(gone[:20])}", file=sys.stderr)
+    problems = (check_prices(raw, datetime.now(IST), args.data_date_max_age, current_tickers()) + check_results(old, new, args.allow_large_swap)
                 + check_site(new, site))
     if problems:
         print("NOT SAFE TO PUBLISH:", file=sys.stderr)
