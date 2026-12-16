@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SparkSvg } from "./Sparkline";
+import NextRebalance from "./NextRebalance";
 import { NOT_SHOWN, duration, kindWord, lakh, riskWord } from "@/lib/plain";
 
 /** Only the fields a card shows, so the full strategy data never ships to the browser. */
-export type CardData = { slug: string; name: string; kind: string; risk: string; about: string; minimum: string; spark: string; tested: boolean; value: number; start: string; end: string; bmName: string; bmValue: number };
+export type CardData = { slug: string; name: string; kind: string; risk: string; about: string; minimum: string; spark: string; tested: boolean; value: number; start: string; end: string; bmName: string; bmValue: number; every: string; nextIso: string; weeks: number };
 
 /** One basket, told the simple way: what ₹1 lakh would have become, next to the index over the same time. */
 export default function BasketCard({ s, extra, level = "h3" }: { s: CardData; extra?: ReactNode; level?: "h2" | "h3" }) {
@@ -36,6 +37,7 @@ export default function BasketCard({ s, extra, level = "h3" }: { s: CardData; ex
       <dl className="num mt-3 grid grid-cols-2 gap-2 border-t border-pline pt-3 text-sm">
         <div><dt className="text-xs text-pmuted">Risk</dt><dd className="font-bold">{riskWord(s.risk)}</dd></div>
         <div><dt className="text-xs text-pmuted">Start with just</dt><dd className="font-bold">{s.minimum}</dd></div>
+        {s.every && <div className="col-span-2" data-rebalance><dt className="text-xs text-pmuted">Rebalanced</dt><dd className="font-bold">{s.every}<span className="font-normal text-pmuted"> · next on </span><NextRebalance iso={s.nextIso} weeks={s.weeks} /></dd></div>}
       </dl>
       {extra}
       <span className="mt-auto pt-4"><span className="btn btn-primary w-full">See what&apos;s inside →</span></span>

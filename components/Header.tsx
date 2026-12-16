@@ -60,18 +60,18 @@ export default function Header({ auth, authMobile }: { auth: ReactNode; authMobi
   return (
     <>
       <header className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors ${scrolled || open ? "border-pline bg-page/90" : "border-transparent bg-page/70"}`}>
-        <div className="wrap flex h-[68px] items-center justify-between gap-6">
+        <div className="wrap flex h-[68px] items-center justify-between gap-4 whitespace-nowrap">
           <Link href="/" className="shrink-0" aria-label="15Stocks by AKNA Capital, home">
             <Brand />
           </Link>
 
-          <nav className="hidden items-center gap-1 text-sm font-medium lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-0.5 text-sm font-medium lg:flex xl:gap-1" aria-label="Primary">
             {nav.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
                 aria-current={active(n.href) ? "page" : undefined}
-                className={`relative rounded-full px-3.5 py-2 transition-colors ${active(n.href) ? "bg-page3 text-ptext" : "text-pmuted hover:text-ptext"}`}
+                className={`relative rounded-full px-3 py-2 transition-colors xl:px-3.5 ${active(n.href) ? "bg-page3 text-ptext" : "text-pmuted hover:text-ptext"}`}
               >
                 {n.label}
               </Link>
@@ -82,7 +82,7 @@ export default function Header({ auth, authMobile }: { auth: ReactNode; authMobi
             <button
               onClick={toggleTheme}
               aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-              className="grid h-10 w-10 place-items-center rounded-full border border-pline text-sm text-pmuted transition-colors hover:bg-page3 hover:text-ptext"
+              className="grid h-10 w-10 place-items-center rounded-full border border-pline text-sm text-pmuted transition-colors hover:bg-page3 hover:text-ptext max-[359px]:hidden"
             >
               <span aria-hidden>{dark ? "☀" : "☾"}</span>
             </button>

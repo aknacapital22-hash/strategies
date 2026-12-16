@@ -61,7 +61,7 @@ export function HeroView({ slug, state }: { slug: string; state: BasketState }) 
 export function BarView({ slug, state }: { slug: string; state: BasketState }) {
   const { main } = basketActions(slug, state);
   const label = state.kind === "none" && isOnSale(slug) ? "Get it" : main.label;
-  return <Go href={main.href} className="btn btn-primary !min-h-0 !py-1.5 whitespace-nowrap">{label}</Go>;
+  return <Go href={main.href} className="btn btn-primary !min-h-11 !py-2 whitespace-nowrap">{label}</Go>;
 }
 
 /** The banner near the bottom of the page. */

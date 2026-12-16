@@ -16,11 +16,7 @@ export default function PastTrades({ trades }: { trades: NonNullable<Strategy["t
           </li>
         ))}
       </ol>
-      <p className="mt-3 max-w-3xl text-xs leading-relaxed text-pmuted">
-        Not real trades: no money was used. Each figure is one share&apos;s price change, from when the test added it to when it removed
-        it. It is not the basket&apos;s return, as each share was only part of the basket. These are unusual results, and many trades lost money. We name only
-        trades that ended at least 90 days ago, and no share in the list now. A few with unusual one day price jumps are left out.
-      </p>
+      <p className="mt-3 max-w-3xl text-xs leading-relaxed text-pmuted">Not real trades: the best examples from a test on old prices. Many trades lost money.</p>
     </section>
   );
 }

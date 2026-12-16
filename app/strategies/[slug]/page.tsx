@@ -14,6 +14,7 @@ import { BasketProvider, BasketSlot } from "@/components/BasketSlots";
 import { NOTIFY_LINE, dateIN } from "@/lib/pricing";
 import { engine, scheduleFor } from "@/lib/engine";
 import Curve from "@/components/Curve";
+import NextRebalance from "@/components/NextRebalance";
 import PastTrades from "@/components/PastTrades";
 import { Locked } from "@/components/HoldingsGate";
 import { FallBars, RiskMeter, RollingRange, YearBars } from "@/components/Bars";
@@ -128,7 +129,7 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
           <div className="lg:col-start-1 lg:row-start-2 max-lg:order-last">
             {sched && (
               <p className="num text-sm text-pmuted" data-schedule>
-                The list is checked {howOften(s.universe)} · next on <b className="text-ptext">{dateIN(sched.next)}</b>
+                The list is checked {howOften(s.universe)} · next on <b className="text-ptext"><NextRebalance iso={sched.next} weeks={sched.everyWeeks} /></b>
                 <span className="mt-1 block text-xs">{NOTIFY_LINE}</span>
               </p>
             )}

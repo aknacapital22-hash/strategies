@@ -7,7 +7,6 @@ import { SELECTION_NOTE } from "@/lib/offer";
 import { minimumFor } from "@/lib/minimum";
 import { sharpeRatio } from "@/lib/growth";
 import { cardData } from "@/lib/cards";
-import { PAST_NOTE, RULES_NOTE } from "@/lib/plain";
 import StrategyExplorer from "@/components/StrategyExplorer";
 import Words from "@/components/Words";
 
@@ -32,7 +31,7 @@ export default function Strategies() {
       <p className="lead mt-4 max-w-3xl">
         {list.length} ready-made share lists. Tap one to see every number. The number of years is different for each, so check that too. Prices up to {DATA_AS_OF}.
       </p>
-      <p className="mt-3 max-w-3xl text-sm text-pmuted">{PAST_NOTE} Figures don&apos;t include fee. {RULES_NOTE} {SELECTION_NOTE}</p>
+      <p className="mt-3 max-w-3xl text-sm text-pmuted">{SELECTION_NOTE}</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href="/start" className="btn btn-primary">🎯 See which basket suits you →</Link>
       </div>

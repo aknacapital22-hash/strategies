@@ -72,7 +72,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ slug: string 
         <h1 className="mt-4 text-2xl font-extrabold md:text-3xl">{renewing ? s.name : `You are one step away from ${s.name}`}</h1>
         <p className="mt-1 text-sm text-pmuted">{aboutBasket(s.slug)}</p>
 
-        <dl className="num mt-6 grid grid-cols-3 gap-3 rounded-xl border border-pline bg-page p-4 text-sm">
+        <dl className="num mt-6 grid gap-3 rounded-xl border border-pline bg-page p-4 text-sm min-[420px]:grid-cols-3">
           {s.net ? (
             <div><dt className="text-xs text-pmuted">₹1 lakh would have become*</dt><dd className="up font-bold">{lakh(s.growth!.model)}</dd><dd className="text-xs text-pmuted">in {duration(s.growth!.start, s.growth!.end)}</dd></div>
           ) : (
