@@ -4,16 +4,16 @@
     "kind": "Momentum",
     "name": "Focused Alpha 5",
     "universe": "Nifty Alpha 50, 5 stocks, every 8 weeks",
-    "cagr": 4.31,
-    "maxDd": -50.4,
+    "cagr": 8.3,
+    "maxDd": -44.3,
     "minimum": "₹12K",
     "slug": "focused-alpha-5",
-    "summary": "Focused Alpha 5 is an AKNA Capital index that holds 5 stocks from the Nifty Alpha 50, ranked by price momentum, rebalanced every 8 weeks. Model CAGR 4.3% (back tested, as of 7 Dec 2026), minimum about ₹12,000 (as of 7 Dec 2026), very high risk band.",
-    "backtest": "4.31% a year since inception on 22 Nov 2021, to 7 Dec 2026, against 10.41% for the Nifty 500 over the same window. Deepest fall −50.41%. Not a promise of future returns.",
+    "summary": "Focused Alpha 5 is an AKNA Capital index that holds 5 stocks from the Nifty Alpha 50, ranked by price momentum, rebalanced every 8 weeks. Model CAGR 8.3% (back tested, as of 14 Dec 2026), minimum about ₹12,000 (as of 14 Dec 2026), very high risk band.",
+    "backtest": "8.30% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −44.29%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "7 Dec 2026",
-      "model": 124.0,
+      "end": "14 Dec 2026",
+      "model": 150.0,
       "nifty": 162.0
     },
     "calendar": [
@@ -25,27 +25,27 @@
       {
         "year": "2022",
         "note": "",
-        "ret": -3.4
+        "ret": 0.1
       },
       {
         "year": "2023",
         "note": "",
-        "ret": 34.6
+        "ret": 37.7
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 24.7
+        "ret": 25.2
       },
       {
         "year": "2025",
         "note": "",
-        "ret": -15.2
+        "ret": -5.0
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": -10.1
+        "note": "to 14 Dec",
+        "ret": -8.7
       }
     ],
     "monthly": [
@@ -67,351 +67,341 @@
       {
         "y": 2022,
         "m": 3,
-        "r": 11.25
+        "r": 7.89
       },
       {
         "y": 2022,
         "m": 4,
-        "r": 7.51
+        "r": 10.15
       },
       {
         "y": 2022,
         "m": 5,
-        "r": -7.73
+        "r": -15.72
       },
       {
         "y": 2022,
         "m": 6,
-        "r": -1.37
+        "r": 2.47
       },
       {
         "y": 2022,
         "m": 7,
-        "r": 8.5
+        "r": 16.25
       },
       {
         "y": 2022,
         "m": 8,
-        "r": 8.05
+        "r": 14.02
       },
       {
         "y": 2022,
         "m": 9,
-        "r": -2.32
+        "r": -5.37
       },
       {
         "y": 2022,
         "m": 10,
-        "r": -3.12
+        "r": -3.8
       },
       {
         "y": 2022,
         "m": 11,
-        "r": 2.12
+        "r": 1.44
       },
       {
         "y": 2022,
         "m": 12,
-        "r": -8.43
+        "r": -6.82
       },
       {
         "y": 2023,
         "m": 1,
-        "r": -7.41
+        "r": -11.08
       },
       {
         "y": 2023,
         "m": 2,
-        "r": -13.45
+        "r": -7.9
       },
       {
         "y": 2023,
         "m": 3,
-        "r": 1.36
+        "r": 3.11
       },
       {
         "y": 2023,
         "m": 4,
-        "r": 8.93
+        "r": 11.29
       },
       {
         "y": 2023,
         "m": 5,
-        "r": 1.8
+        "r": -0.6
       },
       {
         "y": 2023,
         "m": 6,
+        "r": 0.91
+      },
+      {
+        "y": 2023,
+        "m": 7,
+        "r": 4.65
+      },
+      {
+        "y": 2023,
+        "m": 8,
+        "r": -1.02
+      },
+      {
+        "y": 2023,
+        "m": 9,
+        "r": 10.22
+      },
+      {
+        "y": 2023,
+        "m": 10,
+        "r": -3.33
+      },
+      {
+        "y": 2023,
+        "m": 11,
+        "r": 14.38
+      },
+      {
+        "y": 2023,
+        "m": 12,
+        "r": 15.71
+      },
+      {
+        "y": 2024,
+        "m": 1,
+        "r": 26.01
+      },
+      {
+        "y": 2024,
+        "m": 2,
+        "r": -7.06
+      },
+      {
+        "y": 2024,
+        "m": 3,
+        "r": 1.38
+      },
+      {
+        "y": 2024,
+        "m": 4,
+        "r": 6.5
+      },
+      {
+        "y": 2024,
+        "m": 5,
+        "r": 4.45
+      },
+      {
+        "y": 2024,
+        "m": 6,
+        "r": 7.93
+      },
+      {
+        "y": 2024,
+        "m": 7,
+        "r": 6.46
+      },
+      {
+        "y": 2024,
+        "m": 8,
+        "r": -6.89
+      },
+      {
+        "y": 2024,
+        "m": 9,
+        "r": -5.04
+      },
+      {
+        "y": 2024,
+        "m": 10,
+        "r": -12.94
+      },
+      {
+        "y": 2024,
+        "m": 11,
         "r": 1.64
       },
       {
-        "y": 2023,
-        "m": 7,
-        "r": 4.22
-      },
-      {
-        "y": 2023,
-        "m": 8,
-        "r": -0.78
-      },
-      {
-        "y": 2023,
-        "m": 9,
-        "r": 8.36
-      },
-      {
-        "y": 2023,
-        "m": 10,
-        "r": -0.32
-      },
-      {
-        "y": 2023,
-        "m": 11,
-        "r": 11.74
-      },
-      {
-        "y": 2023,
-        "m": 12,
-        "r": 17.83
-      },
-      {
-        "y": 2024,
-        "m": 1,
-        "r": 24.08
-      },
-      {
-        "y": 2024,
-        "m": 2,
-        "r": -6.02
-      },
-      {
-        "y": 2024,
-        "m": 3,
-        "r": 0.55
-      },
-      {
-        "y": 2024,
-        "m": 4,
-        "r": 0.78
-      },
-      {
-        "y": 2024,
-        "m": 5,
-        "r": 9.95
-      },
-      {
-        "y": 2024,
-        "m": 6,
-        "r": 11.4
-      },
-      {
-        "y": 2024,
-        "m": 7,
-        "r": 0.28
-      },
-      {
-        "y": 2024,
-        "m": 8,
-        "r": -10.06
-      },
-      {
-        "y": 2024,
-        "m": 9,
-        "r": -4.16
-      },
-      {
-        "y": 2024,
-        "m": 10,
-        "r": -10.95
-      },
-      {
-        "y": 2024,
-        "m": 11,
-        "r": 3.89
-      },
-      {
         "y": 2024,
         "m": 12,
-        "r": 7.79
+        "r": 5.44
       },
       {
         "y": 2025,
         "m": 1,
-        "r": -17.84
+        "r": -14.79
       },
       {
         "y": 2025,
         "m": 2,
-        "r": -8.07
+        "r": -10.36
       },
       {
         "y": 2025,
         "m": 3,
-        "r": 11.99
+        "r": 15.51
       },
       {
         "y": 2025,
         "m": 4,
-        "r": 1.54
+        "r": 1.61
       },
       {
         "y": 2025,
         "m": 5,
-        "r": 7.15
+        "r": 13.58
       },
       {
         "y": 2025,
         "m": 6,
-        "r": 1.77
+        "r": 5.35
       },
       {
         "y": 2025,
         "m": 7,
-        "r": -11.61
+        "r": -6.87
       },
       {
         "y": 2025,
         "m": 8,
-        "r": -4.33
+        "r": -13.26
       },
       {
         "y": 2025,
         "m": 9,
-        "r": 0.78
+        "r": -0.27
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 5.0
+        "r": 9.24
       },
       {
         "y": 2025,
         "m": 11,
-        "r": 0.23
+        "r": 0.36
       },
       {
         "y": 2025,
         "m": 12,
-        "r": 0.96
+        "r": 0.26
       },
       {
         "y": 2026,
         "m": 1,
-        "r": 1.4
+        "r": 2.88
       },
       {
         "y": 2026,
         "m": 2,
-        "r": 1.14
+        "r": 0.4
       },
       {
         "y": 2026,
         "m": 3,
-        "r": -16.23
+        "r": -14.95
       },
       {
         "y": 2026,
         "m": 4,
-        "r": -4.72
+        "r": -5.01
       },
       {
         "y": 2026,
         "m": 5,
-        "r": 6.18
+        "r": 6.61
       },
       {
         "y": 2026,
         "m": 6,
-        "r": -6.95
+        "r": -5.84
       },
       {
         "y": 2026,
         "m": 7,
-        "r": -3.93
+        "r": -3.98
       },
       {
         "y": 2026,
         "m": 8,
-        "r": 2.65
+        "r": 0.02
       },
       {
         "y": 2026,
         "m": 9,
-        "r": -3.08
+        "r": -1.66
       },
       {
         "y": 2026,
         "m": 10,
-        "r": 3.72
+        "r": 3.57
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 10.38
+        "r": 12.27
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 1.62
+        "r": -0.76
       }
     ],
     "drawdowns": [
       {
-        "depth": -50.41,
-        "when": "7 Jul 2024, not yet recovered",
+        "depth": -44.29,
+        "when": "14 Jul 2024, not yet recovered",
         "days": "883 days so far"
       },
       {
-        "depth": -34.34,
-        "when": "18 Sep 2022 to 10 Dec 2023",
+        "depth": -32.79,
+        "when": "11 Sep 2022 to 3 Dec 2023",
         "days": "448 days"
       },
       {
-        "depth": -14.71,
-        "when": "9 Jan 2022 to 17 Apr 2022",
-        "days": "98 days"
+        "depth": -20.62,
+        "when": "1 May 2022 to 31 Jul 2022",
+        "days": "91 days"
       },
       {
-        "depth": -14.65,
-        "when": "17 Apr 2022 to 7 Aug 2022",
+        "depth": -14.71,
+        "when": "9 Jan 2022 to 1 May 2022",
         "days": "112 days"
       },
       {
-        "depth": -9.05,
-        "when": "4 Feb 2024 to 19 May 2024",
-        "days": "105 days"
+        "depth": -9.76,
+        "when": "4 Feb 2024 to 5 May 2024",
+        "days": "91 days"
       }
     ],
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -30.0,
-        "median": -7.7,
-        "best": 132.6,
-        "positive": 36,
-        "windows": 212
+        "worst": -26.2,
+        "median": -2.4,
+        "best": 127.8,
+        "positive": 47,
+        "windows": 213
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": -1.7,
-        "median": 10.6,
-        "best": 20.9,
-        "positive": 99,
-        "windows": 108
+        "worst": 2.1,
+        "median": 15.3,
+        "best": 29.9,
+        "positive": 100,
+        "windows": 109
       }
     ],
     "holdingCount": 5,
     "holdings": [
-      {
-        "sym": "ETERNAL",
-        "weight": 20.0,
-        "tag": null
-      },
-      {
-        "sym": "KALYANKJIL",
-        "weight": 20.0,
-        "tag": null
-      },
       {
         "sym": "LAURUSLABS",
         "weight": 20.0,
@@ -423,7 +413,17 @@
         "tag": null
       },
       {
+        "sym": "RADICO",
+        "weight": 20.0,
+        "tag": null
+      },
+      {
         "sym": "KOTAKBANK",
+        "weight": 20.0,
+        "tag": null
+      },
+      {
+        "sym": "MCX",
         "weight": 20.0,
         "tag": null
       }
@@ -437,14 +437,10 @@
     "sectors": [
       {
         "name": "Financial Services",
-        "weight": 40.0
+        "weight": 60.0
       },
       {
-        "name": "Consumer Durables",
-        "weight": 20.0
-      },
-      {
-        "name": "Consumer Services",
+        "name": "Fast Moving Consumer Goods",
         "weight": 20.0
       },
       {
@@ -453,7 +449,7 @@
       }
     ],
     "rebalances": {
-      "count": "32",
+      "count": "33",
       "latest": "7 Dec 2026",
       "next": "1 Feb 2027"
     },
@@ -462,7 +458,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.41,
+      "cagr": 10.4,
       "maxDd": -18.0,
       "growth": 165.0,
       "monthly": [
@@ -769,7 +765,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -801,35 +797,35 @@
     },
     "tested": true,
     "net": {
-      "cagr": 2.05,
-      "maxDd": -53.0,
-      "model": 111.0
+      "cagr": 6.64,
+      "maxDd": -46.5,
+      "model": 138.0
     },
     "trades": {
-      "count": 82,
-      "gained": 31,
-      "typical": -3.1,
+      "count": 61,
+      "gained": 23,
+      "typical": -2.7,
       "best": [
         {
           "symbol": "PFC",
           "bought": "2023-07-25",
-          "sold": "2024-03-05",
-          "change": 123.9,
-          "days": 224
+          "sold": "2024-04-30",
+          "change": 138.7,
+          "days": 280
         },
         {
           "symbol": "IRFC",
           "bought": "2023-09-20",
-          "sold": "2024-04-30",
-          "change": 105.9,
-          "days": 223
+          "sold": "2024-08-20",
+          "change": 135.6,
+          "days": 335
         },
         {
           "symbol": "RECLTD",
           "bought": "2023-09-20",
-          "sold": "2024-03-05",
-          "change": 84.8,
-          "days": 167
+          "sold": "2024-04-30",
+          "change": 103.7,
+          "days": 223
         }
       ]
     }
@@ -839,16 +835,16 @@
     "kind": "Momentum",
     "name": "Allcap",
     "universe": "Nifty Total Market, 15 stocks, every 8 weeks",
-    "cagr": 27.78,
-    "maxDd": -28.5,
+    "cagr": 34.11,
+    "maxDd": -30.4,
     "minimum": "₹3L",
     "slug": "allcap",
-    "summary": "Allcap is an AKNA Capital index that holds 15 stocks from the Nifty Total Market, ranked by price momentum, rebalanced every 8 weeks. Model CAGR 27.8% (back tested, as of 7 Dec 2026), minimum about ₹3,00,000 (as of 7 Dec 2026), moderately high risk band.",
-    "backtest": "27.78% a year since inception on 25 Nov 2022, to 7 Dec 2026, against 10.80% for the Nifty 500 over the same window. Deepest fall −28.50%. Not a promise of future returns.",
+    "summary": "Allcap is an AKNA Capital index that holds 15 stocks from the Nifty Total Market, ranked by price momentum, rebalanced every 8 weeks. Model CAGR 34.1% (back tested, as of 14 Dec 2026), minimum about ₹3,00,000 (as of 14 Dec 2026), moderately high risk band.",
+    "backtest": "34.11% a year since inception on 25 Nov 2022, to 14 Dec 2026, against 10.78% for the Nifty 500 over the same window. Deepest fall −30.43%. Not a promise of future returns.",
     "growth": {
       "start": "25 Nov 2022",
-      "end": "7 Dec 2026",
-      "model": 269.0,
+      "end": "14 Dec 2026",
+      "model": 328.0,
       "nifty": 154.0
     },
     "calendar": [
@@ -860,22 +856,22 @@
       {
         "year": "2023",
         "note": "",
-        "ret": 59.6
+        "ret": 90.5
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 30.8
+        "ret": 57.1
       },
       {
         "year": "2025",
         "note": "",
-        "ret": -7.4
+        "ret": -21.2
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": 49.9
+        "note": "to 14 Dec",
+        "ret": 50.3
       }
     ],
     "monthly": [
@@ -892,318 +888,298 @@
       {
         "y": 2023,
         "m": 2,
-        "r": -11.67
+        "r": -11.59
       },
       {
         "y": 2023,
         "m": 3,
-        "r": -1.84
+        "r": 0.92
       },
       {
         "y": 2023,
         "m": 4,
-        "r": 7.87
+        "r": 17.21
       },
       {
         "y": 2023,
         "m": 5,
-        "r": 5.65
+        "r": 0.22
       },
       {
         "y": 2023,
         "m": 6,
-        "r": 7.61
+        "r": 12.04
       },
       {
         "y": 2023,
         "m": 7,
-        "r": 8.35
+        "r": 12.75
       },
       {
         "y": 2023,
         "m": 8,
-        "r": 14.3
+        "r": 12.59
       },
       {
         "y": 2023,
         "m": 9,
-        "r": 3.15
+        "r": 12.36
       },
       {
         "y": 2023,
         "m": 10,
-        "r": 4.18
+        "r": 0.77
       },
       {
         "y": 2023,
         "m": 11,
-        "r": 13.32
+        "r": 10.44
       },
       {
         "y": 2023,
         "m": 12,
-        "r": 1.23
+        "r": 3.95
       },
       {
         "y": 2024,
         "m": 1,
-        "r": 21.73
+        "r": 21.62
       },
       {
         "y": 2024,
         "m": 2,
-        "r": 1.69
+        "r": 1.72
       },
       {
         "y": 2024,
         "m": 3,
-        "r": -7.26
+        "r": -5.12
       },
       {
         "y": 2024,
         "m": 4,
-        "r": 11.99
+        "r": 14.38
       },
       {
         "y": 2024,
         "m": 5,
-        "r": -1.01
+        "r": 2.16
       },
       {
         "y": 2024,
         "m": 6,
-        "r": 6.8
+        "r": 5.69
       },
       {
         "y": 2024,
         "m": 7,
-        "r": 1.98
+        "r": 7.5
       },
       {
         "y": 2024,
         "m": 8,
-        "r": -7.47
+        "r": -2.27
       },
       {
         "y": 2024,
         "m": 9,
-        "r": 0.3
+        "r": -2.19
       },
       {
         "y": 2024,
         "m": 10,
-        "r": -2.53
+        "r": -3.18
       },
       {
         "y": 2024,
         "m": 11,
-        "r": 1.98
+        "r": 1.87
       },
       {
         "y": 2024,
         "m": 12,
-        "r": 2.31
+        "r": 6.9
       },
       {
         "y": 2025,
         "m": 1,
-        "r": -6.37
+        "r": -11.44
       },
       {
         "y": 2025,
         "m": 2,
-        "r": -12.11
+        "r": -17.67
       },
       {
         "y": 2025,
         "m": 3,
-        "r": 11.24
+        "r": 12.36
       },
       {
         "y": 2025,
         "m": 4,
-        "r": -3.78
+        "r": -2.2
       },
       {
         "y": 2025,
         "m": 5,
-        "r": 6.14
+        "r": 7.5
       },
       {
         "y": 2025,
         "m": 6,
-        "r": 0.47
+        "r": -0.77
       },
       {
         "y": 2025,
         "m": 7,
-        "r": -5.89
+        "r": -4.2
       },
       {
         "y": 2025,
         "m": 8,
-        "r": -1.79
+        "r": -5.68
       },
       {
         "y": 2025,
         "m": 9,
-        "r": 4.35
+        "r": 4.4
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 8.62
+        "r": 6.9
       },
       {
         "y": 2025,
         "m": 11,
-        "r": -7.52
+        "r": -3.85
       },
       {
         "y": 2025,
         "m": 12,
-        "r": 1.82
+        "r": -4.9
       },
       {
         "y": 2026,
         "m": 1,
-        "r": 1.48
+        "r": -1.07
       },
       {
         "y": 2026,
         "m": 2,
-        "r": 3.06
+        "r": 4.57
       },
       {
         "y": 2026,
         "m": 3,
-        "r": -13.88
+        "r": -9.41
       },
       {
         "y": 2026,
         "m": 4,
-        "r": 14.78
+        "r": 26.46
       },
       {
         "y": 2026,
         "m": 5,
-        "r": 5.11
+        "r": 7.24
       },
       {
         "y": 2026,
         "m": 6,
-        "r": 14.15
+        "r": 8.6
       },
       {
         "y": 2026,
         "m": 7,
-        "r": 4.59
+        "r": -3.17
       },
       {
         "y": 2026,
         "m": 8,
-        "r": 11.94
+        "r": 11.48
       },
       {
         "y": 2026,
         "m": 9,
-        "r": 4.55
+        "r": 3.43
       },
       {
         "y": 2026,
         "m": 10,
-        "r": -7.62
+        "r": -8.92
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 2.76
+        "r": 3.24
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 4.02
+        "r": 3.76
       }
     ],
     "drawdowns": [
       {
-        "depth": -27.73,
-        "when": "7 Jul 2024 to 5 Jul 2026",
-        "days": "728 days"
+        "depth": -28.92,
+        "when": "5 Jan 2025 to 7 Jun 2026",
+        "days": "518 days"
       },
       {
-        "depth": -22.26,
-        "when": "11 Dec 2022 to 9 Jul 2023",
-        "days": "210 days"
+        "depth": -20.12,
+        "when": "11 Dec 2022 to 11 Jun 2023",
+        "days": "182 days"
       },
       {
-        "depth": -12.9,
+        "depth": -16.94,
+        "when": "7 Jul 2024 to 5 Jan 2025",
+        "days": "182 days"
+      },
+      {
+        "depth": -13.27,
         "when": "11 Oct 2026, not yet recovered",
-        "days": "57 days so far"
+        "days": "64 days so far"
       },
       {
-        "depth": -12.39,
-        "when": "4 Feb 2024 to 28 Apr 2024",
-        "days": "84 days"
-      },
-      {
-        "depth": -5.42,
-        "when": "28 Apr 2024 to 19 May 2024",
-        "days": "21 days"
+        "depth": -9.45,
+        "when": "3 Mar 2024 to 7 Apr 2024",
+        "days": "35 days"
       }
     ],
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -17.2,
-        "median": 26.7,
-        "best": 131.2,
-        "positive": 68,
-        "windows": 160
+        "worst": -23.3,
+        "median": 28.5,
+        "best": 172.4,
+        "positive": 71,
+        "windows": 161
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 19.5,
-        "median": 28.5,
-        "best": 32.8,
+        "worst": 22.1,
+        "median": 34.7,
+        "best": 42.7,
         "positive": 100,
-        "windows": 56
+        "windows": 57
       }
     ],
     "holdingCount": 15,
     "holdings": [
+      {
+        "sym": "ANANDRATHI",
+        "weight": 6.67,
+        "tag": null
+      },
       {
         "sym": "CUPID",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "IGIL",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "LAURUSLABS",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "MBAPL",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "PVRINOX",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "SHREEJISPG",
+        "sym": "KALYANKJIL",
         "weight": 6.67,
         "tag": null
       },
@@ -1213,7 +1189,27 @@
         "tag": null
       },
       {
-        "sym": "SUNTV",
+        "sym": "SHILPAMED",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "WELCORP",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "LAURUSLABS",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "ATHERENERG",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "IGIL",
         "weight": 6.67,
         "tag": null
       },
@@ -1223,7 +1219,7 @@
         "tag": null
       },
       {
-        "sym": "ATHERENERG",
+        "sym": "PVRINOX",
         "weight": 6.67,
         "tag": null
       },
@@ -1257,18 +1253,14 @@
     "sectors": [
       {
         "name": "Capital Goods",
-        "weight": 13.3
+        "weight": 20.0
       },
       {
         "name": "Financial Services",
         "weight": 13.3
       },
       {
-        "name": "Media Entertainment & Publication",
-        "weight": 13.3
-      },
-      {
-        "name": "Services",
+        "name": "Healthcare",
         "weight": 13.3
       },
       {
@@ -1280,7 +1272,7 @@
         "weight": 6.7
       },
       {
-        "name": "Chemicals",
+        "name": "Consumer Durables",
         "weight": 6.7
       },
       {
@@ -1292,12 +1284,16 @@
         "weight": 6.7
       },
       {
-        "name": "Healthcare",
+        "name": "Media Entertainment & Publication",
+        "weight": 6.7
+      },
+      {
+        "name": "Services",
         "weight": 6.7
       }
     ],
     "rebalances": {
-      "count": "26",
+      "count": "27",
       "latest": "7 Dec 2026",
       "next": "1 Feb 2027"
     },
@@ -1306,7 +1302,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.8,
+      "cagr": 10.78,
       "maxDd": -18.0,
       "growth": 152.0,
       "monthly": [
@@ -1553,7 +1549,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -1581,35 +1577,35 @@
     },
     "tested": true,
     "net": {
-      "cagr": 24.64,
-      "maxDd": -31.1,
-      "model": 243.0
+      "cagr": 32.58,
+      "maxDd": -30.9,
+      "model": 314.0
     },
     "trades": {
-      "count": 223,
-      "gained": 105,
-      "typical": -1.3,
+      "count": 109,
+      "gained": 48,
+      "typical": -3.9,
       "best": [
         {
-          "symbol": "JINDALSAW",
-          "bought": "2023-04-05",
-          "sold": "2024-01-09",
-          "change": 202.0,
-          "days": 279
+          "symbol": "GVT&D",
+          "bought": "2023-05-30",
+          "sold": "2025-04-01",
+          "change": 698.6,
+          "days": 672
         },
         {
-          "symbol": "SUZLON",
-          "bought": "2023-07-25",
-          "sold": "2024-01-09",
-          "change": 129.2,
-          "days": 168
+          "symbol": "IRCON",
+          "bought": "2022-12-13",
+          "sold": "2024-04-30",
+          "change": 307.3,
+          "days": 504
         },
         {
-          "symbol": "KALYANKJIL",
-          "bought": "2023-07-25",
-          "sold": "2024-01-09",
-          "change": 120.0,
-          "days": 168
+          "symbol": "WOCKPHARMA",
+          "bought": "2024-01-09",
+          "sold": "2025-05-27",
+          "change": 188.1,
+          "days": 504
         }
       ]
     }
@@ -1619,16 +1615,16 @@
     "kind": "Dynamic multi asset",
     "name": "Dynamic Asset Allocator",
     "universe": "Nifty Total Market plus debt and gold, 15 stocks plus a debt fund, every 8 weeks",
-    "cagr": 24.32,
-    "maxDd": -20.9,
+    "cagr": 31.23,
+    "maxDd": -19.8,
     "minimum": "₹5L",
     "slug": "dynamic-asset-allocator",
-    "summary": "Dynamic Asset Allocator is an AKNA Capital index that holds 15 stocks from the Nifty Total Market plus debt and gold, with the mix shifted by market regime, rebalanced every 8 weeks. Model CAGR 24.3% (back tested, as of 7 Dec 2026), minimum about ₹5,00,000 (as of 7 Dec 2026), moderately high risk band.",
-    "backtest": "24.32% a year since inception on 25 Nov 2022, to 7 Dec 2026, against 10.80% for the Nifty 500 over the same window. Deepest fall −20.85%. Not a promise of future returns.",
+    "summary": "Dynamic Asset Allocator is an AKNA Capital index that holds 15 stocks from the Nifty Total Market plus debt and gold, with the mix shifted by market regime, rebalanced every 8 weeks. Model CAGR 31.2% (back tested, as of 14 Dec 2026), minimum about ₹5,00,000 (as of 14 Dec 2026), moderately high risk band.",
+    "backtest": "31.23% a year since inception on 25 Nov 2022, to 14 Dec 2026, against 10.78% for the Nifty 500 over the same window. Deepest fall −19.79%. Not a promise of future returns.",
     "growth": {
       "start": "25 Nov 2022",
-      "end": "7 Dec 2026",
-      "model": 241.0,
+      "end": "14 Dec 2026",
+      "model": 301.0,
       "nifty": 154.0
     },
     "calendar": [
@@ -1640,22 +1636,22 @@
       {
         "year": "2023",
         "note": "",
-        "ret": 52.7
+        "ret": 72.6
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 19.3
+        "ret": 43.4
       },
       {
         "year": "2025",
         "note": "",
-        "ret": 12.5
+        "ret": 0.9
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": 26.7
+        "note": "to 14 Dec",
+        "ret": 30.0
       }
     ],
     "monthly": [
@@ -1672,62 +1668,62 @@
       {
         "y": 2023,
         "m": 2,
-        "r": -8.24
+        "r": -8.21
       },
       {
         "y": 2023,
         "m": 3,
-        "r": 1.52
+        "r": 2.45
       },
       {
         "y": 2023,
         "m": 4,
-        "r": 2.94
+        "r": 5.98
       },
       {
         "y": 2023,
         "m": 5,
-        "r": 2.89
+        "r": 0.58
       },
       {
         "y": 2023,
         "m": 6,
-        "r": 4.86
+        "r": 8.17
       },
       {
         "y": 2023,
         "m": 7,
-        "r": 6.56
+        "r": 10.66
       },
       {
         "y": 2023,
         "m": 8,
-        "r": 14.3
+        "r": 12.59
       },
       {
         "y": 2023,
         "m": 9,
-        "r": 3.15
+        "r": 12.36
       },
       {
         "y": 2023,
         "m": 10,
-        "r": 4.18
+        "r": 0.77
       },
       {
         "y": 2023,
         "m": 11,
-        "r": 13.32
+        "r": 10.44
       },
       {
         "y": 2023,
         "m": 12,
-        "r": 1.23
+        "r": 3.95
       },
       {
         "y": 2024,
         "m": 1,
-        "r": 12.35
+        "r": 13.01
       },
       {
         "y": 2024,
@@ -1737,253 +1733,233 @@
       {
         "y": 2024,
         "m": 3,
-        "r": -6.71
+        "r": -3.76
       },
       {
         "y": 2024,
         "m": 4,
-        "r": 11.99
+        "r": 14.38
       },
       {
         "y": 2024,
         "m": 5,
-        "r": -0.59
+        "r": 1.79
       },
       {
         "y": 2024,
         "m": 6,
-        "r": 5.21
+        "r": 4.21
       },
       {
         "y": 2024,
         "m": 7,
-        "r": 1.98
+        "r": 7.5
       },
       {
         "y": 2024,
         "m": 8,
-        "r": -7.47
+        "r": -2.27
       },
       {
         "y": 2024,
         "m": 9,
-        "r": 0.3
+        "r": -2.19
       },
       {
         "y": 2024,
         "m": 10,
-        "r": -2.53
+        "r": -3.18
       },
       {
         "y": 2024,
         "m": 11,
-        "r": 1.98
+        "r": 1.87
       },
       {
         "y": 2024,
         "m": 12,
-        "r": 2.69
+        "r": 6.61
       },
       {
         "y": 2025,
         "m": 1,
-        "r": -2.79
+        "r": -6.67
       },
       {
         "y": 2025,
         "m": 2,
-        "r": -1.68
+        "r": -4.91
       },
       {
         "y": 2025,
         "m": 3,
-        "r": 4.84
+        "r": 5.12
       },
       {
         "y": 2025,
         "m": 4,
-        "r": 0.55
+        "r": 1.25
       },
       {
         "y": 2025,
         "m": 5,
-        "r": 3.39
+        "r": 4.31
       },
       {
         "y": 2025,
         "m": 6,
-        "r": 0.51
+        "r": -0.43
       },
       {
         "y": 2025,
         "m": 7,
-        "r": -3.78
+        "r": -2.48
       },
       {
         "y": 2025,
         "m": 8,
-        "r": -0.36
+        "r": -3.15
       },
       {
         "y": 2025,
         "m": 9,
-        "r": 6.35
+        "r": 6.66
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 7.51
+        "r": 6.13
       },
       {
         "y": 2025,
         "m": 11,
-        "r": -4.55
+        "r": -1.6
       },
       {
         "y": 2025,
         "m": 12,
-        "r": 2.72
+        "r": -2.27
       },
       {
         "y": 2026,
         "m": 1,
-        "r": 5.61
+        "r": 4.91
       },
       {
         "y": 2026,
         "m": 2,
-        "r": 1.27
+        "r": 1.75
       },
       {
         "y": 2026,
         "m": 3,
-        "r": -10.44
+        "r": -6.96
       },
       {
         "y": 2026,
         "m": 4,
-        "r": 13.62
+        "r": 20.79
       },
       {
         "y": 2026,
         "m": 5,
-        "r": 2.96
+        "r": 3.74
       },
       {
         "y": 2026,
         "m": 6,
-        "r": 2.41
+        "r": 0.73
       },
       {
         "y": 2026,
         "m": 7,
-        "r": 2.06
+        "r": -0.74
       },
       {
         "y": 2026,
         "m": 8,
-        "r": 8.02
+        "r": 6.31
       },
       {
         "y": 2026,
         "m": 9,
-        "r": 2.34
+        "r": 1.44
       },
       {
         "y": 2026,
         "m": 10,
-        "r": -2.65
+        "r": -3.45
       },
       {
         "y": 2026,
         "m": 11,
-        "r": -1.69
+        "r": -1.54
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 2.25
+        "r": 1.9
       }
     ],
     "drawdowns": [
       {
-        "depth": -20.85,
-        "when": "7 Jul 2024 to 12 Oct 2025",
-        "days": "462 days"
-      },
-      {
         "depth": -19.47,
-        "when": "11 Dec 2022 to 23 Jul 2023",
-        "days": "224 days"
+        "when": "11 Dec 2022 to 9 Jul 2023",
+        "days": "210 days"
       },
       {
-        "depth": -10.76,
-        "when": "4 Feb 2024 to 28 Apr 2024",
-        "days": "84 days"
+        "depth": -16.94,
+        "when": "7 Jul 2024 to 5 Jan 2025",
+        "days": "182 days"
       },
       {
-        "depth": -9.08,
-        "when": "1 Mar 2026 to 12 Apr 2026",
-        "days": "42 days"
+        "depth": -13.27,
+        "when": "5 Jan 2025 to 5 Oct 2025",
+        "days": "273 days"
       },
       {
-        "depth": -8.34,
+        "depth": -8.08,
+        "when": "3 Mar 2024 to 7 Apr 2024",
+        "days": "35 days"
+      },
+      {
+        "depth": -7.78,
         "when": "11 Oct 2026, not yet recovered",
-        "days": "57 days so far"
+        "days": "64 days so far"
       }
     ],
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -7.2,
-        "median": 23.3,
-        "best": 97.2,
-        "positive": 96,
-        "windows": 160
+        "worst": -5.5,
+        "median": 29.2,
+        "best": 131.6,
+        "positive": 94,
+        "windows": 161
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 18.8,
-        "median": 29.8,
-        "best": 34.5,
+        "worst": 23.9,
+        "median": 38.1,
+        "best": 46.5,
         "positive": 100,
-        "windows": 56
+        "windows": 57
       }
     ],
     "holdingCount": 15,
     "holdings": [
+      {
+        "sym": "ANANDRATHI",
+        "weight": 6.67,
+        "tag": null
+      },
       {
         "sym": "CUPID",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "IGIL",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "LAURUSLABS",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "MBAPL",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "PVRINOX",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "SHREEJISPG",
+        "sym": "KALYANKJIL",
         "weight": 6.67,
         "tag": null
       },
@@ -1993,7 +1969,27 @@
         "tag": null
       },
       {
-        "sym": "SUNTV",
+        "sym": "SHILPAMED",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "WELCORP",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "LAURUSLABS",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "ATHERENERG",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "IGIL",
         "weight": 6.67,
         "tag": null
       },
@@ -2003,7 +1999,7 @@
         "tag": null
       },
       {
-        "sym": "ATHERENERG",
+        "sym": "PVRINOX",
         "weight": 6.67,
         "tag": null
       },
@@ -2037,18 +2033,14 @@
     "sectors": [
       {
         "name": "Capital Goods",
-        "weight": 13.3
+        "weight": 20.0
       },
       {
         "name": "Financial Services",
         "weight": 13.3
       },
       {
-        "name": "Media Entertainment & Publication",
-        "weight": 13.3
-      },
-      {
-        "name": "Services",
+        "name": "Healthcare",
         "weight": 13.3
       },
       {
@@ -2060,7 +2052,7 @@
         "weight": 6.7
       },
       {
-        "name": "Chemicals",
+        "name": "Consumer Durables",
         "weight": 6.7
       },
       {
@@ -2072,12 +2064,16 @@
         "weight": 6.7
       },
       {
-        "name": "Healthcare",
+        "name": "Media Entertainment & Publication",
+        "weight": 6.7
+      },
+      {
+        "name": "Services",
         "weight": 6.7
       }
     ],
     "rebalances": {
-      "count": "26",
+      "count": "27",
       "latest": "7 Dec 2026",
       "next": "1 Feb 2027"
     },
@@ -2086,7 +2082,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.8,
+      "cagr": 10.78,
       "maxDd": -18.0,
       "growth": 152.0,
       "monthly": [
@@ -2333,7 +2329,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -2361,35 +2357,35 @@
     },
     "tested": true,
     "net": {
-      "cagr": 21.33,
-      "maxDd": -21.7,
-      "model": 218.0
+      "cagr": 28.93,
+      "maxDd": -19.8,
+      "model": 280.0
     },
     "trades": {
-      "count": 223,
-      "gained": 105,
-      "typical": -1.3,
+      "count": 109,
+      "gained": 48,
+      "typical": -3.9,
       "best": [
         {
-          "symbol": "JINDALSAW",
-          "bought": "2023-04-05",
-          "sold": "2024-01-09",
-          "change": 202.0,
-          "days": 279
+          "symbol": "GVT&D",
+          "bought": "2023-05-30",
+          "sold": "2025-04-01",
+          "change": 698.6,
+          "days": 672
         },
         {
-          "symbol": "SUZLON",
-          "bought": "2023-07-25",
-          "sold": "2024-01-09",
-          "change": 129.2,
-          "days": 168
+          "symbol": "IRCON",
+          "bought": "2022-12-13",
+          "sold": "2024-04-30",
+          "change": 307.3,
+          "days": 504
         },
         {
-          "symbol": "KALYANKJIL",
-          "bought": "2023-07-25",
-          "sold": "2024-01-09",
-          "change": 120.0,
-          "days": 168
+          "symbol": "WOCKPHARMA",
+          "bought": "2024-01-09",
+          "sold": "2025-05-27",
+          "change": 188.1,
+          "days": 504
         }
       ]
     }
@@ -2399,16 +2395,16 @@
     "kind": "Momentum",
     "name": "Midcap Smallcap",
     "universe": "NSE Universe, 15 stocks, every 4 weeks",
-    "cagr": 25.71,
-    "maxDd": -31.3,
+    "cagr": 21.03,
+    "maxDd": -38.2,
     "minimum": "₹2.5L",
     "slug": "midcap-smallcap",
-    "summary": "Midcap Smallcap is an AKNA Capital index that holds 15 stocks from the NSE Universe, ranked by price momentum, rebalanced every 4 weeks. Model CAGR 25.7% (back tested, as of 7 Dec 2026), minimum about ₹2,50,000 (as of 7 Dec 2026), moderately high risk band.",
-    "backtest": "25.71% a year since inception on 22 Nov 2021, to 7 Dec 2026, against 10.41% for the Nifty 500 over the same window. Deepest fall −31.32%. Not a promise of future returns.",
+    "summary": "Midcap Smallcap is an AKNA Capital index that holds 15 stocks from the NSE Universe, ranked by price momentum, rebalanced every 4 weeks. Model CAGR 21.0% (back tested, as of 14 Dec 2026), minimum about ₹2,50,000 (as of 14 Dec 2026), moderately high risk band.",
+    "backtest": "21.03% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −38.24%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "7 Dec 2026",
-      "model": 317.0,
+      "end": "14 Dec 2026",
+      "model": 263.0,
       "nifty": 162.0
     },
     "calendar": [
@@ -2420,27 +2416,27 @@
       {
         "year": "2022",
         "note": "",
-        "ret": 13.5
+        "ret": -0.1
       },
       {
         "year": "2023",
         "note": "",
-        "ret": 88.5
+        "ret": 107.9
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 27.6
+        "ret": 31.1
       },
       {
         "year": "2025",
         "note": "",
-        "ret": -17.1
+        "ret": -26.6
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": 30.6
+        "note": "to 14 Dec",
+        "ret": 22.7
       }
     ],
     "monthly": [
@@ -2452,393 +2448,358 @@
       {
         "y": 2022,
         "m": 1,
-        "r": 7.45
+        "r": 5.46
       },
       {
         "y": 2022,
         "m": 2,
-        "r": -15.19
+        "r": -15.07
       },
       {
         "y": 2022,
         "m": 3,
-        "r": 9.91
+        "r": 7.99
       },
       {
         "y": 2022,
         "m": 4,
-        "r": 7.06
+        "r": 3.56
       },
       {
         "y": 2022,
         "m": 5,
-        "r": -11.24
+        "r": -10.87
       },
       {
         "y": 2022,
         "m": 6,
-        "r": -9.65
+        "r": -9.89
       },
       {
         "y": 2022,
         "m": 7,
-        "r": 9.4
+        "r": 9.16
       },
       {
         "y": 2022,
         "m": 8,
-        "r": 10.86
+        "r": 6.63
       },
       {
         "y": 2022,
         "m": 9,
-        "r": -0.47
+        "r": -3.23
       },
       {
         "y": 2022,
         "m": 10,
-        "r": 7.66
+        "r": 5.06
       },
       {
         "y": 2022,
         "m": 11,
-        "r": 6.18
+        "r": 10.27
       },
       {
         "y": 2022,
         "m": 12,
-        "r": -4.32
+        "r": -4.89
       },
       {
         "y": 2023,
         "m": 1,
-        "r": -2.16
+        "r": -2.45
       },
       {
         "y": 2023,
         "m": 2,
-        "r": -10.83
+        "r": -6.34
       },
       {
         "y": 2023,
         "m": 3,
-        "r": -0.07
+        "r": -0.46
       },
       {
         "y": 2023,
         "m": 4,
-        "r": 9.08
+        "r": 14.39
       },
       {
         "y": 2023,
         "m": 5,
-        "r": 5.65
+        "r": 3.54
       },
       {
         "y": 2023,
         "m": 6,
-        "r": 17.51
+        "r": 16.43
       },
       {
         "y": 2023,
         "m": 7,
-        "r": 13.14
+        "r": 13.51
       },
       {
         "y": 2023,
         "m": 8,
-        "r": 11.66
+        "r": 14.25
       },
       {
         "y": 2023,
         "m": 9,
-        "r": 5.69
+        "r": 4.61
       },
       {
         "y": 2023,
         "m": 10,
-        "r": 3.75
+        "r": 2.0
       },
       {
         "y": 2023,
         "m": 11,
-        "r": 14.62
+        "r": 15.97
       },
       {
         "y": 2023,
         "m": 12,
-        "r": 0.52
+        "r": 3.28
       },
       {
         "y": 2024,
         "m": 1,
-        "r": 13.31
+        "r": 17.87
       },
       {
         "y": 2024,
         "m": 2,
-        "r": -3.36
+        "r": -4.89
       },
       {
         "y": 2024,
         "m": 3,
-        "r": -9.33
+        "r": -6.85
       },
       {
         "y": 2024,
         "m": 4,
-        "r": 11.27
+        "r": 11.7
       },
       {
         "y": 2024,
         "m": 5,
-        "r": 3.41
+        "r": 1.61
       },
       {
         "y": 2024,
         "m": 6,
-        "r": 9.03
+        "r": 3.21
       },
       {
         "y": 2024,
         "m": 7,
-        "r": -2.24
+        "r": 4.0
       },
       {
         "y": 2024,
         "m": 8,
-        "r": 0.93
+        "r": 0.32
       },
       {
         "y": 2024,
         "m": 9,
-        "r": 1.91
+        "r": 2.43
       },
       {
         "y": 2024,
         "m": 10,
-        "r": -1.9
+        "r": -5.64
       },
       {
         "y": 2024,
         "m": 11,
-        "r": 3.47
+        "r": 2.54
       },
       {
         "y": 2024,
         "m": 12,
-        "r": 0.34
+        "r": 3.65
       },
       {
         "y": 2025,
         "m": 1,
-        "r": -9.36
+        "r": -10.5
       },
       {
         "y": 2025,
         "m": 2,
-        "r": -13.92
+        "r": -14.66
       },
       {
         "y": 2025,
         "m": 3,
-        "r": 9.62
+        "r": 9.71
       },
       {
         "y": 2025,
         "m": 4,
-        "r": -3.35
+        "r": -4.04
       },
       {
         "y": 2025,
         "m": 5,
-        "r": 4.93
+        "r": 3.85
       },
       {
         "y": 2025,
         "m": 6,
-        "r": 0.18
+        "r": -0.22
       },
       {
         "y": 2025,
         "m": 7,
-        "r": -4.13
+        "r": -5.67
       },
       {
         "y": 2025,
         "m": 8,
-        "r": -0.15
+        "r": -2.47
       },
       {
         "y": 2025,
         "m": 9,
-        "r": -0.42
+        "r": 0.41
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 1.85
+        "r": -0.31
       },
       {
         "y": 2025,
         "m": 11,
-        "r": -5.01
+        "r": -6.68
       },
       {
         "y": 2025,
         "m": 12,
-        "r": 3.46
+        "r": 2.45
       },
       {
         "y": 2026,
         "m": 1,
-        "r": 1.79
+        "r": -2.38
       },
       {
         "y": 2026,
         "m": 2,
-        "r": -0.07
+        "r": 1.78
       },
       {
         "y": 2026,
         "m": 3,
-        "r": -13.33
+        "r": -11.19
       },
       {
         "y": 2026,
         "m": 4,
-        "r": 12.22
+        "r": 11.54
       },
       {
         "y": 2026,
         "m": 5,
+        "r": 3.73
+      },
+      {
+        "y": 2026,
+        "m": 6,
+        "r": 6.6
+      },
+      {
+        "y": 2026,
+        "m": 7,
+        "r": 0.22
+      },
+      {
+        "y": 2026,
+        "m": 8,
+        "r": 8.28
+      },
+      {
+        "y": 2026,
+        "m": 9,
         "r": 2.4
       },
       {
         "y": 2026,
-        "m": 6,
-        "r": 10.42
-      },
-      {
-        "y": 2026,
-        "m": 7,
-        "r": 4.62
-      },
-      {
-        "y": 2026,
-        "m": 8,
-        "r": 9.03
-      },
-      {
-        "y": 2026,
-        "m": 9,
-        "r": 2.64
-      },
-      {
-        "y": 2026,
         "m": 10,
-        "r": -8.86
+        "r": -6.85
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 6.36
+        "r": 6.2
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 2.88
+        "r": 2.6
       }
     ],
     "drawdowns": [
       {
-        "depth": -28.18,
-        "when": "16 Jan 2022 to 4 Dec 2022",
-        "days": "322 days"
+        "depth": -35.07,
+        "when": "5 Jan 2025, not yet recovered",
+        "days": "708 days so far"
       },
       {
-        "depth": -27.05,
-        "when": "8 Dec 2024 to 23 Aug 2026",
-        "days": "623 days"
+        "depth": -31.24,
+        "when": "16 Jan 2022 to 18 Jun 2023",
+        "days": "518 days"
       },
       {
-        "depth": -18.59,
-        "when": "11 Dec 2022 to 11 Jun 2023",
-        "days": "182 days"
-      },
-      {
-        "depth": -15.69,
+        "depth": -14.65,
         "when": "4 Feb 2024 to 26 May 2024",
         "days": "112 days"
       },
       {
-        "depth": -12.85,
-        "when": "11 Oct 2026, not yet recovered",
-        "days": "57 days so far"
+        "depth": -10.83,
+        "when": "29 Sep 2024 to 8 Dec 2024",
+        "days": "70 days"
+      },
+      {
+        "depth": -4.87,
+        "when": "14 Jul 2024 to 25 Aug 2024",
+        "days": "42 days"
       }
     ],
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -24.2,
-        "median": 19.2,
-        "best": 140.2,
-        "positive": 67,
-        "windows": 212
+        "worst": -31.1,
+        "median": 10.1,
+        "best": 159.5,
+        "positive": 59,
+        "windows": 213
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 10.0,
-        "median": 28.4,
-        "best": 44.5,
+        "worst": 5.1,
+        "median": 27.3,
+        "best": 43.2,
         "positive": 100,
-        "windows": 108
+        "windows": 109
       }
     ],
     "holdingCount": 15,
     "holdings": [
-      {
-        "sym": "ATHERENERG",
-        "weight": 6.67,
-        "tag": null
-      },
       {
         "sym": "CUPID",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "IGIL",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "MBAPL",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "PVRINOX",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "SGMART",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "SHREEJISPG",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "SIGMAADV",
+        "sym": "SHILPAMED",
         "weight": 6.67,
         "tag": null
       },
@@ -2848,17 +2809,47 @@
         "tag": null
       },
       {
-        "sym": "SUNTV",
+        "sym": "ATHERENERG",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "THELEELA",
+        "sym": "SIGMAADV",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "UNIMECH",
         "weight": 6.67,
         "tag": null
       },
       {
         "sym": "WELSPUNLIV",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "SHREEJISPG",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "PVRINOX",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "MBAPL",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "IGIL",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "THELEELA",
         "weight": 6.67,
         "tag": null
       },
@@ -2869,6 +2860,11 @@
       },
       {
         "sym": "ICIL",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "KOTAKBANK",
         "weight": 6.67,
         "tag": null
       }
@@ -2882,11 +2878,7 @@
     "sectors": [
       {
         "name": "Capital Goods",
-        "weight": 13.3
-      },
-      {
-        "name": "Media Entertainment & Publication",
-        "weight": 13.3
+        "weight": 20.0
       },
       {
         "name": "Services",
@@ -2921,12 +2913,16 @@
         "weight": 6.7
       },
       {
-        "name": "Metals & Mining",
+        "name": "Healthcare",
+        "weight": 6.7
+      },
+      {
+        "name": "Media Entertainment & Publication",
         "weight": 6.7
       }
     ],
     "rebalances": {
-      "count": "65",
+      "count": "66",
       "latest": "7 Dec 2026",
       "next": "4 Jan 2027"
     },
@@ -2935,7 +2931,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.41,
+      "cagr": 10.4,
       "maxDd": -18.0,
       "growth": 165.0,
       "monthly": [
@@ -3242,7 +3238,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -3274,15 +3270,22 @@
     },
     "tested": true,
     "net": {
-      "cagr": 21.75,
-      "maxDd": -33.4,
-      "model": 270.0
+      "cagr": 18.54,
+      "maxDd": -39.9,
+      "model": 236.0
     },
     "trades": {
-      "count": 348,
-      "gained": 170,
-      "typical": -0.2,
+      "count": 252,
+      "gained": 110,
+      "typical": -2.4,
       "best": [
+        {
+          "symbol": "TITAGARH",
+          "bought": "2023-05-02",
+          "sold": "2024-02-06",
+          "change": 210.4,
+          "days": 280
+        },
         {
           "symbol": "SUZLON",
           "bought": "2023-06-27",
@@ -3293,16 +3296,9 @@
         {
           "symbol": "ANANDRATHI",
           "bought": "2023-08-22",
-          "sold": "2024-05-28",
-          "change": 193.4,
-          "days": 280
-        },
-        {
-          "symbol": "BSE",
-          "bought": "2023-08-22",
-          "sold": "2024-02-06",
-          "change": 174.6,
-          "days": 168
+          "sold": "2024-07-23",
+          "change": 169.3,
+          "days": 336
         }
       ]
     }
@@ -3312,16 +3308,16 @@
     "kind": "Momentum",
     "name": "Microcap",
     "universe": "Nifty Microcap 250, 15 stocks, every 8 weeks",
-    "cagr": 27.41,
-    "maxDd": -37.1,
+    "cagr": 35.57,
+    "maxDd": -30.4,
     "minimum": "₹2.5L",
     "slug": "microcap",
-    "summary": "Microcap is an AKNA Capital index that holds 15 stocks from the Nifty Microcap 250, ranked by price momentum, rebalanced every 8 weeks. Model CAGR 27.4% (back tested, as of 7 Dec 2026), minimum about ₹2,50,000 (as of 7 Dec 2026), moderately high risk band.",
-    "backtest": "27.41% a year since inception on 25 Nov 2022, to 7 Dec 2026, against 10.80% for the Nifty 500 over the same window. Deepest fall −37.12%. Not a promise of future returns.",
+    "summary": "Microcap is an AKNA Capital index that holds 15 stocks from the Nifty Microcap 250, ranked by price momentum, rebalanced every 8 weeks. Model CAGR 35.6% (back tested, as of 14 Dec 2026), minimum about ₹2,50,000 (as of 14 Dec 2026), moderately high risk band.",
+    "backtest": "35.57% a year since inception on 25 Nov 2022, to 14 Dec 2026, against 10.78% for the Nifty 500 over the same window. Deepest fall −30.35%. Not a promise of future returns.",
     "growth": {
       "start": "25 Nov 2022",
-      "end": "7 Dec 2026",
-      "model": 266.0,
+      "end": "14 Dec 2026",
+      "model": 343.0,
       "nifty": 154.0
     },
     "calendar": [
@@ -3333,22 +3329,22 @@
       {
         "year": "2023",
         "note": "",
-        "ret": 74.3
+        "ret": 86.6
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 44.3
+        "ret": 65.4
       },
       {
         "year": "2025",
         "note": "",
-        "ret": -23.7
+        "ret": -12.9
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": 45.9
+        "note": "to 14 Dec",
+        "ret": 34.7
       }
     ],
     "monthly": [
@@ -3365,244 +3361,244 @@
       {
         "y": 2023,
         "m": 2,
-        "r": -9.02
-      },
-      {
-        "y": 2023,
-        "m": 3,
-        "r": 4.3
-      },
-      {
-        "y": 2023,
-        "m": 4,
-        "r": 5.7
-      },
-      {
-        "y": 2023,
-        "m": 5,
-        "r": 12.55
-      },
-      {
-        "y": 2023,
-        "m": 6,
-        "r": 6.56
-      },
-      {
-        "y": 2023,
-        "m": 7,
-        "r": 11.45
-      },
-      {
-        "y": 2023,
-        "m": 8,
-        "r": 13.12
-      },
-      {
-        "y": 2023,
-        "m": 9,
-        "r": -0.03
-      },
-      {
-        "y": 2023,
-        "m": 10,
-        "r": 2.88
-      },
-      {
-        "y": 2023,
-        "m": 11,
-        "r": 17.51
-      },
-      {
-        "y": 2023,
-        "m": 12,
-        "r": -1.46
-      },
-      {
-        "y": 2024,
-        "m": 1,
-        "r": 18.43
-      },
-      {
-        "y": 2024,
-        "m": 2,
-        "r": -1.98
-      },
-      {
-        "y": 2024,
-        "m": 3,
-        "r": -8.75
-      },
-      {
-        "y": 2024,
-        "m": 4,
-        "r": 11.58
-      },
-      {
-        "y": 2024,
-        "m": 5,
-        "r": -4.31
-      },
-      {
-        "y": 2024,
-        "m": 6,
-        "r": 13.9
-      },
-      {
-        "y": 2024,
-        "m": 7,
-        "r": 0.53
-      },
-      {
-        "y": 2024,
-        "m": 8,
-        "r": -1.22
-      },
-      {
-        "y": 2024,
-        "m": 9,
-        "r": 5.14
-      },
-      {
-        "y": 2024,
-        "m": 10,
-        "r": -0.46
-      },
-      {
-        "y": 2024,
-        "m": 11,
-        "r": 4.63
-      },
-      {
-        "y": 2024,
-        "m": 12,
-        "r": 3.05
-      },
-      {
-        "y": 2025,
-        "m": 1,
-        "r": -14.14
-      },
-      {
-        "y": 2025,
-        "m": 2,
-        "r": -16.61
-      },
-      {
-        "y": 2025,
-        "m": 3,
-        "r": 9.1
-      },
-      {
-        "y": 2025,
-        "m": 4,
-        "r": -1.12
-      },
-      {
-        "y": 2025,
-        "m": 5,
-        "r": 6.48
-      },
-      {
-        "y": 2025,
-        "m": 6,
-        "r": -3.34
-      },
-      {
-        "y": 2025,
-        "m": 7,
-        "r": 1.19
-      },
-      {
-        "y": 2025,
-        "m": 8,
-        "r": -1.49
-      },
-      {
-        "y": 2025,
-        "m": 9,
-        "r": 4.52
-      },
-      {
-        "y": 2025,
-        "m": 10,
-        "r": 4.06
-      },
-      {
-        "y": 2025,
-        "m": 11,
-        "r": -8.54
-      },
-      {
-        "y": 2025,
-        "m": 12,
-        "r": -3.22
-      },
-      {
-        "y": 2026,
-        "m": 1,
-        "r": -10.46
-      },
-      {
-        "y": 2026,
-        "m": 2,
-        "r": 11.03
-      },
-      {
-        "y": 2026,
-        "m": 3,
         "r": -9.67
       },
       {
+        "y": 2023,
+        "m": 3,
+        "r": 4.1
+      },
+      {
+        "y": 2023,
+        "m": 4,
+        "r": 9.49
+      },
+      {
+        "y": 2023,
+        "m": 5,
+        "r": 8.66
+      },
+      {
+        "y": 2023,
+        "m": 6,
+        "r": 7.54
+      },
+      {
+        "y": 2023,
+        "m": 7,
+        "r": 19.19
+      },
+      {
+        "y": 2023,
+        "m": 8,
+        "r": 11.26
+      },
+      {
+        "y": 2023,
+        "m": 9,
+        "r": 5.12
+      },
+      {
+        "y": 2023,
+        "m": 10,
+        "r": 2.67
+      },
+      {
+        "y": 2023,
+        "m": 11,
+        "r": 13.14
+      },
+      {
+        "y": 2023,
+        "m": 12,
+        "r": -0.75
+      },
+      {
+        "y": 2024,
+        "m": 1,
+        "r": 12.26
+      },
+      {
+        "y": 2024,
+        "m": 2,
+        "r": 2.25
+      },
+      {
+        "y": 2024,
+        "m": 3,
+        "r": -8.6
+      },
+      {
+        "y": 2024,
+        "m": 4,
+        "r": 13.51
+      },
+      {
+        "y": 2024,
+        "m": 5,
+        "r": 0.58
+      },
+      {
+        "y": 2024,
+        "m": 6,
+        "r": 12.11
+      },
+      {
+        "y": 2024,
+        "m": 7,
+        "r": 7.6
+      },
+      {
+        "y": 2024,
+        "m": 8,
+        "r": 1.2
+      },
+      {
+        "y": 2024,
+        "m": 9,
+        "r": 5.24
+      },
+      {
+        "y": 2024,
+        "m": 10,
+        "r": 0.28
+      },
+      {
+        "y": 2024,
+        "m": 11,
+        "r": 4.7
+      },
+      {
+        "y": 2024,
+        "m": 12,
+        "r": 2.37
+      },
+      {
+        "y": 2025,
+        "m": 1,
+        "r": -12.26
+      },
+      {
+        "y": 2025,
+        "m": 2,
+        "r": -15.85
+      },
+      {
+        "y": 2025,
+        "m": 3,
+        "r": 9.93
+      },
+      {
+        "y": 2025,
+        "m": 4,
+        "r": -2.3
+      },
+      {
+        "y": 2025,
+        "m": 5,
+        "r": 10.54
+      },
+      {
+        "y": 2025,
+        "m": 6,
+        "r": -2.51
+      },
+      {
+        "y": 2025,
+        "m": 7,
+        "r": 1.65
+      },
+      {
+        "y": 2025,
+        "m": 8,
+        "r": -0.34
+      },
+      {
+        "y": 2025,
+        "m": 9,
+        "r": 5.05
+      },
+      {
+        "y": 2025,
+        "m": 10,
+        "r": 3.66
+      },
+      {
+        "y": 2025,
+        "m": 11,
+        "r": -5.89
+      },
+      {
+        "y": 2025,
+        "m": 12,
+        "r": -1.87
+      },
+      {
+        "y": 2026,
+        "m": 1,
+        "r": -10.64
+      },
+      {
+        "y": 2026,
+        "m": 2,
+        "r": 6.71
+      },
+      {
+        "y": 2026,
+        "m": 3,
+        "r": -10.71
+      },
+      {
         "y": 2026,
         "m": 4,
-        "r": 20.99
+        "r": 24.42
       },
       {
         "y": 2026,
         "m": 5,
-        "r": 1.28
+        "r": 1.94
       },
       {
         "y": 2026,
         "m": 6,
-        "r": 10.14
+        "r": 9.02
       },
       {
         "y": 2026,
         "m": 7,
-        "r": 2.43
+        "r": -1.0
       },
       {
         "y": 2026,
         "m": 8,
-        "r": 17.11
+        "r": 14.76
       },
       {
         "y": 2026,
         "m": 9,
-        "r": 2.68
+        "r": 4.91
       },
       {
         "y": 2026,
         "m": 10,
-        "r": -7.43
+        "r": -7.0
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 2.32
+        "r": 0.33
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 3.15
+        "r": 2.84
       }
     ],
     "drawdowns": [
       {
-        "depth": -36.41,
-        "when": "5 Jan 2025 to 16 Aug 2026",
-        "days": "588 days"
+        "depth": -29.21,
+        "when": "5 Jan 2025 to 21 Jun 2026",
+        "days": "532 days"
       },
       {
         "depth": -16.59,
@@ -3610,17 +3606,17 @@
         "days": "175 days"
       },
       {
-        "depth": -13.26,
-        "when": "25 Feb 2024 to 28 Apr 2024",
-        "days": "63 days"
+        "depth": -13.74,
+        "when": "25 Feb 2024 to 5 May 2024",
+        "days": "70 days"
       },
       {
-        "depth": -10.71,
+        "depth": -12.22,
         "when": "11 Oct 2026, not yet recovered",
-        "days": "57 days so far"
+        "days": "64 days so far"
       },
       {
-        "depth": -10.35,
+        "depth": -11.25,
         "when": "20 Oct 2024 to 1 Dec 2024",
         "days": "42 days"
       }
@@ -3628,55 +3624,30 @@
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -25.2,
-        "median": 19.0,
-        "best": 130.4,
-        "positive": 68,
-        "windows": 160
+        "worst": -16.5,
+        "median": 26.0,
+        "best": 146.6,
+        "positive": 83,
+        "windows": 161
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 14.9,
-        "median": 24.0,
-        "best": 29.6,
+        "worst": 22.5,
+        "median": 36.4,
+        "best": 44.6,
         "positive": 100,
-        "windows": 56
+        "windows": 57
       }
     ],
     "holdingCount": 15,
     "holdings": [
       {
+        "sym": "AVALON",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
         "sym": "DIACABS",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "ENTERO",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "KMEW",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "LOTUSDEV",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "MBAPL",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "SAREGAMA",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "SGMART",
         "weight": 6.67,
         "tag": null
       },
@@ -3686,7 +3657,7 @@
         "tag": null
       },
       {
-        "sym": "SHREEJISPG",
+        "sym": "SKYGOLD",
         "weight": 6.67,
         "tag": null
       },
@@ -3696,17 +3667,27 @@
         "tag": null
       },
       {
-        "sym": "SKYGOLD",
+        "sym": "UNIMECH",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "SOUTHBANK",
+        "sym": "SHREEJISPG",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "TANLA",
+        "sym": "QPOWER",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "ENTERO",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "LOTUSDEV",
         "weight": 6.67,
         "tag": null
       },
@@ -3716,7 +3697,22 @@
         "tag": null
       },
       {
-        "sym": "UNIMECH",
+        "sym": "GREAVESCOT",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "ICIL",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "PDSL",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "LUMAXTECH",
         "weight": 6.67,
         "tag": null
       }
@@ -3730,18 +3726,18 @@
     "sectors": [
       {
         "name": "Capital Goods",
-        "weight": 20.0
+        "weight": 40.0
       },
       {
         "name": "Consumer Services",
         "weight": 13.3
       },
       {
-        "name": "Services",
+        "name": "Textiles",
         "weight": 13.3
       },
       {
-        "name": "Chemicals",
+        "name": "Automobile and Auto Components",
         "weight": 6.7
       },
       {
@@ -3749,32 +3745,20 @@
         "weight": 6.7
       },
       {
-        "name": "Financial Services",
-        "weight": 6.7
-      },
-      {
         "name": "Healthcare",
-        "weight": 6.7
-      },
-      {
-        "name": "Information Technology",
-        "weight": 6.7
-      },
-      {
-        "name": "Media Entertainment & Publication",
-        "weight": 6.7
-      },
-      {
-        "name": "Metals & Mining",
         "weight": 6.7
       },
       {
         "name": "Realty",
         "weight": 6.7
+      },
+      {
+        "name": "Services",
+        "weight": 6.7
       }
     ],
     "rebalances": {
-      "count": "26",
+      "count": "27",
       "latest": "7 Dec 2026",
       "next": "1 Feb 2027"
     },
@@ -3783,7 +3767,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.8,
+      "cagr": 10.78,
       "maxDd": -18.0,
       "growth": 152.0,
       "monthly": [
@@ -4030,7 +4014,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -4058,14 +4042,14 @@
     },
     "tested": true,
     "net": {
-      "cagr": 24.87,
-      "maxDd": -38.6,
-      "model": 245.0
+      "cagr": 33.82,
+      "maxDd": -31.3,
+      "model": 326.0
     },
     "trades": {
-      "count": 176,
-      "gained": 81,
-      "typical": -3.6,
+      "count": 125,
+      "gained": 59,
+      "typical": -2.3,
       "best": [
         {
           "symbol": "TITAGARH",
@@ -4076,17 +4060,17 @@
         },
         {
           "symbol": "JINDALSAW",
-          "bought": "2023-02-07",
+          "bought": "2023-04-05",
           "sold": "2023-11-15",
-          "change": 282.8,
-          "days": 281
+          "change": 219.6,
+          "days": 224
         },
         {
-          "symbol": "CHOICEIN",
-          "bought": "2024-04-30",
-          "sold": "2025-11-11",
-          "change": 144.2,
-          "days": 560
+          "symbol": "WOCKPHARMA",
+          "bought": "2024-01-09",
+          "sold": "2025-04-01",
+          "change": 208.6,
+          "days": 448
         }
       ]
     }
@@ -4096,366 +4080,386 @@
     "kind": "Momentum",
     "name": "Large Midcap",
     "universe": "Nifty LargeMidCap 250, 15 stocks, every 2 weeks",
-    "cagr": 24.78,
-    "maxDd": -23.4,
+    "cagr": 22.48,
+    "maxDd": -25.2,
     "minimum": "₹2.5L",
     "slug": "large-midcap",
-    "summary": "Large Midcap is an AKNA Capital index that holds 15 stocks from the Nifty LargeMidCap 250, ranked by price momentum, rebalanced every 2 weeks. Model CAGR 24.8% (back tested, as of 7 Dec 2026), minimum about ₹2,50,000 (as of 7 Dec 2026), moderately high risk band.",
-    "backtest": "24.78% a year since inception on 12 Aug 2022, to 7 Dec 2026, against 11.16% for the Nifty 500 over the same window. Deepest fall −23.37%. Not a promise of future returns.",
+    "summary": "Large Midcap is an AKNA Capital index that holds 15 stocks from the Nifty LargeMidCap 250, ranked by price momentum, rebalanced every 2 weeks. Model CAGR 22.5% (back tested, as of 14 Dec 2026), minimum about ₹2,50,000 (as of 14 Dec 2026), moderately high risk band.",
+    "backtest": "22.48% a year since inception on 12 Aug 2022, to 14 Dec 2026, against 11.15% for the Nifty 500 over the same window. Deepest fall −25.19%. Not a promise of future returns.",
     "growth": {
       "start": "12 Aug 2022",
-      "end": "7 Dec 2026",
-      "model": 260.0,
+      "end": "14 Dec 2026",
+      "model": 241.0,
       "nifty": 160.0
     },
     "calendar": [
       {
         "year": "2022",
         "note": "from 12 Aug",
-        "ret": 13.5
+        "ret": 12.6
       },
       {
         "year": "2023",
         "note": "",
-        "ret": 40.2
+        "ret": 52.1
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 45.7
+        "ret": 36.4
       },
       {
         "year": "2025",
         "note": "",
-        "ret": 2.4
+        "ret": 4.2
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": 9.7
+        "note": "to 14 Dec",
+        "ret": -0.9
       }
     ],
     "monthly": [
       {
         "y": 2022,
         "m": 9,
-        "r": -2.27
+        "r": -1.52
       },
       {
         "y": 2022,
         "m": 10,
-        "r": 1.82
+        "r": 1.46
       },
       {
         "y": 2022,
         "m": 11,
-        "r": 7.26
+        "r": 7.78
       },
       {
         "y": 2022,
         "m": 12,
-        "r": 2.1
+        "r": 0.42
       },
       {
         "y": 2023,
         "m": 1,
-        "r": -4.21
+        "r": -4.4
       },
       {
         "y": 2023,
         "m": 2,
-        "r": -7.89
+        "r": -7.14
       },
       {
         "y": 2023,
         "m": 3,
-        "r": 3.79
+        "r": 2.05
       },
       {
         "y": 2023,
         "m": 4,
-        "r": 3.4
+        "r": 4.42
       },
       {
         "y": 2023,
         "m": 5,
-        "r": 4.06
+        "r": 4.09
       },
       {
         "y": 2023,
         "m": 6,
-        "r": 4.59
+        "r": 8.16
       },
       {
         "y": 2023,
         "m": 7,
-        "r": 6.42
+        "r": 7.41
       },
       {
         "y": 2023,
         "m": 8,
-        "r": 2.94
+        "r": 3.62
       },
       {
         "y": 2023,
         "m": 9,
-        "r": 8.39
+        "r": 8.7
       },
       {
         "y": 2023,
         "m": 10,
-        "r": -6.16
+        "r": -5.53
       },
       {
         "y": 2023,
         "m": 11,
-        "r": 11.84
+        "r": 11.25
       },
       {
         "y": 2023,
         "m": 12,
-        "r": 9.15
+        "r": 12.28
       },
       {
         "y": 2024,
         "m": 1,
-        "r": 12.64
+        "r": 13.63
       },
       {
         "y": 2024,
         "m": 2,
-        "r": 0.44
+        "r": 0.94
       },
       {
         "y": 2024,
         "m": 3,
-        "r": 0.95
+        "r": 0.51
       },
       {
         "y": 2024,
         "m": 4,
-        "r": 4.95
+        "r": 4.27
       },
       {
         "y": 2024,
         "m": 5,
-        "r": 7.59
+        "r": 3.69
       },
       {
         "y": 2024,
         "m": 6,
-        "r": 8.44
+        "r": 9.72
       },
       {
         "y": 2024,
         "m": 7,
-        "r": 2.33
+        "r": 1.17
       },
       {
         "y": 2024,
         "m": 8,
-        "r": -1.07
+        "r": -0.72
       },
       {
         "y": 2024,
         "m": 9,
-        "r": -0.45
+        "r": -2.11
       },
       {
         "y": 2024,
         "m": 10,
-        "r": -5.2
+        "r": -6.59
       },
       {
         "y": 2024,
         "m": 11,
-        "r": 3.06
+        "r": 2.68
       },
       {
         "y": 2024,
         "m": 12,
-        "r": 5.84
+        "r": 5.74
       },
       {
         "y": 2025,
         "m": 1,
-        "r": -14.58
+        "r": -12.07
       },
       {
         "y": 2025,
         "m": 2,
-        "r": -6.23
+        "r": -8.58
       },
       {
         "y": 2025,
         "m": 3,
-        "r": 5.64
+        "r": 7.46
       },
       {
         "y": 2025,
         "m": 4,
-        "r": -2.28
+        "r": -2.24
       },
       {
         "y": 2025,
         "m": 5,
-        "r": 7.09
+        "r": 5.53
       },
       {
         "y": 2025,
         "m": 6,
-        "r": 6.88
+        "r": 4.98
       },
       {
         "y": 2025,
         "m": 7,
-        "r": -3.8
+        "r": -3.9
       },
       {
         "y": 2025,
         "m": 8,
-        "r": 0.91
+        "r": 0.06
       },
       {
         "y": 2025,
         "m": 9,
-        "r": 1.35
+        "r": 4.34
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 1.6
+        "r": 2.34
       },
       {
         "y": 2025,
         "m": 11,
-        "r": 4.52
+        "r": 4.54
       },
       {
         "y": 2025,
         "m": 12,
-        "r": 3.55
+        "r": 3.77
       },
       {
         "y": 2026,
         "m": 1,
-        "r": 1.67
+        "r": 0.76
       },
       {
         "y": 2026,
         "m": 2,
-        "r": 4.46
+        "r": 2.04
       },
       {
         "y": 2026,
         "m": 3,
-        "r": -12.23
+        "r": -12.59
       },
       {
         "y": 2026,
         "m": 4,
-        "r": 6.72
+        "r": 4.68
       },
       {
         "y": 2026,
         "m": 5,
-        "r": 10.27
+        "r": 4.69
       },
       {
         "y": 2026,
         "m": 6,
-        "r": -0.62
+        "r": 0.23
       },
       {
         "y": 2026,
         "m": 7,
-        "r": -1.17
+        "r": -1.36
       },
       {
         "y": 2026,
         "m": 8,
-        "r": -0.61
+        "r": -1.37
       },
       {
         "y": 2026,
         "m": 9,
-        "r": -7.6
+        "r": -7.71
       },
       {
         "y": 2026,
         "m": 10,
-        "r": -0.39
+        "r": 1.26
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 9.45
+        "r": 8.84
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 1.66
+        "r": 1.43
       }
     ],
     "drawdowns": [
       {
-        "depth": -22.12,
-        "when": "5 Jan 2025 to 4 Jan 2026",
-        "days": "364 days"
+        "depth": -24.95,
+        "when": "7 Jul 2024 to 4 Jan 2026",
+        "days": "546 days"
       },
       {
-        "depth": -13.77,
-        "when": "31 May 2026, not yet recovered",
-        "days": "190 days so far"
+        "depth": -16.64,
+        "when": "1 Mar 2026, not yet recovered",
+        "days": "288 days so far"
       },
       {
-        "depth": -11.89,
+        "depth": -13.34,
         "when": "11 Dec 2022 to 18 Jun 2023",
         "days": "189 days"
       },
       {
-        "depth": -11.14,
-        "when": "1 Mar 2026 to 31 May 2026",
-        "days": "91 days"
+        "depth": -9.15,
+        "when": "18 Feb 2024 to 5 May 2024",
+        "days": "77 days"
       },
       {
-        "depth": -10.82,
-        "when": "7 Jul 2024 to 5 Jan 2025",
-        "days": "182 days"
+        "depth": -6.89,
+        "when": "11 Sep 2022 to 20 Nov 2022",
+        "days": "70 days"
       }
     ],
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -7.8,
-        "median": 22.9,
-        "best": 102.1,
-        "positive": 89,
-        "windows": 175
+        "worst": -12.4,
+        "median": 15.2,
+        "best": 106.5,
+        "positive": 78,
+        "windows": 176
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 18.4,
-        "median": 28.2,
-        "best": 34.4,
+        "worst": 12.9,
+        "median": 27.4,
+        "best": 34.9,
         "positive": 100,
-        "windows": 71
+        "windows": 72
       }
     ],
     "holdingCount": 15,
     "holdings": [
       {
-        "sym": "BHARTIARTL",
+        "sym": "LAURUSLABS",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "ICICIBANK",
+        "sym": "FEDERALBNK",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "INDHOTEL",
+        "sym": "PAYTM",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "COFORGE",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "ETERNAL",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "AUROPHARMA",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "MCX",
         "weight": 6.67,
         "tag": null
       },
@@ -4465,7 +4469,7 @@
         "tag": null
       },
       {
-        "sym": "LAURUSLABS",
+        "sym": "TECHM",
         "weight": 6.67,
         "tag": null
       },
@@ -4475,32 +4479,17 @@
         "tag": null
       },
       {
-        "sym": "MOTILALOFS",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "PETRONET",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
         "sym": "PNB",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "TECHM",
+        "sym": "INDHOTEL",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "UNIONBANK",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "MCX",
+        "sym": "ICICIBANK",
         "weight": 6.67,
         "tag": null
       },
@@ -4511,11 +4500,6 @@
       },
       {
         "sym": "PRESTIGE",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "GLENMARK",
         "weight": 6.67,
         "tag": null
       }
@@ -4537,27 +4521,19 @@
       },
       {
         "name": "Information Technology",
-        "weight": 13.3
+        "weight": 20.0
       },
       {
         "name": "Consumer Services",
-        "weight": 6.7
-      },
-      {
-        "name": "Oil Gas & Consumable Fuels",
-        "weight": 6.7
+        "weight": 13.3
       },
       {
         "name": "Realty",
         "weight": 6.7
-      },
-      {
-        "name": "Telecommunication",
-        "weight": 6.7
       }
     ],
     "rebalances": {
-      "count": "112",
+      "count": "113",
       "latest": "7 Dec 2026",
       "next": "21 Dec 2026"
     },
@@ -4566,7 +4542,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 11.16,
+      "cagr": 11.15,
       "maxDd": -18.0,
       "growth": 158.0,
       "monthly": [
@@ -4828,7 +4804,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -4856,21 +4832,28 @@
     },
     "tested": true,
     "net": {
-      "cagr": 18.9,
-      "maxDd": -26.0,
-      "model": 211.0
+      "cagr": 18.91,
+      "maxDd": -26.8,
+      "model": 212.0
     },
     "trades": {
-      "count": 457,
-      "gained": 242,
-      "typical": 0.6,
+      "count": 310,
+      "gained": 162,
+      "typical": 0.7,
       "best": [
         {
           "symbol": "RECLTD",
-          "bought": "2023-06-13",
-          "sold": "2024-02-20",
-          "change": 217.4,
-          "days": 252
+          "bought": "2023-01-24",
+          "sold": "2024-03-05",
+          "change": 309.1,
+          "days": 406
+        },
+        {
+          "symbol": "PFC",
+          "bought": "2023-01-24",
+          "sold": "2024-03-05",
+          "change": 274.2,
+          "days": 406
         },
         {
           "symbol": "IRFC",
@@ -4878,13 +4861,6 @@
           "sold": "2024-04-02",
           "change": 211.3,
           "days": 224
-        },
-        {
-          "symbol": "PFC",
-          "bought": "2023-06-13",
-          "sold": "2024-02-20",
-          "change": 174.4,
-          "days": 252
         }
       ]
     }
@@ -4894,38 +4870,38 @@
     "kind": "Momentum",
     "name": "Midcap",
     "universe": "Nifty Midcap 150, 15 stocks, every 2 weeks",
-    "cagr": 27.46,
-    "maxDd": -22.8,
+    "cagr": 26.58,
+    "maxDd": -23.8,
     "minimum": "₹2.5L",
     "slug": "midcap",
-    "summary": "Midcap is an AKNA Capital index that holds 15 stocks from the Nifty Midcap 150, ranked by price momentum, rebalanced every 2 weeks. Model CAGR 27.5% (back tested, as of 7 Dec 2026), minimum about ₹2,50,000 (as of 7 Dec 2026), moderately high risk band.",
-    "backtest": "27.46% a year since inception on 22 Nov 2021, to 7 Dec 2026, against 10.41% for the Nifty 500 over the same window. Deepest fall −22.82%. Not a promise of future returns.",
+    "summary": "Midcap is an AKNA Capital index that holds 15 stocks from the Nifty Midcap 150, ranked by price momentum, rebalanced every 2 weeks. Model CAGR 26.6% (back tested, as of 14 Dec 2026), minimum about ₹2,50,000 (as of 14 Dec 2026), moderately high risk band.",
+    "backtest": "26.58% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −23.79%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "7 Dec 2026",
-      "model": 340.0,
+      "end": "14 Dec 2026",
+      "model": 330.0,
       "nifty": 162.0
     },
     "calendar": [
       {
         "year": "2021",
         "note": "from 22 Nov",
-        "ret": 5.6
+        "ret": 4.9
       },
       {
         "year": "2022",
         "note": "",
-        "ret": 17.1
+        "ret": 21.4
       },
       {
         "year": "2023",
         "note": "",
-        "ret": 47.9
+        "ret": 54.2
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 44.7
+        "ret": 36.0
       },
       {
         "year": "2025",
@@ -4934,386 +4910,376 @@
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": 12.3
+        "note": "to 14 Dec",
+        "ret": 8.0
       }
     ],
     "monthly": [
       {
         "y": 2021,
         "m": 12,
-        "r": 5.62
+        "r": 4.86
       },
       {
         "y": 2022,
         "m": 1,
-        "r": -0.35
+        "r": -3.45
       },
       {
         "y": 2022,
         "m": 2,
-        "r": -9.35
+        "r": -6.12
       },
       {
         "y": 2022,
         "m": 3,
-        "r": 8.5
+        "r": 5.74
       },
       {
         "y": 2022,
         "m": 4,
-        "r": 0.25
+        "r": 0.68
       },
       {
         "y": 2022,
         "m": 5,
-        "r": -5.83
+        "r": -5.32
       },
       {
         "y": 2022,
         "m": 6,
-        "r": 0.86
+        "r": 0.93
       },
       {
         "y": 2022,
         "m": 7,
-        "r": 5.56
+        "r": 9.91
       },
       {
         "y": 2022,
         "m": 8,
-        "r": 7.22
+        "r": 7.65
       },
       {
         "y": 2022,
         "m": 9,
-        "r": -1.11
+        "r": 1.72
       },
       {
         "y": 2022,
         "m": 10,
-        "r": 1.26
+        "r": 1.86
       },
       {
         "y": 2022,
         "m": 11,
-        "r": 7.44
+        "r": 5.29
       },
       {
         "y": 2022,
         "m": 12,
-        "r": 3.08
+        "r": 1.98
       },
       {
         "y": 2023,
         "m": 1,
-        "r": -1.81
+        "r": -2.6
       },
       {
         "y": 2023,
         "m": 2,
-        "r": -7.29
+        "r": -7.34
       },
       {
         "y": 2023,
         "m": 3,
-        "r": 3.35
+        "r": 3.16
       },
       {
         "y": 2023,
         "m": 4,
-        "r": 3.07
+        "r": 3.55
       },
       {
         "y": 2023,
         "m": 5,
-        "r": 2.58
+        "r": 0.77
       },
       {
         "y": 2023,
         "m": 6,
-        "r": 5.43
+        "r": 7.43
       },
       {
         "y": 2023,
         "m": 7,
-        "r": 8.31
+        "r": 8.93
       },
       {
         "y": 2023,
         "m": 8,
-        "r": 3.88
+        "r": 3.8
       },
       {
         "y": 2023,
         "m": 9,
-        "r": 8.39
+        "r": 9.09
       },
       {
         "y": 2023,
         "m": 10,
-        "r": -5.56
+        "r": -5.27
       },
       {
         "y": 2023,
         "m": 11,
-        "r": 12.42
+        "r": 12.6
       },
       {
         "y": 2023,
         "m": 12,
-        "r": 8.92
+        "r": 12.31
       },
       {
         "y": 2024,
         "m": 1,
-        "r": 12.33
+        "r": 13.23
       },
       {
         "y": 2024,
         "m": 2,
-        "r": 0.22
+        "r": -1.86
       },
       {
         "y": 2024,
         "m": 3,
-        "r": 0.17
+        "r": -2.49
       },
       {
         "y": 2024,
         "m": 4,
-        "r": 7.08
+        "r": 8.17
       },
       {
         "y": 2024,
         "m": 5,
-        "r": 6.01
+        "r": 6.41
       },
       {
         "y": 2024,
         "m": 6,
-        "r": 7.1
+        "r": 5.4
       },
       {
         "y": 2024,
         "m": 7,
-        "r": 3.42
+        "r": 4.38
       },
       {
         "y": 2024,
         "m": 8,
-        "r": 0.91
+        "r": 0.35
       },
       {
         "y": 2024,
         "m": 9,
-        "r": -2.68
+        "r": -3.86
       },
       {
         "y": 2024,
         "m": 10,
-        "r": -4.4
+        "r": -6.6
       },
       {
         "y": 2024,
         "m": 11,
-        "r": 0.14
+        "r": 1.51
       },
       {
         "y": 2024,
         "m": 12,
-        "r": 8.54
+        "r": 8.35
       },
       {
         "y": 2025,
         "m": 1,
-        "r": -13.33
+        "r": -13.56
       },
       {
         "y": 2025,
         "m": 2,
-        "r": -8.13
+        "r": -9.0
       },
       {
         "y": 2025,
         "m": 3,
-        "r": 10.25
+        "r": 11.21
       },
       {
         "y": 2025,
         "m": 4,
-        "r": 1.74
+        "r": 2.53
       },
       {
         "y": 2025,
         "m": 5,
-        "r": 9.12
+        "r": 10.75
       },
       {
         "y": 2025,
         "m": 6,
-        "r": 5.94
+        "r": 5.53
       },
       {
         "y": 2025,
         "m": 7,
-        "r": -3.18
+        "r": -3.6
       },
       {
         "y": 2025,
         "m": 8,
-        "r": 1.95
+        "r": -0.98
       },
       {
         "y": 2025,
         "m": 9,
-        "r": 1.25
+        "r": 4.4
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 1.22
+        "r": 1.87
       },
       {
         "y": 2025,
         "m": 11,
-        "r": 6.33
+        "r": 4.94
       },
       {
         "y": 2025,
         "m": 12,
-        "r": 2.88
+        "r": 2.3
       },
       {
         "y": 2026,
         "m": 1,
-        "r": -0.16
+        "r": -0.18
       },
       {
         "y": 2026,
         "m": 2,
-        "r": 5.07
+        "r": 1.4
       },
       {
         "y": 2026,
         "m": 3,
-        "r": -12.7
+        "r": -13.24
       },
       {
         "y": 2026,
         "m": 4,
-        "r": 11.6
+        "r": 11.63
       },
       {
         "y": 2026,
         "m": 5,
-        "r": 8.96
+        "r": 4.7
       },
       {
         "y": 2026,
         "m": 6,
-        "r": 0.83
+        "r": 2.08
       },
       {
         "y": 2026,
         "m": 7,
-        "r": -2.4
+        "r": -2.63
       },
       {
         "y": 2026,
         "m": 8,
-        "r": 0.21
+        "r": 0.59
       },
       {
         "y": 2026,
         "m": 9,
-        "r": -6.23
+        "r": -5.01
       },
       {
         "y": 2026,
         "m": 10,
-        "r": -2.14
+        "r": -0.37
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 10.84
+        "r": 9.2
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 0.56
+        "r": 1.9
       }
     ],
     "drawdowns": [
       {
-        "depth": -22.16,
+        "depth": -23.45,
         "when": "5 Jan 2025 to 8 Jun 2025",
         "days": "154 days"
       },
       {
-        "depth": -14.92,
-        "when": "10 Apr 2022 to 14 Aug 2022",
-        "days": "126 days"
+        "depth": -14.9,
+        "when": "10 Apr 2022 to 7 Aug 2022",
+        "days": "119 days"
       },
       {
-        "depth": -12.8,
-        "when": "9 Aug 2026 to 15 Nov 2026",
-        "days": "98 days"
+        "depth": -13.79,
+        "when": "7 Jul 2024 to 5 Jan 2025",
+        "days": "182 days"
       },
       {
-        "depth": -12.19,
-        "when": "16 Jan 2022 to 10 Apr 2022",
-        "days": "84 days"
+        "depth": -12.14,
+        "when": "4 Jan 2026 to 31 May 2026",
+        "days": "147 days"
       },
       {
-        "depth": -11.59,
-        "when": "1 Mar 2026 to 10 May 2026",
-        "days": "70 days"
+        "depth": -11.0,
+        "when": "11 Dec 2022 to 18 Jun 2023",
+        "days": "189 days"
       }
     ],
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": 1.0,
-        "median": 25.2,
-        "best": 104.2,
-        "positive": 100,
-        "windows": 212
+        "worst": -5.3,
+        "median": 24.0,
+        "best": 104.4,
+        "positive": 98,
+        "windows": 213
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 23.7,
-        "median": 34.6,
-        "best": 41.0,
+        "worst": 19.7,
+        "median": 33.4,
+        "best": 42.9,
         "positive": 100,
-        "windows": 108
+        "windows": 109
       }
     ],
     "holdingCount": 15,
     "holdings": [
       {
-        "sym": "AUROPHARMA",
+        "sym": "LAURUSLABS",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "COFORGE",
+        "sym": "RADICO",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "FEDERALBNK",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "GLENMARK",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "INDHOTEL",
+        "sym": "NYKAA",
         "weight": 6.67,
         "tag": null
       },
@@ -5323,22 +5289,7 @@
         "tag": null
       },
       {
-        "sym": "LAURUSLABS",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "LTTS",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "MCX",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "MOTILALOFS",
+        "sym": "FEDERALBNK",
         "weight": 6.67,
         "tag": null
       },
@@ -5348,12 +5299,37 @@
         "tag": null
       },
       {
+        "sym": "COFORGE",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "AUROPHARMA",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "LTTS",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "INDHOTEL",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "MOTILALOFS",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
         "sym": "PETRONET",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "PHOENIXLTD",
+        "sym": "MCX",
         "weight": 6.67,
         "tag": null
       },
@@ -5381,14 +5357,14 @@
       },
       {
         "name": "Healthcare",
-        "weight": 26.7
+        "weight": 20.0
       },
       {
-        "name": "Information Technology",
+        "name": "Consumer Services",
         "weight": 13.3
       },
       {
-        "name": "Realty",
+        "name": "Information Technology",
         "weight": 13.3
       },
       {
@@ -5396,16 +5372,20 @@
         "weight": 6.7
       },
       {
-        "name": "Consumer Services",
+        "name": "Fast Moving Consumer Goods",
         "weight": 6.7
       },
       {
         "name": "Oil Gas & Consumable Fuels",
         "weight": 6.7
+      },
+      {
+        "name": "Realty",
+        "weight": 6.7
       }
     ],
     "rebalances": {
-      "count": "131",
+      "count": "132",
       "latest": "7 Dec 2026",
       "next": "21 Dec 2026"
     },
@@ -5414,7 +5394,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.41,
+      "cagr": 10.4,
       "maxDd": -18.0,
       "growth": 165.0,
       "monthly": [
@@ -5721,7 +5701,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -5753,20 +5733,27 @@
     },
     "tested": true,
     "net": {
-      "cagr": 22.36,
-      "maxDd": -23.4,
-      "model": 277.0
+      "cagr": 23.64,
+      "maxDd": -24.8,
+      "model": 293.0
     },
     "trades": {
-      "count": 443,
-      "gained": 234,
-      "typical": 0.6,
+      "count": 289,
+      "gained": 154,
+      "typical": 0.7,
       "best": [
         {
           "symbol": "RECLTD",
+          "bought": "2023-02-21",
+          "sold": "2024-04-02",
+          "change": 332.7,
+          "days": 406
+        },
+        {
+          "symbol": "PFC",
           "bought": "2022-12-13",
           "sold": "2024-04-02",
-          "change": 352.6,
+          "change": 279.4,
           "days": 476
         },
         {
@@ -5775,13 +5762,6 @@
           "sold": "2024-04-02",
           "change": 211.3,
           "days": 224
-        },
-        {
-          "symbol": "PFC",
-          "bought": "2023-06-13",
-          "sold": "2024-04-02",
-          "change": 164.5,
-          "days": 294
         }
       ]
     }
@@ -5791,265 +5771,265 @@
     "kind": "Multi asset",
     "name": "Large Mid Multi Asset",
     "universe": "Nifty LargeMidCap 250, 15 stocks plus a debt fund and a gold fund, every 2 weeks",
-    "cagr": 20.53,
-    "maxDd": -17.7,
+    "cagr": 20.1,
+    "maxDd": -19.4,
     "minimum": "₹3L",
     "slug": "largemid-multi-asset",
-    "summary": "Large Mid Multi Asset is an AKNA Capital index that holds 15 stocks from the Nifty LargeMidCap 250, ranked by momentum, with 10% in debt and 10% in gold, rebalanced every 2 weeks. Model CAGR 20.5% (back tested, as of 7 Dec 2026), minimum about ₹3,00,000 (as of 7 Dec 2026), moderate risk band.",
-    "backtest": "20.53% a year since inception on 22 Nov 2021, to 7 Dec 2026, against 10.41% for the Nifty 500 over the same window. Deepest fall −17.72%. Not a promise of future returns.",
+    "summary": "Large Mid Multi Asset is an AKNA Capital index that holds 15 stocks from the Nifty LargeMidCap 250, ranked by momentum, with 10% in debt and 10% in gold, rebalanced every 2 weeks. Model CAGR 20.1% (back tested, as of 14 Dec 2026), minimum about ₹3,00,000 (as of 14 Dec 2026), moderate risk band.",
+    "backtest": "20.10% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −19.43%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "7 Dec 2026",
-      "model": 256.0,
+      "end": "14 Dec 2026",
+      "model": 253.0,
       "nifty": 162.0
     },
     "calendar": [
       {
         "year": "2021",
         "note": "from 22 Nov",
-        "ret": 3.5
+        "ret": 2.8
       },
       {
         "year": "2022",
         "note": "",
-        "ret": 12.9
+        "ret": 18.9
       },
       {
         "year": "2023",
         "note": "",
-        "ret": 34.1
+        "ret": 42.7
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 39.1
+        "ret": 32.3
       },
       {
         "year": "2025",
         "note": "",
-        "ret": 8.7
+        "ret": 10.7
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": 8.2
+        "note": "to 14 Dec",
+        "ret": -1.1
       }
     ],
     "monthly": [
       {
         "y": 2021,
         "m": 12,
-        "r": 3.46
+        "r": 2.75
       },
       {
         "y": 2022,
         "m": 1,
-        "r": -2.41
+        "r": -1.66
       },
       {
         "y": 2022,
         "m": 2,
-        "r": -4.99
+        "r": -5.23
       },
       {
         "y": 2022,
         "m": 3,
-        "r": 2.1
+        "r": 2.49
       },
       {
         "y": 2022,
         "m": 4,
-        "r": 2.67
+        "r": 5.12
       },
       {
         "y": 2022,
         "m": 5,
-        "r": -5.71
+        "r": -8.9
       },
       {
         "y": 2022,
         "m": 6,
-        "r": -0.9
+        "r": -0.65
       },
       {
         "y": 2022,
         "m": 7,
-        "r": 5.68
+        "r": 9.47
       },
       {
         "y": 2022,
         "m": 8,
-        "r": 8.41
+        "r": 9.32
       },
       {
         "y": 2022,
         "m": 9,
-        "r": -1.62
+        "r": -0.41
       },
       {
         "y": 2022,
         "m": 10,
-        "r": 1.53
+        "r": 1.37
       },
       {
         "y": 2022,
         "m": 11,
-        "r": 6.29
+        "r": 7.34
       },
       {
         "y": 2022,
         "m": 12,
-        "r": 2.2
+        "r": 0.84
       },
       {
         "y": 2023,
         "m": 1,
-        "r": -2.94
+        "r": -3.16
       },
       {
         "y": 2023,
         "m": 2,
-        "r": -6.53
+        "r": -5.81
       },
       {
         "y": 2023,
         "m": 3,
-        "r": 3.91
+        "r": 2.46
       },
       {
         "y": 2023,
         "m": 4,
-        "r": 2.8
+        "r": 3.39
       },
       {
         "y": 2023,
         "m": 5,
-        "r": 3.28
+        "r": 3.18
       },
       {
         "y": 2023,
         "m": 6,
-        "r": 3.35
+        "r": 5.91
       },
       {
         "y": 2023,
         "m": 7,
-        "r": 5.46
+        "r": 6.16
       },
       {
         "y": 2023,
         "m": 8,
-        "r": 2.35
+        "r": 3.19
       },
       {
         "y": 2023,
         "m": 9,
-        "r": 6.52
+        "r": 6.73
       },
       {
         "y": 2023,
         "m": 10,
-        "r": -4.34
+        "r": -4.03
       },
       {
         "y": 2023,
         "m": 11,
-        "r": 9.71
+        "r": 9.18
       },
       {
         "y": 2023,
         "m": 12,
-        "r": 7.44
+        "r": 10.35
       },
       {
         "y": 2024,
         "m": 1,
-        "r": 10.06
+        "r": 11.2
       },
       {
         "y": 2024,
         "m": 2,
-        "r": 0.37
+        "r": 0.83
       },
       {
         "y": 2024,
         "m": 3,
-        "r": 1.61
+        "r": 1.06
       },
       {
         "y": 2024,
         "m": 4,
-        "r": 4.79
+        "r": 4.27
       },
       {
         "y": 2024,
         "m": 5,
-        "r": 6.2
+        "r": 3.15
       },
       {
         "y": 2024,
         "m": 6,
-        "r": 6.66
+        "r": 8.0
       },
       {
         "y": 2024,
         "m": 7,
-        "r": 1.64
+        "r": 0.77
       },
       {
         "y": 2024,
         "m": 8,
-        "r": -0.46
+        "r": -0.28
       },
       {
         "y": 2024,
         "m": 9,
-        "r": 0.16
+        "r": -1.34
       },
       {
         "y": 2024,
         "m": 10,
-        "r": -3.59
+        "r": -4.95
       },
       {
         "y": 2024,
         "m": 11,
-        "r": 2.1
+        "r": 1.83
       },
       {
         "y": 2024,
         "m": 12,
-        "r": 4.69
+        "r": 4.75
       },
       {
         "y": 2025,
         "m": 1,
-        "r": -10.94
+        "r": -9.26
       },
       {
         "y": 2025,
         "m": 2,
-        "r": -4.66
+        "r": -6.52
       },
       {
         "y": 2025,
         "m": 3,
-        "r": 5.01
+        "r": 6.44
       },
       {
         "y": 2025,
         "m": 4,
-        "r": -1.16
+        "r": -0.92
       },
       {
         "y": 2025,
         "m": 5,
-        "r": 5.75
+        "r": 4.43
       },
       {
         "y": 2025,
         "m": 6,
-        "r": 5.59
+        "r": 4.05
       },
       {
         "y": 2025,
@@ -6059,17 +6039,17 @@
       {
         "y": 2025,
         "m": 8,
-        "r": 1.19
+        "r": 0.58
       },
       {
         "y": 2025,
         "m": 9,
-        "r": 2.33
+        "r": 5.09
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 1.83
+        "r": 2.72
       },
       {
         "y": 2025,
@@ -6079,112 +6059,112 @@
       {
         "y": 2025,
         "m": 12,
-        "r": 3.42
+        "r": 3.58
       },
       {
         "y": 2026,
         "m": 1,
-        "r": 3.24
+        "r": 2.58
       },
       {
         "y": 2026,
         "m": 2,
-        "r": 3.64
+        "r": 1.68
       },
       {
         "y": 2026,
         "m": 3,
-        "r": -10.57
+        "r": -10.82
       },
       {
         "y": 2026,
         "m": 4,
-        "r": 5.66
+        "r": 3.93
       },
       {
         "y": 2026,
         "m": 5,
-        "r": 8.65
+        "r": 4.18
       },
       {
         "y": 2026,
         "m": 6,
-        "r": -1.46
+        "r": -0.97
       },
       {
         "y": 2026,
         "m": 7,
-        "r": -0.8
+        "r": -0.92
       },
       {
         "y": 2026,
         "m": 8,
-        "r": 0.42
+        "r": -0.06
       },
       {
         "y": 2026,
         "m": 9,
-        "r": -6.51
+        "r": -6.47
       },
       {
         "y": 2026,
         "m": 10,
-        "r": -0.79
+        "r": 0.35
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 6.43
+        "r": 5.45
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 1.7
+        "r": 1.22
       }
     ],
     "drawdowns": [
       {
-        "depth": -16.88,
-        "when": "5 Jan 2025 to 19 Oct 2025",
-        "days": "287 days"
+        "depth": -19.16,
+        "when": "7 Jul 2024 to 19 Oct 2025",
+        "days": "469 days"
       },
       {
-        "depth": -12.73,
-        "when": "16 Jan 2022 to 28 Aug 2022",
-        "days": "224 days"
+        "depth": -14.15,
+        "when": "1 Mar 2026, not yet recovered",
+        "days": "288 days so far"
       },
       {
-        "depth": -11.85,
-        "when": "31 May 2026, not yet recovered",
-        "days": "190 days so far"
+        "depth": -13.31,
+        "when": "17 Apr 2022 to 14 Aug 2022",
+        "days": "119 days"
       },
       {
         "depth": -9.73,
-        "when": "1 Mar 2026 to 31 May 2026",
-        "days": "91 days"
+        "when": "11 Dec 2022 to 11 Jun 2023",
+        "days": "182 days"
       },
       {
-        "depth": -9.41,
-        "when": "8 Jan 2023 to 18 Jun 2023",
-        "days": "161 days"
+        "depth": -8.42,
+        "when": "12 Dec 2021 to 10 Apr 2022",
+        "days": "119 days"
       }
     ],
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -2.6,
-        "median": 21.9,
-        "best": 81.4,
-        "positive": 98,
-        "windows": 212
+        "worst": -7.3,
+        "median": 19.5,
+        "best": 86.6,
+        "positive": 88,
+        "windows": 213
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 18.4,
-        "median": 26.7,
-        "best": 32.2,
+        "worst": 14.0,
+        "median": 27.6,
+        "best": 34.1,
         "positive": 100,
-        "windows": 108
+        "windows": 109
       }
     ],
     "holdingCount": 17,
@@ -6200,17 +6180,37 @@
         "tag": "Gold"
       },
       {
-        "sym": "BHARTIARTL",
+        "sym": "LAURUSLABS",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "ICICIBANK",
+        "sym": "FEDERALBNK",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "INDHOTEL",
+        "sym": "PAYTM",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "COFORGE",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "ETERNAL",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "AUROPHARMA",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "MCX",
         "weight": 5.33,
         "tag": null
       },
@@ -6220,7 +6220,7 @@
         "tag": null
       },
       {
-        "sym": "LAURUSLABS",
+        "sym": "TECHM",
         "weight": 5.33,
         "tag": null
       },
@@ -6230,32 +6230,17 @@
         "tag": null
       },
       {
-        "sym": "MOTILALOFS",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "PETRONET",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
         "sym": "PNB",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "TECHM",
+        "sym": "INDHOTEL",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "UNIONBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "MCX",
+        "sym": "ICICIBANK",
         "weight": 5.33,
         "tag": null
       },
@@ -6266,11 +6251,6 @@
       },
       {
         "sym": "PRESTIGE",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "GLENMARK",
         "weight": 5.33,
         "tag": null
       }
@@ -6300,27 +6280,19 @@
       },
       {
         "name": "Information Technology",
-        "weight": 10.7
+        "weight": 16.0
       },
       {
         "name": "Consumer Services",
-        "weight": 5.3
-      },
-      {
-        "name": "Oil Gas & Consumable Fuels",
-        "weight": 5.3
+        "weight": 10.7
       },
       {
         "name": "Realty",
         "weight": 5.3
-      },
-      {
-        "name": "Telecommunication",
-        "weight": 5.3
       }
     ],
     "rebalances": {
-      "count": "131",
+      "count": "132",
       "latest": "7 Dec 2026",
       "next": "21 Dec 2026"
     },
@@ -6329,7 +6301,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.41,
+      "cagr": 10.4,
       "maxDd": -18.0,
       "growth": 165.0,
       "monthly": [
@@ -6636,7 +6608,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -6668,21 +6640,28 @@
     },
     "tested": true,
     "net": {
-      "cagr": 15.92,
-      "maxDd": -19.3,
-      "model": 211.0
+      "cagr": 17.31,
+      "maxDd": -20.7,
+      "model": 224.0
     },
     "trades": {
-      "count": 530,
-      "gained": 282,
+      "count": 357,
+      "gained": 188,
       "typical": 0.7,
       "best": [
         {
           "symbol": "RECLTD",
-          "bought": "2023-06-13",
-          "sold": "2024-02-20",
-          "change": 217.4,
-          "days": 252
+          "bought": "2023-01-24",
+          "sold": "2024-03-05",
+          "change": 309.1,
+          "days": 406
+        },
+        {
+          "symbol": "PFC",
+          "bought": "2023-01-24",
+          "sold": "2024-03-05",
+          "change": 274.2,
+          "days": 406
         },
         {
           "symbol": "IRFC",
@@ -6690,13 +6669,6 @@
           "sold": "2024-04-02",
           "change": 211.3,
           "days": 224
-        },
-        {
-          "symbol": "PFC",
-          "bought": "2023-06-13",
-          "sold": "2024-02-20",
-          "change": 174.4,
-          "days": 252
         }
       ]
     }
@@ -6706,400 +6678,400 @@
     "kind": "Hybrid",
     "name": "Large Mid Hybrid",
     "universe": "Nifty LargeMidCap 250, 15 stocks plus a debt fund, every 2 weeks",
-    "cagr": 18.84,
-    "maxDd": -18.7,
+    "cagr": 18.57,
+    "maxDd": -19.6,
     "minimum": "₹3L",
     "slug": "large-mid-hybrid",
-    "summary": "Large Mid Hybrid is an AKNA Capital index that holds 15 stocks from the Nifty LargeMidCap 250, ranked by momentum, with 20% in debt, rebalanced every 2 weeks. Model CAGR 18.8% (back tested, as of 7 Dec 2026), minimum about ₹3,00,000 (as of 7 Dec 2026), moderate risk band.",
-    "backtest": "18.84% a year since inception on 22 Nov 2021, to 7 Dec 2026, against 10.41% for the Nifty 500 over the same window. Deepest fall −18.67%. Not a promise of future returns.",
+    "summary": "Large Mid Hybrid is an AKNA Capital index that holds 15 stocks from the Nifty LargeMidCap 250, ranked by momentum, with 20% in debt, rebalanced every 2 weeks. Model CAGR 18.6% (back tested, as of 14 Dec 2026), minimum about ₹3,00,000 (as of 14 Dec 2026), moderate risk band.",
+    "backtest": "18.57% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −19.61%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "7 Dec 2026",
-      "model": 239.0,
+      "end": "14 Dec 2026",
+      "model": 237.0,
       "nifty": 162.0
     },
     "calendar": [
       {
         "year": "2021",
         "note": "from 22 Nov",
-        "ret": 3.5
+        "ret": 2.8
       },
       {
         "year": "2022",
         "note": "",
-        "ret": 12.1
+        "ret": 18.2
       },
       {
         "year": "2023",
         "note": "",
-        "ret": 32.9
+        "ret": 42.0
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 37.5
+        "ret": 31.1
       },
       {
         "year": "2025",
         "note": "",
-        "ret": 3.3
+        "ret": 4.4
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": 8.9
+        "note": "to 14 Dec",
+        "ret": 0.3
       }
     ],
     "monthly": [
       {
         "y": 2021,
         "m": 12,
-        "r": 3.52
+        "r": 2.82
       },
       {
         "y": 2022,
         "m": 1,
-        "r": -2.32
+        "r": -1.55
       },
       {
         "y": 2022,
         "m": 2,
-        "r": -5.48
+        "r": -5.72
       },
       {
         "y": 2022,
         "m": 3,
-        "r": 1.98
+        "r": 2.43
       },
       {
         "y": 2022,
         "m": 4,
-        "r": 2.56
+        "r": 5.02
       },
       {
         "y": 2022,
         "m": 5,
-        "r": -5.48
+        "r": -8.69
       },
       {
         "y": 2022,
         "m": 6,
-        "r": -0.8
+        "r": -0.54
       },
       {
         "y": 2022,
         "m": 7,
-        "r": 5.66
+        "r": 9.47
       },
       {
         "y": 2022,
         "m": 8,
-        "r": 8.5
+        "r": 9.43
       },
       {
         "y": 2022,
         "m": 9,
-        "r": -1.41
+        "r": -0.19
       },
       {
         "y": 2022,
         "m": 10,
-        "r": 1.55
+        "r": 1.4
       },
       {
         "y": 2022,
         "m": 11,
-        "r": 5.9
+        "r": 6.97
       },
       {
         "y": 2022,
         "m": 12,
-        "r": 1.88
+        "r": 0.53
       },
       {
         "y": 2023,
         "m": 1,
-        "r": -3.27
+        "r": -3.54
       },
       {
         "y": 2023,
         "m": 2,
-        "r": -6.24
+        "r": -5.53
       },
       {
         "y": 2023,
         "m": 3,
-        "r": 3.14
+        "r": 1.65
       },
       {
         "y": 2023,
         "m": 4,
-        "r": 2.8
+        "r": 3.44
       },
       {
         "y": 2023,
         "m": 5,
-        "r": 3.35
+        "r": 3.31
       },
       {
         "y": 2023,
         "m": 6,
-        "r": 3.77
+        "r": 6.43
       },
       {
         "y": 2023,
         "m": 7,
-        "r": 5.24
+        "r": 5.98
       },
       {
         "y": 2023,
         "m": 8,
-        "r": 2.46
+        "r": 3.33
       },
       {
         "y": 2023,
         "m": 9,
-        "r": 6.79
+        "r": 7.04
       },
       {
         "y": 2023,
         "m": 10,
-        "r": -4.84
+        "r": -4.53
       },
       {
         "y": 2023,
         "m": 11,
-        "r": 9.53
+        "r": 9.11
       },
       {
         "y": 2023,
         "m": 12,
-        "r": 7.39
+        "r": 10.41
       },
       {
         "y": 2024,
         "m": 1,
-        "r": 10.19
+        "r": 11.44
       },
       {
         "y": 2024,
         "m": 2,
-        "r": 0.52
+        "r": 0.97
       },
       {
         "y": 2024,
         "m": 3,
-        "r": 0.94
+        "r": 0.48
       },
       {
         "y": 2024,
         "m": 4,
-        "r": 4.08
+        "r": 3.66
       },
       {
         "y": 2024,
         "m": 5,
-        "r": 6.19
+        "r": 3.32
       },
       {
         "y": 2024,
         "m": 6,
-        "r": 6.83
+        "r": 7.81
       },
       {
         "y": 2024,
         "m": 7,
-        "r": 2.03
+        "r": 1.08
       },
       {
         "y": 2024,
         "m": 8,
-        "r": -0.72
+        "r": -0.47
       },
       {
         "y": 2024,
         "m": 9,
-        "r": -0.27
+        "r": -1.62
       },
       {
         "y": 2024,
         "m": 10,
-        "r": -4.05
+        "r": -5.14
       },
       {
         "y": 2024,
         "m": 11,
-        "r": 2.54
+        "r": 2.21
       },
       {
         "y": 2024,
         "m": 12,
-        "r": 4.78
+        "r": 4.64
       },
       {
         "y": 2025,
         "m": 1,
-        "r": -11.6
+        "r": -9.49
       },
       {
         "y": 2025,
         "m": 2,
-        "r": -4.89
+        "r": -6.5
       },
       {
         "y": 2025,
         "m": 3,
-        "r": 4.62
+        "r": 5.74
       },
       {
         "y": 2025,
         "m": 4,
-        "r": -1.75
+        "r": -1.6
       },
       {
         "y": 2025,
         "m": 5,
-        "r": 5.75
+        "r": 4.31
       },
       {
         "y": 2025,
         "m": 6,
-        "r": 5.57
+        "r": 3.92
       },
       {
         "y": 2025,
         "m": 7,
-        "r": -2.97
+        "r": -2.94
       },
       {
         "y": 2025,
         "m": 8,
-        "r": 0.83
+        "r": 0.15
       },
       {
         "y": 2025,
         "m": 9,
-        "r": 1.17
+        "r": 3.43
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 1.38
+        "r": 1.92
       },
       {
         "y": 2025,
         "m": 11,
+        "r": 3.6
+      },
+      {
+        "y": 2025,
+        "m": 12,
+        "r": 3.03
+      },
+      {
+        "y": 2026,
+        "m": 1,
+        "r": 0.69
+      },
+      {
+        "y": 2026,
+        "m": 2,
+        "r": 1.67
+      },
+      {
+        "y": 2026,
+        "m": 3,
+        "r": -9.84
+      },
+      {
+        "y": 2026,
+        "m": 4,
+        "r": 3.71
+      },
+      {
+        "y": 2026,
+        "m": 5,
         "r": 3.68
       },
       {
-        "y": 2025,
-        "m": 12,
-        "r": 2.92
-      },
-      {
-        "y": 2026,
-        "m": 1,
-        "r": 1.43
-      },
-      {
-        "y": 2026,
-        "m": 2,
-        "r": 3.64
-      },
-      {
-        "y": 2026,
-        "m": 3,
-        "r": -9.8
-      },
-      {
-        "y": 2026,
-        "m": 4,
-        "r": 5.5
-      },
-      {
-        "y": 2026,
-        "m": 5,
-        "r": 8.26
-      },
-      {
         "y": 2026,
         "m": 6,
-        "r": -0.41
+        "r": 0.27
       },
       {
         "y": 2026,
         "m": 7,
-        "r": -0.84
+        "r": -0.95
       },
       {
         "y": 2026,
         "m": 8,
-        "r": -0.41
+        "r": -0.97
       },
       {
         "y": 2026,
         "m": 9,
-        "r": -6.04
+        "r": -5.82
       },
       {
         "y": 2026,
         "m": 10,
-        "r": -0.21
+        "r": 1.05
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 7.66
+        "r": 6.69
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 1.36
+        "r": 1.13
       }
     ],
     "drawdowns": [
       {
-        "depth": -17.77,
-        "when": "5 Jan 2025 to 28 Dec 2025",
-        "days": "357 days"
+        "depth": -19.38,
+        "when": "7 Jul 2024 to 4 Jan 2026",
+        "days": "546 days"
       },
       {
-        "depth": -13.0,
-        "when": "16 Jan 2022 to 28 Aug 2022",
-        "days": "224 days"
+        "depth": -12.92,
+        "when": "17 Apr 2022 to 14 Aug 2022",
+        "days": "119 days"
       },
       {
-        "depth": -10.77,
-        "when": "31 May 2026 to 13 Dec 2026",
-        "days": "196 days"
+        "depth": -12.34,
+        "when": "1 Mar 2026, not yet recovered",
+        "days": "288 days so far"
       },
       {
-        "depth": -9.39,
-        "when": "8 Jan 2023 to 18 Jun 2023",
-        "days": "161 days"
+        "depth": -10.62,
+        "when": "11 Dec 2022 to 18 Jun 2023",
+        "days": "189 days"
       },
       {
-        "depth": -8.91,
-        "when": "1 Mar 2026 to 24 May 2026",
-        "days": "84 days"
+        "depth": -8.82,
+        "when": "12 Dec 2021 to 17 Apr 2022",
+        "days": "126 days"
       }
     ],
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -4.8,
-        "median": 17.2,
-        "best": 78.7,
-        "positive": 93,
-        "windows": 212
+        "worst": -8.9,
+        "median": 16.7,
+        "best": 84.2,
+        "positive": 85,
+        "windows": 213
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 16.2,
-        "median": 24.5,
-        "best": 29.6,
+        "worst": 11.8,
+        "median": 25.2,
+        "best": 32.4,
         "positive": 100,
-        "windows": 108
+        "windows": 109
       }
     ],
     "holdingCount": 16,
@@ -7110,17 +7082,37 @@
         "tag": "Debt"
       },
       {
-        "sym": "BHARTIARTL",
+        "sym": "LAURUSLABS",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "ICICIBANK",
+        "sym": "FEDERALBNK",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "INDHOTEL",
+        "sym": "PAYTM",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "COFORGE",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "ETERNAL",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "AUROPHARMA",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "MCX",
         "weight": 5.33,
         "tag": null
       },
@@ -7130,7 +7122,7 @@
         "tag": null
       },
       {
-        "sym": "LAURUSLABS",
+        "sym": "TECHM",
         "weight": 5.33,
         "tag": null
       },
@@ -7140,32 +7132,17 @@
         "tag": null
       },
       {
-        "sym": "MOTILALOFS",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "PETRONET",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
         "sym": "PNB",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "TECHM",
+        "sym": "INDHOTEL",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "UNIONBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "MCX",
+        "sym": "ICICIBANK",
         "weight": 5.33,
         "tag": null
       },
@@ -7176,11 +7153,6 @@
       },
       {
         "sym": "PRESTIGE",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "GLENMARK",
         "weight": 5.33,
         "tag": null
       }
@@ -7206,27 +7178,19 @@
       },
       {
         "name": "Information Technology",
-        "weight": 10.7
+        "weight": 16.0
       },
       {
         "name": "Consumer Services",
-        "weight": 5.3
-      },
-      {
-        "name": "Oil Gas & Consumable Fuels",
-        "weight": 5.3
+        "weight": 10.7
       },
       {
         "name": "Realty",
         "weight": 5.3
-      },
-      {
-        "name": "Telecommunication",
-        "weight": 5.3
       }
     ],
     "rebalances": {
-      "count": "131",
+      "count": "132",
       "latest": "7 Dec 2026",
       "next": "21 Dec 2026"
     },
@@ -7235,7 +7199,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.41,
+      "cagr": 10.4,
       "maxDd": -18.0,
       "growth": 165.0,
       "monthly": [
@@ -7542,7 +7506,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -7574,21 +7538,28 @@
     },
     "tested": true,
     "net": {
-      "cagr": 14.3,
-      "maxDd": -20.4,
-      "model": 196.0
+      "cagr": 15.85,
+      "maxDd": -20.9,
+      "model": 211.0
     },
     "trades": {
-      "count": 530,
-      "gained": 282,
+      "count": 357,
+      "gained": 188,
       "typical": 0.7,
       "best": [
         {
           "symbol": "RECLTD",
-          "bought": "2023-06-13",
-          "sold": "2024-02-20",
-          "change": 217.4,
-          "days": 252
+          "bought": "2023-01-24",
+          "sold": "2024-03-05",
+          "change": 309.1,
+          "days": 406
+        },
+        {
+          "symbol": "PFC",
+          "bought": "2023-01-24",
+          "sold": "2024-03-05",
+          "change": 274.2,
+          "days": 406
         },
         {
           "symbol": "IRFC",
@@ -7596,13 +7567,6 @@
           "sold": "2024-04-02",
           "change": 211.3,
           "days": 224
-        },
-        {
-          "symbol": "PFC",
-          "bought": "2023-06-13",
-          "sold": "2024-02-20",
-          "change": 174.4,
-          "days": 252
         }
       ]
     }
@@ -7612,16 +7576,16 @@
     "kind": "Thematic",
     "name": "Energy Basket",
     "universe": "CNX Energy, 10 stocks, every 6 weeks",
-    "cagr": 24.62,
-    "maxDd": -33.5,
+    "cagr": 32.34,
+    "maxDd": -34.6,
     "minimum": "₹15K",
     "slug": "energy-basket",
-    "summary": "Energy Basket is an AKNA Capital index that holds 10 stocks from the CNX Energy, ranked by price momentum, rebalanced every 6 weeks. Model CAGR 24.6% (back tested, as of 7 Dec 2026), minimum about ₹15,000 (as of 7 Dec 2026), high risk band.",
-    "backtest": "24.62% a year since inception on 22 Nov 2021, to 7 Dec 2026, against 10.41% for the Nifty 500 over the same window. Deepest fall −33.46%. Not a promise of future returns.",
+    "summary": "Energy Basket is an AKNA Capital index that holds 10 stocks from the CNX Energy, ranked by price momentum, rebalanced every 6 weeks. Model CAGR 32.3% (back tested, as of 14 Dec 2026), minimum about ₹15,000 (as of 14 Dec 2026), high risk band.",
+    "backtest": "32.34% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −34.61%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "7 Dec 2026",
-      "model": 303.0,
+      "end": "14 Dec 2026",
+      "model": 413.0,
       "nifty": 162.0
     },
     "calendar": [
@@ -7633,27 +7597,27 @@
       {
         "year": "2022",
         "note": "",
-        "ret": 13.9
+        "ret": 35.4
       },
       {
         "year": "2023",
         "note": "",
-        "ret": 99.1
+        "ret": 80.0
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 37.2
+        "ret": 59.5
       },
       {
         "year": "2025",
         "note": "",
-        "ret": -9.1
+        "ret": -0.1
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": 7.2
+        "note": "to 14 Dec",
+        "ret": 6.2
       }
     ],
     "monthly": [
@@ -7670,87 +7634,87 @@
       {
         "y": 2022,
         "m": 2,
-        "r": -3.84
+        "r": -4.07
       },
       {
         "y": 2022,
         "m": 3,
-        "r": 7.68
+        "r": 7.67
       },
       {
         "y": 2022,
         "m": 4,
-        "r": 10.0
+        "r": 11.46
       },
       {
         "y": 2022,
         "m": 5,
-        "r": -11.51
+        "r": -10.23
       },
       {
         "y": 2022,
         "m": 6,
-        "r": -4.87
+        "r": -2.25
       },
       {
         "y": 2022,
         "m": 7,
-        "r": 7.3
+        "r": 14.65
       },
       {
         "y": 2022,
         "m": 8,
-        "r": 12.34
+        "r": 17.52
       },
       {
         "y": 2022,
         "m": 9,
-        "r": -7.58
+        "r": -6.49
       },
       {
         "y": 2022,
         "m": 10,
-        "r": 6.07
+        "r": 5.75
       },
       {
         "y": 2022,
         "m": 11,
-        "r": -2.76
+        "r": -1.22
       },
       {
         "y": 2022,
         "m": 12,
-        "r": -5.45
+        "r": -6.89
       },
       {
         "y": 2023,
         "m": 1,
-        "r": -0.86
+        "r": -3.2
       },
       {
         "y": 2023,
         "m": 2,
-        "r": -6.32
+        "r": -5.49
       },
       {
         "y": 2023,
         "m": 3,
-        "r": 1.71
+        "r": 1.97
       },
       {
         "y": 2023,
         "m": 4,
-        "r": 5.14
+        "r": 5.72
       },
       {
         "y": 2023,
         "m": 5,
-        "r": 5.2
+        "r": 3.26
       },
       {
         "y": 2023,
         "m": 6,
-        "r": 3.79
+        "r": 4.76
       },
       {
         "y": 2023,
@@ -7760,263 +7724,258 @@
       {
         "y": 2023,
         "m": 8,
-        "r": 8.15
+        "r": 8.29
       },
       {
         "y": 2023,
         "m": 9,
-        "r": 7.36
+        "r": 11.19
       },
       {
         "y": 2023,
         "m": 10,
-        "r": -2.04
+        "r": -4.02
       },
       {
         "y": 2023,
         "m": 11,
-        "r": 20.02
+        "r": 19.24
       },
       {
         "y": 2023,
         "m": 12,
-        "r": 19.33
+        "r": 8.66
       },
       {
         "y": 2024,
         "m": 1,
-        "r": 15.27
+        "r": 17.42
       },
       {
         "y": 2024,
         "m": 2,
-        "r": 11.29
+        "r": 10.52
       },
       {
         "y": 2024,
         "m": 3,
-        "r": -3.41
+        "r": 0.38
       },
       {
         "y": 2024,
         "m": 4,
-        "r": 10.67
+        "r": 10.25
       },
       {
         "y": 2024,
         "m": 5,
-        "r": 2.52
+        "r": 6.78
       },
       {
         "y": 2024,
         "m": 6,
-        "r": 9.49
+        "r": 5.08
       },
       {
         "y": 2024,
         "m": 7,
-        "r": 0.49
+        "r": 11.2
       },
       {
         "y": 2024,
         "m": 8,
-        "r": 1.16
+        "r": 6.46
       },
       {
         "y": 2024,
         "m": 9,
-        "r": 0.41
+        "r": -0.78
       },
       {
         "y": 2024,
         "m": 10,
-        "r": -7.27
+        "r": -9.75
       },
       {
         "y": 2024,
         "m": 11,
-        "r": -3.65
+        "r": -4.88
       },
       {
         "y": 2024,
         "m": 12,
-        "r": -2.27
+        "r": -1.85
       },
       {
         "y": 2025,
         "m": 1,
-        "r": -8.1
+        "r": -6.68
       },
       {
         "y": 2025,
         "m": 2,
-        "r": -13.44
+        "r": -15.86
       },
       {
         "y": 2025,
         "m": 3,
-        "r": 10.27
+        "r": 12.02
       },
       {
         "y": 2025,
         "m": 4,
-        "r": -0.27
+        "r": 3.74
       },
       {
         "y": 2025,
         "m": 5,
-        "r": 3.77
+        "r": 12.19
       },
       {
         "y": 2025,
         "m": 6,
-        "r": 2.61
+        "r": 1.0
       },
       {
         "y": 2025,
         "m": 7,
-        "r": -3.72
+        "r": -2.46
       },
       {
         "y": 2025,
         "m": 8,
-        "r": -8.16
+        "r": -6.89
       },
       {
         "y": 2025,
         "m": 9,
-        "r": 4.87
+        "r": 2.2
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 3.73
+        "r": 3.09
       },
       {
         "y": 2025,
         "m": 11,
-        "r": 0.49
+        "r": -0.35
       },
       {
         "y": 2025,
         "m": 12,
-        "r": 0.91
+        "r": 1.29
       },
       {
         "y": 2026,
         "m": 1,
-        "r": -3.07
+        "r": -1.74
       },
       {
         "y": 2026,
         "m": 2,
-        "r": 5.5
+        "r": 5.3
       },
       {
         "y": 2026,
         "m": 3,
-        "r": -6.15
+        "r": -9.4
       },
       {
         "y": 2026,
         "m": 4,
-        "r": 18.39
+        "r": 20.66
       },
       {
         "y": 2026,
         "m": 5,
-        "r": 6.44
+        "r": 6.54
       },
       {
         "y": 2026,
         "m": 6,
-        "r": -2.26
+        "r": -3.93
       },
       {
         "y": 2026,
         "m": 7,
-        "r": -4.21
+        "r": -2.71
       },
       {
         "y": 2026,
         "m": 8,
-        "r": -1.39
+        "r": -1.43
       },
       {
         "y": 2026,
         "m": 9,
-        "r": -3.47
+        "r": -2.55
       },
       {
         "y": 2026,
         "m": 10,
-        "r": -6.63
+        "r": -9.06
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 7.25
+        "r": 8.3
       },
       {
         "y": 2026,
         "m": 12,
-        "r": -0.65
+        "r": -0.3
       }
     ],
     "drawdowns": [
       {
-        "depth": -33.07,
-        "when": "7 Jul 2024, not yet recovered",
-        "days": "883 days so far"
+        "depth": -34.35,
+        "when": "1 Sep 2024 to 31 May 2026",
+        "days": "637 days"
       },
       {
-        "depth": -21.57,
-        "when": "17 Apr 2022 to 9 Jul 2023",
-        "days": "448 days"
+        "depth": -19.98,
+        "when": "17 Apr 2022 to 7 Aug 2022",
+        "days": "112 days"
       },
       {
-        "depth": -10.1,
-        "when": "3 Mar 2024 to 7 Apr 2024",
-        "days": "35 days"
+        "depth": -18.35,
+        "when": "31 May 2026, not yet recovered",
+        "days": "197 days so far"
       },
       {
-        "depth": -6.56,
-        "when": "6 Feb 2022 to 27 Mar 2022",
-        "days": "49 days"
+        "depth": -18.0,
+        "when": "6 Nov 2022 to 9 Jul 2023",
+        "days": "245 days"
       },
       {
-        "depth": -6.31,
-        "when": "5 May 2024 to 19 May 2024",
-        "days": "14 days"
+        "depth": -7.81,
+        "when": "10 Mar 2024 to 7 Apr 2024",
+        "days": "28 days"
       }
     ],
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -27.8,
-        "median": 15.3,
-        "best": 187.1,
-        "positive": 71,
-        "windows": 212
+        "worst": -21.5,
+        "median": 18.8,
+        "best": 183.4,
+        "positive": 83,
+        "windows": 213
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 12.2,
-        "median": 34.9,
-        "best": 48.5,
+        "worst": 20.5,
+        "median": 43.1,
+        "best": 60.2,
         "positive": 100,
-        "windows": 108
+        "windows": 109
       }
     ],
     "holdingCount": 10,
     "holdings": [
       {
-        "sym": "AEGISLOG",
-        "weight": 10.0,
-        "tag": null
-      },
-      {
-        "sym": "BHEL",
+        "sym": "GVT&D",
         "weight": 10.0,
         "tag": null
       },
@@ -8026,27 +7985,17 @@
         "tag": null
       },
       {
-        "sym": "GAIL",
+        "sym": "ADANIPOWER",
         "weight": 10.0,
         "tag": null
       },
       {
-        "sym": "HINDPETRO",
+        "sym": "BHEL",
         "weight": 10.0,
         "tag": null
       },
       {
-        "sym": "IOC",
-        "weight": 10.0,
-        "tag": null
-      },
-      {
-        "sym": "PETRONET",
-        "weight": 10.0,
-        "tag": null
-      },
-      {
-        "sym": "RELIANCE",
+        "sym": "COALINDIA",
         "weight": 10.0,
         "tag": null
       },
@@ -8056,7 +8005,22 @@
         "tag": null
       },
       {
-        "sym": "GVT&D",
+        "sym": "AEGISLOG",
+        "weight": 10.0,
+        "tag": null
+      },
+      {
+        "sym": "TDPOWERSYS",
+        "weight": 10.0,
+        "tag": null
+      },
+      {
+        "sym": "PETRONET",
+        "weight": 10.0,
+        "tag": null
+      },
+      {
+        "sym": "GAIL",
         "weight": 10.0,
         "tag": null
       }
@@ -8070,15 +8034,19 @@
     "sectors": [
       {
         "name": "Oil Gas & Consumable Fuels",
-        "weight": 70.0
+        "weight": 50.0
       },
       {
         "name": "Capital Goods",
-        "weight": 30.0
+        "weight": 40.0
+      },
+      {
+        "name": "Power",
+        "weight": 10.0
       }
     ],
     "rebalances": {
-      "count": "43",
+      "count": "44",
       "latest": "7 Dec 2026",
       "next": "18 Jan 2027"
     },
@@ -8087,7 +8055,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.41,
+      "cagr": 10.4,
       "maxDd": -18.0,
       "growth": 165.0,
       "monthly": [
@@ -8394,7 +8362,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -8426,35 +8394,35 @@
     },
     "tested": true,
     "net": {
-      "cagr": 23.13,
-      "maxDd": -34.1,
-      "model": 285.0
+      "cagr": 31.72,
+      "maxDd": -34.7,
+      "model": 403.0
     },
     "trades": {
-      "count": 80,
-      "gained": 38,
-      "typical": -0.4,
+      "count": 31,
+      "gained": 18,
+      "typical": 1.6,
       "best": [
-        {
-          "symbol": "INOXWIND",
-          "bought": "2023-06-27",
-          "sold": "2024-07-09",
-          "change": 311.1,
-          "days": 378
-        },
         {
           "symbol": "SUZLON",
           "bought": "2023-06-27",
-          "sold": "2024-03-05",
-          "change": 188.7,
-          "days": 252
+          "sold": "2025-10-14",
+          "change": 282.6,
+          "days": 840
         },
         {
-          "symbol": "POWERINDIA",
-          "bought": "2024-05-28",
-          "sold": "2025-11-25",
-          "change": 108.5,
-          "days": 546
+          "symbol": "SJVN",
+          "bought": "2022-11-29",
+          "sold": "2024-10-01",
+          "change": 254.0,
+          "days": 672
+        },
+        {
+          "symbol": "OIL",
+          "bought": "2023-02-21",
+          "sold": "2026-06-23",
+          "change": 182.1,
+          "days": 1218
         }
       ]
     }
@@ -8464,380 +8432,380 @@
     "kind": "Momentum",
     "name": "Focused Largecap 15",
     "universe": "Nifty 100, 15 stocks, every 2 weeks",
-    "cagr": 12.86,
-    "maxDd": -21.4,
+    "cagr": 12.34,
+    "maxDd": -25.5,
     "minimum": "₹2L",
     "slug": "focused-largecap-15",
-    "summary": "Focused Largecap 15 is an AKNA Capital index that holds 15 stocks from the Nifty 100, ranked by price momentum, rebalanced every 2 weeks. Model CAGR 12.9% (back tested, as of 7 Dec 2026), minimum about ₹2,00,000 (as of 7 Dec 2026), moderately high risk band.",
-    "backtest": "12.86% a year since inception on 22 Nov 2021, to 7 Dec 2026, against 10.41% for the Nifty 500 over the same window. Deepest fall −21.39%. Not a promise of future returns.",
+    "summary": "Focused Largecap 15 is an AKNA Capital index that holds 15 stocks from the Nifty 100, ranked by price momentum, rebalanced every 2 weeks. Model CAGR 12.3% (back tested, as of 14 Dec 2026), minimum about ₹2,00,000 (as of 14 Dec 2026), moderately high risk band.",
+    "backtest": "12.34% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −25.50%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "7 Dec 2026",
-      "model": 184.0,
+      "end": "14 Dec 2026",
+      "model": 180.0,
       "nifty": 162.0
     },
     "calendar": [
       {
         "year": "2021",
         "note": "from 22 Nov",
-        "ret": 1.2
+        "ret": 1.1
       },
       {
         "year": "2022",
         "note": "",
-        "ret": 16.2
+        "ret": 15.3
       },
       {
         "year": "2023",
         "note": "",
-        "ret": 22.5
+        "ret": 25.6
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 31.5
+        "ret": 29.8
       },
       {
         "year": "2025",
         "note": "",
-        "ret": 3.6
+        "ret": 0.2
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": -6.1
+        "note": "to 14 Dec",
+        "ret": -5.5
       }
     ],
     "monthly": [
       {
         "y": 2021,
         "m": 12,
-        "r": 1.19
+        "r": 1.14
       },
       {
         "y": 2022,
         "m": 1,
-        "r": 0.86
+        "r": 2.68
       },
       {
         "y": 2022,
         "m": 2,
-        "r": -1.28
+        "r": -1.4
       },
       {
         "y": 2022,
         "m": 3,
-        "r": 5.32
+        "r": 5.49
       },
       {
         "y": 2022,
         "m": 4,
-        "r": 5.36
+        "r": 6.53
       },
       {
         "y": 2022,
         "m": 5,
-        "r": -9.17
+        "r": -9.19
       },
       {
         "y": 2022,
         "m": 6,
-        "r": -2.94
+        "r": -4.65
       },
       {
         "y": 2022,
         "m": 7,
-        "r": 9.58
+        "r": 9.14
       },
       {
         "y": 2022,
         "m": 8,
-        "r": 8.7
+        "r": 10.73
       },
       {
         "y": 2022,
         "m": 9,
-        "r": -4.21
+        "r": -4.8
       },
       {
         "y": 2022,
         "m": 10,
-        "r": 4.52
+        "r": 3.69
       },
       {
         "y": 2022,
         "m": 11,
-        "r": 2.3
+        "r": 0.72
       },
       {
         "y": 2022,
         "m": 12,
-        "r": -2.22
+        "r": -2.59
       },
       {
         "y": 2023,
         "m": 1,
-        "r": -7.62
+        "r": -5.61
       },
       {
         "y": 2023,
         "m": 2,
-        "r": -7.26
+        "r": -5.92
       },
       {
         "y": 2023,
         "m": 3,
-        "r": 0.98
+        "r": 1.89
       },
       {
         "y": 2023,
         "m": 4,
-        "r": 4.24
+        "r": 5.24
       },
       {
         "y": 2023,
         "m": 5,
-        "r": 3.82
+        "r": 3.46
       },
       {
         "y": 2023,
         "m": 6,
-        "r": 5.55
+        "r": 4.88
       },
       {
         "y": 2023,
         "m": 7,
-        "r": 3.43
+        "r": 3.11
       },
       {
         "y": 2023,
         "m": 8,
-        "r": -3.01
+        "r": -3.33
       },
       {
         "y": 2023,
         "m": 9,
-        "r": 2.39
+        "r": 1.87
       },
       {
         "y": 2023,
         "m": 10,
-        "r": -2.61
+        "r": -1.85
       },
       {
         "y": 2023,
         "m": 11,
-        "r": 11.69
+        "r": 10.11
       },
       {
         "y": 2023,
         "m": 12,
-        "r": 10.95
+        "r": 10.81
       },
       {
         "y": 2024,
         "m": 1,
-        "r": 6.46
+        "r": 6.36
       },
       {
         "y": 2024,
         "m": 2,
-        "r": 7.99
+        "r": 8.53
       },
       {
         "y": 2024,
         "m": 3,
-        "r": 1.43
+        "r": 0.46
       },
       {
         "y": 2024,
         "m": 4,
-        "r": 5.12
+        "r": 6.29
       },
       {
         "y": 2024,
         "m": 5,
-        "r": 5.23
+        "r": 4.83
       },
       {
         "y": 2024,
         "m": 6,
-        "r": 4.17
+        "r": 3.5
       },
       {
         "y": 2024,
         "m": 7,
-        "r": 3.18
+        "r": 3.39
       },
       {
         "y": 2024,
         "m": 8,
-        "r": 0.59
+        "r": -1.07
       },
       {
         "y": 2024,
         "m": 9,
-        "r": 0.6
+        "r": 4.38
       },
       {
         "y": 2024,
         "m": 10,
-        "r": -8.57
+        "r": -8.43
       },
       {
         "y": 2024,
         "m": 11,
-        "r": 1.94
+        "r": -0.47
       },
       {
         "y": 2024,
         "m": 12,
-        "r": 0.54
+        "r": -0.25
       },
       {
         "y": 2025,
         "m": 1,
-        "r": -5.75
+        "r": -4.67
       },
       {
         "y": 2025,
         "m": 2,
-        "r": -6.22
+        "r": -6.77
       },
       {
         "y": 2025,
         "m": 3,
-        "r": 6.13
+        "r": 4.79
       },
       {
         "y": 2025,
         "m": 4,
-        "r": -0.95
+        "r": -0.85
       },
       {
         "y": 2025,
         "m": 5,
-        "r": 1.6
+        "r": 1.54
       },
       {
         "y": 2025,
         "m": 6,
-        "r": 3.04
+        "r": 4.34
       },
       {
         "y": 2025,
         "m": 7,
-        "r": -3.53
+        "r": -4.52
       },
       {
         "y": 2025,
         "m": 8,
-        "r": -0.75
+        "r": -1.04
       },
       {
         "y": 2025,
         "m": 9,
-        "r": 2.48
+        "r": 2.05
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 4.77
+        "r": 4.29
       },
       {
         "y": 2025,
         "m": 11,
-        "r": 0.36
+        "r": -0.6
       },
       {
         "y": 2025,
         "m": 12,
-        "r": 3.19
+        "r": 2.49
       },
       {
         "y": 2026,
         "m": 1,
-        "r": 0.03
+        "r": 0.57
       },
       {
         "y": 2026,
         "m": 2,
-        "r": 4.1
+        "r": 4.15
       },
       {
         "y": 2026,
         "m": 3,
-        "r": -12.62
+        "r": -13.83
       },
       {
         "y": 2026,
         "m": 4,
-        "r": 5.47
+        "r": 3.75
       },
       {
         "y": 2026,
         "m": 5,
-        "r": 0.0
+        "r": 1.92
       },
       {
         "y": 2026,
         "m": 6,
-        "r": -2.97
+        "r": -3.32
       },
       {
         "y": 2026,
         "m": 7,
-        "r": 0.01
-      },
-      {
-        "y": 2026,
-        "m": 8,
         "r": -0.29
       },
       {
         "y": 2026,
+        "m": 8,
+        "r": -0.4
+      },
+      {
+        "y": 2026,
         "m": 9,
-        "r": -6.47
+        "r": -4.46
       },
       {
         "y": 2026,
         "m": 10,
-        "r": 0.42
+        "r": -0.41
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 7.3
+        "r": 8.56
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 0.3
+        "r": -0.17
       }
     ],
     "drawdowns": [
       {
-        "depth": -20.84,
+        "depth": -25.5,
         "when": "29 Sep 2024, not yet recovered",
-        "days": "799 days so far"
+        "days": "806 days so far"
       },
       {
-        "depth": -17.35,
-        "when": "11 Dec 2022 to 12 Nov 2023",
-        "days": "336 days"
+        "depth": -16.01,
+        "when": "17 Apr 2022 to 28 Aug 2022",
+        "days": "133 days"
       },
       {
-        "depth": -16.29,
-        "when": "17 Apr 2022 to 21 Aug 2022",
-        "days": "126 days"
+        "depth": -14.82,
+        "when": "6 Nov 2022 to 9 Jul 2023",
+        "days": "245 days"
       },
       {
-        "depth": -8.54,
-        "when": "16 Jan 2022 to 10 Apr 2022",
-        "days": "84 days"
+        "depth": -7.27,
+        "when": "16 Jan 2022 to 3 Apr 2022",
+        "days": "77 days"
       },
       {
-        "depth": -5.98,
+        "depth": -7.11,
         "when": "18 Sep 2022 to 6 Nov 2022",
         "days": "49 days"
       }
@@ -8845,75 +8813,30 @@
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -13.2,
+        "worst": -16.0,
         "median": 5.2,
-        "best": 73.7,
-        "positive": 73,
-        "windows": 212
+        "best": 73.8,
+        "positive": 65,
+        "windows": 213
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 9.7,
-        "median": 18.2,
-        "best": 25.6,
+        "worst": 8.2,
+        "median": 16.6,
+        "best": 26.0,
         "positive": 100,
-        "windows": 108
+        "windows": 109
       }
     ],
     "holdingCount": 15,
     "holdings": [
       {
-        "sym": "BHARTIARTL",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "DLF",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "DRREDDY",
+        "sym": "MOTHERSON",
         "weight": 6.67,
         "tag": null
       },
       {
         "sym": "ETERNAL",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "HCLTECH",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "HDFCBANK",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "ICICIBANK",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "KOTAKBANK",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "SBIN",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "TECHM",
         "weight": 6.67,
         "tag": null
       },
@@ -8928,12 +8851,57 @@
         "tag": null
       },
       {
+        "sym": "DLF",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "KOTAKBANK",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "TECHM",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "HCLTECH",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "DRREDDY",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "PNB",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "BHARTIARTL",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "ICICIBANK",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
         "sym": "WIPRO",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "BSE",
+        "sym": "SBIN",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "HDFCBANK",
         "weight": 6.67,
         "tag": null
       }
@@ -8947,7 +8915,7 @@
     "sectors": [
       {
         "name": "Financial Services",
-        "weight": 46.7
+        "weight": 40.0
       },
       {
         "name": "Information Technology",
@@ -8955,7 +8923,7 @@
       },
       {
         "name": "Automobile and Auto Components",
-        "weight": 6.7
+        "weight": 13.3
       },
       {
         "name": "Consumer Services",
@@ -8975,7 +8943,7 @@
       }
     ],
     "rebalances": {
-      "count": "131",
+      "count": "132",
       "latest": "7 Dec 2026",
       "next": "21 Dec 2026"
     },
@@ -8984,7 +8952,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.41,
+      "cagr": 10.4,
       "maxDd": -18.0,
       "growth": 165.0,
       "monthly": [
@@ -9291,7 +9259,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -9323,14 +9291,14 @@
     },
     "tested": true,
     "net": {
-      "cagr": 9.58,
-      "maxDd": -25.4,
-      "model": 159.0
+      "cagr": 10.38,
+      "maxDd": -28.0,
+      "model": 165.0
     },
     "trades": {
-      "count": 314,
-      "gained": 143,
-      "typical": -0.6,
+      "count": 213,
+      "gained": 96,
+      "typical": -1.3,
       "best": [
         {
           "symbol": "TRENT",
@@ -9340,11 +9308,11 @@
           "days": 266
         },
         {
-          "symbol": "ITC",
-          "bought": "2022-04-19",
-          "sold": "2023-08-22",
-          "change": 84.9,
-          "days": 490
+          "symbol": "BEL",
+          "bought": "2023-06-27",
+          "sold": "2024-09-17",
+          "change": 143.7,
+          "days": 448
         },
         {
           "symbol": "HAL",
@@ -9365,11 +9333,11 @@
     "maxDd": 0,
     "minimum": "₹42K",
     "slug": "healthcare-basket",
-    "summary": "Healthcare Basket is an AKNA Capital index that holds 10 stocks from the Nifty MidSmall Healthcare, ranked by price momentum, rebalanced every 8 weeks. Past results are not shown yet (back tested, as of 7 Dec 2026), minimum about ₹42,000 (as of 7 Dec 2026), high risk band.",
+    "summary": "Healthcare Basket is an AKNA Capital index that holds 10 stocks from the Nifty MidSmall Healthcare, ranked by price momentum, rebalanced every 8 weeks. Past results are not shown yet (back tested, as of 14 Dec 2026), minimum about ₹42,000 (as of 14 Dec 2026), high risk band.",
     "backtest": "Past results are not shown: who was in this basket's index on past dates is not known yet.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "7 Dec 2026",
+      "end": "14 Dec 2026",
       "model": 0.0,
       "nifty": 0.0
     },
@@ -9380,12 +9348,12 @@
     "holdingCount": 10,
     "holdings": [
       {
-        "sym": "ACUTAAS",
+        "sym": "LALPATHLAB",
         "weight": 10.0,
         "tag": null
       },
       {
-        "sym": "AUROPHARMA",
+        "sym": "POLYMED",
         "weight": 10.0,
         "tag": null
       },
@@ -9395,22 +9363,22 @@
         "tag": null
       },
       {
-        "sym": "GLENMARK",
+        "sym": "AJANTPHARM",
         "weight": 10.0,
         "tag": null
       },
       {
-        "sym": "LALPATHLAB",
+        "sym": "GRANULES",
+        "weight": 10.0,
+        "tag": null
+      },
+      {
+        "sym": "WOCKPHARMA",
         "weight": 10.0,
         "tag": null
       },
       {
         "sym": "LAURUSLABS",
-        "weight": 10.0,
-        "tag": null
-      },
-      {
-        "sym": "MANKIND",
         "weight": 10.0,
         "tag": null
       },
@@ -9425,7 +9393,7 @@
         "tag": null
       },
       {
-        "sym": "SYNGENE",
+        "sym": "ANTHEM",
         "weight": 10.0,
         "tag": null
       }
@@ -9443,7 +9411,7 @@
       }
     ],
     "rebalances": {
-      "count": "32",
+      "count": "33",
       "latest": "7 Dec 2026",
       "next": "1 Feb 2027"
     },
@@ -9467,16 +9435,16 @@
     "kind": "Multi asset",
     "name": "Large Cap Multi Asset",
     "universe": "Nifty 100, 15 stocks plus a debt fund and a gold fund, every 2 weeks",
-    "cagr": 13.29,
+    "cagr": 12.64,
     "maxDd": -18.1,
     "minimum": "₹3L",
     "slug": "largecap-multi-asset",
-    "summary": "Large Cap Multi Asset is an AKNA Capital index that holds 15 stocks from the Nifty 100, ranked by momentum, with 10% in debt and 10% in gold, rebalanced every 2 weeks. Model CAGR 13.3% (back tested, as of 7 Dec 2026), minimum about ₹3,00,000 (as of 7 Dec 2026), moderately high risk band.",
-    "backtest": "13.29% a year since inception on 22 Nov 2021, to 7 Dec 2026, against 10.41% for the Nifty 500 over the same window. Deepest fall −18.05%. Not a promise of future returns.",
+    "summary": "Large Cap Multi Asset is an AKNA Capital index that holds 15 stocks from the Nifty 100, ranked by momentum, with 10% in debt and 10% in gold, rebalanced every 2 weeks. Model CAGR 12.6% (back tested, as of 14 Dec 2026), minimum about ₹3,00,000 (as of 14 Dec 2026), moderately high risk band.",
+    "backtest": "12.64% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −18.14%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "7 Dec 2026",
-      "model": 188.0,
+      "end": "14 Dec 2026",
+      "model": 183.0,
       "nifty": 162.0
     },
     "calendar": [
@@ -9488,379 +9456,379 @@
       {
         "year": "2022",
         "note": "",
-        "ret": 15.3
+        "ret": 14.2
       },
       {
         "year": "2023",
         "note": "",
-        "ret": 20.3
+        "ret": 22.2
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 27.9
+        "ret": 26.6
       },
       {
         "year": "2025",
         "note": "",
-        "ret": 9.5
+        "ret": 7.3
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": -4.4
+        "note": "to 14 Dec",
+        "ret": -4.6
       }
     ],
     "monthly": [
       {
         "y": 2021,
         "m": 12,
-        "r": 1.01
+        "r": 0.96
       },
       {
         "y": 2022,
         "m": 1,
-        "r": 0.72
+        "r": 2.14
       },
       {
         "y": 2022,
         "m": 2,
-        "r": -0.41
+        "r": -0.53
       },
       {
         "y": 2022,
         "m": 3,
-        "r": 4.49
+        "r": 4.56
       },
       {
         "y": 2022,
         "m": 4,
-        "r": 4.5
+        "r": 5.45
       },
       {
         "y": 2022,
         "m": 5,
-        "r": -7.5
+        "r": -7.53
       },
       {
         "y": 2022,
         "m": 6,
-        "r": -2.34
+        "r": -3.66
       },
       {
         "y": 2022,
         "m": 7,
-        "r": 7.75
+        "r": 7.27
       },
       {
         "y": 2022,
         "m": 8,
-        "r": 6.95
+        "r": 8.49
       },
       {
         "y": 2022,
         "m": 9,
-        "r": -3.43
+        "r": -3.98
       },
       {
         "y": 2022,
         "m": 10,
-        "r": 3.7
+        "r": 3.02
       },
       {
         "y": 2022,
         "m": 11,
-        "r": 2.33
+        "r": 1.05
       },
       {
         "y": 2022,
         "m": 12,
-        "r": -1.34
+        "r": -1.64
       },
       {
         "y": 2023,
         "m": 1,
-        "r": -5.69
+        "r": -3.98
       },
       {
         "y": 2023,
         "m": 2,
-        "r": -5.99
+        "r": -4.85
       },
       {
         "y": 2023,
         "m": 3,
-        "r": 1.64
+        "r": 2.44
       },
       {
         "y": 2023,
         "m": 4,
-        "r": 3.47
+        "r": 4.06
       },
       {
         "y": 2023,
         "m": 5,
-        "r": 3.09
+        "r": 2.67
       },
       {
         "y": 2023,
         "m": 6,
-        "r": 4.11
+        "r": 3.37
       },
       {
         "y": 2023,
         "m": 7,
-        "r": 3.08
+        "r": 2.79
       },
       {
         "y": 2023,
         "m": 8,
-        "r": -2.42
+        "r": -2.62
       },
       {
         "y": 2023,
         "m": 9,
-        "r": 1.74
+        "r": 1.26
       },
       {
         "y": 2023,
         "m": 10,
-        "r": -1.48
+        "r": -0.76
       },
       {
         "y": 2023,
         "m": 11,
-        "r": 9.57
+        "r": 8.12
       },
       {
         "y": 2023,
         "m": 12,
-        "r": 8.87
+        "r": 8.67
       },
       {
         "y": 2024,
         "m": 1,
-        "r": 5.17
+        "r": 5.11
       },
       {
         "y": 2024,
         "m": 2,
-        "r": 6.37
+        "r": 6.87
       },
       {
         "y": 2024,
         "m": 3,
-        "r": 1.98
+        "r": 1.09
       },
       {
         "y": 2024,
         "m": 4,
-        "r": 4.92
+        "r": 5.93
       },
       {
         "y": 2024,
         "m": 5,
-        "r": 4.31
+        "r": 4.09
       },
       {
         "y": 2024,
         "m": 6,
-        "r": 3.26
+        "r": 2.81
       },
       {
         "y": 2024,
         "m": 7,
-        "r": 2.28
-      },
-      {
-        "y": 2024,
-        "m": 8,
-        "r": 0.85
-      },
-      {
-        "y": 2024,
-        "m": 9,
-        "r": 1.01
-      },
-      {
-        "y": 2024,
-        "m": 10,
-        "r": -6.33
-      },
-      {
-        "y": 2024,
-        "m": 11,
-        "r": 1.2
-      },
-      {
-        "y": 2024,
-        "m": 12,
-        "r": 0.45
-      },
-      {
-        "y": 2025,
-        "m": 1,
-        "r": -3.79
-      },
-      {
-        "y": 2025,
-        "m": 2,
-        "r": -4.65
-      },
-      {
-        "y": 2025,
-        "m": 3,
-        "r": 5.4
-      },
-      {
-        "y": 2025,
-        "m": 4,
-        "r": -0.08
-      },
-      {
-        "y": 2025,
-        "m": 5,
-        "r": 1.38
-      },
-      {
-        "y": 2025,
-        "m": 6,
         "r": 2.53
       },
       {
+        "y": 2024,
+        "m": 8,
+        "r": -0.55
+      },
+      {
+        "y": 2024,
+        "m": 9,
+        "r": 4.12
+      },
+      {
+        "y": 2024,
+        "m": 10,
+        "r": -6.47
+      },
+      {
+        "y": 2024,
+        "m": 11,
+        "r": -0.77
+      },
+      {
+        "y": 2024,
+        "m": 12,
+        "r": -0.2
+      },
+      {
+        "y": 2025,
+        "m": 1,
+        "r": -2.97
+      },
+      {
+        "y": 2025,
+        "m": 2,
+        "r": -5.06
+      },
+      {
+        "y": 2025,
+        "m": 3,
+        "r": 4.35
+      },
+      {
+        "y": 2025,
+        "m": 4,
+        "r": 0.19
+      },
+      {
+        "y": 2025,
+        "m": 5,
+        "r": 1.31
+      },
+      {
+        "y": 2025,
+        "m": 6,
+        "r": 3.52
+      },
+      {
         "y": 2025,
         "m": 7,
-        "r": -2.51
+        "r": -3.16
       },
       {
         "y": 2025,
         "m": 8,
-        "r": -0.15
+        "r": -0.23
       },
       {
         "y": 2025,
         "m": 9,
-        "r": 3.23
+        "r": 3.13
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 4.39
+        "r": 3.91
       },
       {
         "y": 2025,
         "m": 11,
-        "r": 0.79
+        "r": 0.04
       },
       {
         "y": 2025,
         "m": 12,
-        "r": 3.13
+        "r": 2.59
       },
       {
         "y": 2026,
         "m": 1,
-        "r": 1.91
+        "r": 2.65
       },
       {
         "y": 2026,
         "m": 2,
-        "r": 3.35
+        "r": 3.3
       },
       {
         "y": 2026,
         "m": 3,
-        "r": -10.89
+        "r": -11.78
       },
       {
         "y": 2026,
         "m": 4,
-        "r": 4.65
+        "r": 3.15
       },
       {
         "y": 2026,
         "m": 5,
-        "r": 0.49
+        "r": 2.07
       },
       {
         "y": 2026,
         "m": 6,
-        "r": -3.34
+        "r": -3.82
       },
       {
         "y": 2026,
         "m": 7,
-        "r": 0.15
+        "r": -0.05
       },
       {
         "y": 2026,
         "m": 8,
-        "r": 0.67
+        "r": 0.83
       },
       {
         "y": 2026,
         "m": 9,
-        "r": -5.59
+        "r": -3.96
       },
       {
         "y": 2026,
         "m": 10,
-        "r": -0.15
+        "r": -0.97
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 4.74
+        "r": 5.1
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 0.61
+        "r": -0.03
       }
     ],
     "drawdowns": [
       {
-        "depth": -17.33,
+        "depth": -17.37,
         "when": "1 Mar 2026, not yet recovered",
-        "days": "281 days so far"
+        "days": "288 days so far"
       },
       {
-        "depth": -13.72,
-        "when": "29 Sep 2024 to 7 Dec 2025",
-        "days": "434 days"
+        "depth": -16.21,
+        "when": "29 Sep 2024 to 18 Jan 2026",
+        "days": "476 days"
       },
       {
-        "depth": -13.43,
-        "when": "17 Apr 2022 to 21 Aug 2022",
-        "days": "126 days"
+        "depth": -13.16,
+        "when": "17 Apr 2022 to 28 Aug 2022",
+        "days": "133 days"
       },
       {
-        "depth": -12.99,
-        "when": "11 Dec 2022 to 16 Jul 2023",
+        "depth": -10.29,
+        "when": "13 Nov 2022 to 18 Jun 2023",
         "days": "217 days"
       },
       {
-        "depth": -6.33,
-        "when": "16 Jan 2022 to 3 Apr 2022",
-        "days": "77 days"
+        "depth": -5.65,
+        "when": "11 Sep 2022 to 6 Nov 2022",
+        "days": "56 days"
       }
     ],
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -8.7,
-        "median": 9.3,
-        "best": 59.9,
-        "positive": 82,
-        "windows": 212
+        "worst": -9.9,
+        "median": 7.4,
+        "best": 61.5,
+        "positive": 79,
+        "windows": 213
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 11.2,
-        "median": 18.0,
-        "best": 25.3,
+        "worst": 9.9,
+        "median": 17.0,
+        "best": 23.6,
         "positive": 100,
-        "windows": 108
+        "windows": 109
       }
     ],
     "holdingCount": 17,
@@ -9876,57 +9844,12 @@
         "tag": "Gold"
       },
       {
-        "sym": "BHARTIARTL",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "DLF",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "DRREDDY",
+        "sym": "MOTHERSON",
         "weight": 5.33,
         "tag": null
       },
       {
         "sym": "ETERNAL",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "HCLTECH",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "HDFCBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "ICICIBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "KOTAKBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "SBIN",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "TECHM",
         "weight": 5.33,
         "tag": null
       },
@@ -9941,12 +9864,57 @@
         "tag": null
       },
       {
+        "sym": "DLF",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "KOTAKBANK",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "TECHM",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "HCLTECH",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "DRREDDY",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "PNB",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "BHARTIARTL",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "ICICIBANK",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
         "sym": "WIPRO",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "BSE",
+        "sym": "SBIN",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "HDFCBANK",
         "weight": 5.33,
         "tag": null
       }
@@ -9968,7 +9936,7 @@
     "sectors": [
       {
         "name": "Financial Services",
-        "weight": 37.3
+        "weight": 32.0
       },
       {
         "name": "Information Technology",
@@ -9976,7 +9944,7 @@
       },
       {
         "name": "Automobile and Auto Components",
-        "weight": 5.3
+        "weight": 10.7
       },
       {
         "name": "Consumer Services",
@@ -9996,7 +9964,7 @@
       }
     ],
     "rebalances": {
-      "count": "131",
+      "count": "132",
       "latest": "7 Dec 2026",
       "next": "21 Dec 2026"
     },
@@ -10005,7 +9973,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.41,
+      "cagr": 10.4,
       "maxDd": -18.0,
       "growth": 165.0,
       "monthly": [
@@ -10312,7 +10280,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -10344,14 +10312,14 @@
     },
     "tested": true,
     "net": {
-      "cagr": 10.58,
-      "maxDd": -19.4,
-      "model": 166.0
+      "cagr": 11.06,
+      "maxDd": -18.8,
+      "model": 170.0
     },
     "trades": {
-      "count": 314,
-      "gained": 143,
-      "typical": -0.6,
+      "count": 213,
+      "gained": 96,
+      "typical": -1.3,
       "best": [
         {
           "symbol": "TRENT",
@@ -10361,11 +10329,11 @@
           "days": 266
         },
         {
-          "symbol": "ITC",
-          "bought": "2022-04-19",
-          "sold": "2023-08-22",
-          "change": 84.9,
-          "days": 490
+          "symbol": "BEL",
+          "bought": "2023-06-27",
+          "sold": "2024-09-17",
+          "change": 143.7,
+          "days": 448
         },
         {
           "symbol": "HAL",
@@ -10382,175 +10350,175 @@
     "kind": "Hybrid",
     "name": "Largecap Hybrid",
     "universe": "Nifty 100, 15 stocks plus a debt fund, every 2 weeks",
-    "cagr": 11.7,
-    "maxDd": -16.9,
+    "cagr": 11.08,
+    "maxDd": -19.9,
     "minimum": "₹2L",
     "slug": "largecap-hybrid",
-    "summary": "Largecap Hybrid is an AKNA Capital index that holds 15 stocks from the Nifty 100, ranked by momentum, with 20% in debt, rebalanced every 2 weeks. Model CAGR 11.7% (back tested, as of 7 Dec 2026), minimum about ₹2,00,000 (as of 7 Dec 2026), moderately high risk band.",
-    "backtest": "11.70% a year since inception on 22 Nov 2021, to 7 Dec 2026, against 10.41% for the Nifty 500 over the same window. Deepest fall −16.86%. Not a promise of future returns.",
+    "summary": "Largecap Hybrid is an AKNA Capital index that holds 15 stocks from the Nifty 100, ranked by momentum, with 20% in debt, rebalanced every 2 weeks. Model CAGR 11.1% (back tested, as of 14 Dec 2026), minimum about ₹2,00,000 (as of 14 Dec 2026), moderately high risk band.",
+    "backtest": "11.08% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −19.92%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "7 Dec 2026",
-      "model": 175.0,
+      "end": "14 Dec 2026",
+      "model": 170.0,
       "nifty": 162.0
     },
     "calendar": [
       {
         "year": "2021",
         "note": "from 22 Nov",
-        "ret": 1.1
+        "ret": 1.0
       },
       {
         "year": "2022",
         "note": "",
-        "ret": 14.5
+        "ret": 13.5
       },
       {
         "year": "2023",
         "note": "",
-        "ret": 19.3
+        "ret": 21.4
       },
       {
         "year": "2024",
         "note": "",
-        "ret": 26.4
+        "ret": 25.5
       },
       {
         "year": "2025",
         "note": "",
-        "ret": 4.1
+        "ret": 1.1
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": -3.9
+        "note": "to 14 Dec",
+        "ret": -3.7
       }
     ],
     "monthly": [
       {
         "y": 2021,
         "m": 12,
-        "r": 1.07
+        "r": 1.03
       },
       {
         "y": 2022,
         "m": 1,
-        "r": 0.81
+        "r": 2.24
       },
       {
         "y": 2022,
         "m": 2,
-        "r": -0.92
+        "r": -1.03
       },
       {
         "y": 2022,
         "m": 3,
-        "r": 4.37
+        "r": 4.5
       },
       {
         "y": 2022,
         "m": 4,
-        "r": 4.39
+        "r": 5.38
       },
       {
         "y": 2022,
         "m": 5,
-        "r": -7.27
+        "r": -7.33
       },
       {
         "y": 2022,
         "m": 6,
-        "r": -2.24
+        "r": -3.57
       },
       {
         "y": 2022,
         "m": 7,
-        "r": 7.73
+        "r": 7.26
       },
       {
         "y": 2022,
         "m": 8,
-        "r": 7.04
+        "r": 8.59
       },
       {
         "y": 2022,
         "m": 9,
-        "r": -3.24
+        "r": -3.76
       },
       {
         "y": 2022,
         "m": 10,
-        "r": 3.71
+        "r": 3.04
       },
       {
         "y": 2022,
         "m": 11,
-        "r": 1.95
+        "r": 0.68
       },
       {
         "y": 2022,
         "m": 12,
-        "r": -1.65
+        "r": -1.97
       },
       {
         "y": 2023,
         "m": 1,
-        "r": -6.02
+        "r": -4.37
       },
       {
         "y": 2023,
         "m": 2,
-        "r": -5.7
+        "r": -4.53
       },
       {
         "y": 2023,
         "m": 3,
-        "r": 0.89
+        "r": 1.58
       },
       {
         "y": 2023,
         "m": 4,
-        "r": 3.47
+        "r": 4.13
       },
       {
         "y": 2023,
         "m": 5,
-        "r": 3.17
+        "r": 2.8
       },
       {
         "y": 2023,
         "m": 6,
-        "r": 4.54
+        "r": 3.92
       },
       {
         "y": 2023,
         "m": 7,
-        "r": 2.86
+        "r": 2.56
       },
       {
         "y": 2023,
         "m": 8,
-        "r": -2.31
+        "r": -2.52
       },
       {
         "y": 2023,
         "m": 9,
-        "r": 2.01
+        "r": 1.57
       },
       {
         "y": 2023,
         "m": 10,
-        "r": -1.98
+        "r": -1.35
       },
       {
         "y": 2023,
         "m": 11,
-        "r": 9.4
+        "r": 8.02
       },
       {
         "y": 2023,
         "m": 12,
-        "r": 8.82
+        "r": 8.72
       },
       {
         "y": 2024,
@@ -10560,222 +10528,222 @@
       {
         "y": 2024,
         "m": 2,
-        "r": 6.53
+        "r": 7.1
       },
       {
         "y": 2024,
         "m": 3,
-        "r": 1.31
+        "r": 0.47
       },
       {
         "y": 2024,
         "m": 4,
-        "r": 4.21
+        "r": 5.32
       },
       {
         "y": 2024,
         "m": 5,
-        "r": 4.3
+        "r": 4.15
       },
       {
         "y": 2024,
         "m": 6,
-        "r": 3.43
+        "r": 3.02
       },
       {
         "y": 2024,
         "m": 7,
-        "r": 2.67
+        "r": 2.94
       },
       {
         "y": 2024,
         "m": 8,
-        "r": 0.59
+        "r": -0.82
       },
       {
         "y": 2024,
         "m": 9,
-        "r": 0.58
+        "r": 3.77
       },
       {
         "y": 2024,
         "m": 10,
-        "r": -6.78
+        "r": -7.07
       },
       {
         "y": 2024,
         "m": 11,
-        "r": 1.65
+        "r": -0.32
       },
       {
         "y": 2024,
         "m": 12,
-        "r": 0.54
+        "r": -0.13
       },
       {
         "y": 2025,
         "m": 1,
-        "r": -4.48
+        "r": -3.81
       },
       {
         "y": 2025,
         "m": 2,
-        "r": -4.88
+        "r": -5.52
       },
       {
         "y": 2025,
         "m": 3,
-        "r": 5.0
+        "r": 4.0
       },
       {
         "y": 2025,
         "m": 4,
-        "r": -0.68
+        "r": -0.62
       },
       {
         "y": 2025,
         "m": 5,
-        "r": 1.38
+        "r": 1.35
       },
       {
         "y": 2025,
         "m": 6,
-        "r": 2.51
+        "r": 3.64
       },
       {
         "y": 2025,
         "m": 7,
-        "r": -2.74
+        "r": -3.65
       },
       {
         "y": 2025,
         "m": 8,
-        "r": -0.5
+        "r": -0.76
       },
       {
         "y": 2025,
         "m": 9,
-        "r": 2.06
+        "r": 1.75
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 3.9
+        "r": 3.59
       },
       {
         "y": 2025,
         "m": 11,
-        "r": 0.37
+        "r": -0.42
       },
       {
         "y": 2025,
         "m": 12,
-        "r": 2.64
+        "r": 2.12
       },
       {
         "y": 2026,
         "m": 1,
-        "r": 0.12
+        "r": 0.55
       },
       {
         "y": 2026,
         "m": 2,
-        "r": 3.35
+        "r": 3.48
       },
       {
         "y": 2026,
         "m": 3,
-        "r": -10.13
+        "r": -11.38
       },
       {
         "y": 2026,
         "m": 4,
-        "r": 4.49
+        "r": 3.1
       },
       {
         "y": 2026,
         "m": 5,
-        "r": 0.11
+        "r": 1.63
       },
       {
         "y": 2026,
         "m": 6,
-        "r": -2.3
+        "r": -2.62
       },
       {
         "y": 2026,
         "m": 7,
-        "r": 0.1
+        "r": -0.15
       },
       {
         "y": 2026,
         "m": 8,
-        "r": -0.16
+        "r": -0.25
       },
       {
         "y": 2026,
         "m": 9,
-        "r": -5.11
+        "r": -3.51
       },
       {
         "y": 2026,
         "m": 10,
-        "r": 0.43
+        "r": -0.23
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 5.91
+        "r": 6.89
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 0.26
+        "r": -0.09
       }
     ],
     "drawdowns": [
       {
-        "depth": -16.06,
-        "when": "1 Mar 2026, not yet recovered",
-        "days": "281 days so far"
+        "depth": -19.92,
+        "when": "29 Sep 2024, not yet recovered",
+        "days": "806 days so far"
       },
       {
-        "depth": -14.51,
-        "when": "29 Sep 2024 to 1 Mar 2026",
-        "days": "518 days"
-      },
-      {
-        "depth": -13.73,
-        "when": "11 Dec 2022 to 30 Jul 2023",
-        "days": "231 days"
-      },
-      {
-        "depth": -13.02,
+        "depth": -12.78,
         "when": "17 Apr 2022 to 21 Aug 2022",
         "days": "126 days"
       },
       {
-        "depth": -6.74,
+        "depth": -11.45,
+        "when": "13 Nov 2022 to 2 Jul 2023",
+        "days": "231 days"
+      },
+      {
+        "depth": -5.74,
         "when": "16 Jan 2022 to 3 Apr 2022",
         "days": "77 days"
+      },
+      {
+        "depth": -5.69,
+        "when": "10 Mar 2024 to 7 Apr 2024",
+        "days": "28 days"
       }
     ],
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -9.6,
-        "median": 5.5,
-        "best": 58.1,
-        "positive": 76,
-        "windows": 212
+        "worst": -12.7,
+        "median": 5.4,
+        "best": 59.4,
+        "positive": 69,
+        "windows": 213
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 9.1,
-        "median": 15.9,
-        "best": 21.7,
+        "worst": 7.8,
+        "median": 14.5,
+        "best": 22.1,
         "positive": 100,
-        "windows": 108
+        "windows": 109
       }
     ],
     "holdingCount": 16,
@@ -10786,57 +10754,12 @@
         "tag": "Debt"
       },
       {
-        "sym": "BHARTIARTL",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "DLF",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "DRREDDY",
+        "sym": "MOTHERSON",
         "weight": 5.33,
         "tag": null
       },
       {
         "sym": "ETERNAL",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "HCLTECH",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "HDFCBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "ICICIBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "KOTAKBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "SBIN",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "TECHM",
         "weight": 5.33,
         "tag": null
       },
@@ -10851,12 +10774,57 @@
         "tag": null
       },
       {
+        "sym": "DLF",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "KOTAKBANK",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "TECHM",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "HCLTECH",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "DRREDDY",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "PNB",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "BHARTIARTL",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "ICICIBANK",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
         "sym": "WIPRO",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "BSE",
+        "sym": "SBIN",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "HDFCBANK",
         "weight": 5.33,
         "tag": null
       }
@@ -10874,7 +10842,7 @@
     "sectors": [
       {
         "name": "Financial Services",
-        "weight": 37.3
+        "weight": 32.0
       },
       {
         "name": "Information Technology",
@@ -10882,7 +10850,7 @@
       },
       {
         "name": "Automobile and Auto Components",
-        "weight": 5.3
+        "weight": 10.7
       },
       {
         "name": "Consumer Services",
@@ -10902,7 +10870,7 @@
       }
     ],
     "rebalances": {
-      "count": "131",
+      "count": "132",
       "latest": "7 Dec 2026",
       "next": "21 Dec 2026"
     },
@@ -10911,7 +10879,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.41,
+      "cagr": 10.4,
       "maxDd": -18.0,
       "growth": 165.0,
       "monthly": [
@@ -11218,7 +11186,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -11250,14 +11218,14 @@
     },
     "tested": true,
     "net": {
-      "cagr": 9.04,
-      "maxDd": -18.9,
-      "model": 155.0
+      "cagr": 9.49,
+      "maxDd": -22.1,
+      "model": 158.0
     },
     "trades": {
-      "count": 314,
-      "gained": 143,
-      "typical": -0.6,
+      "count": 213,
+      "gained": 96,
+      "typical": -1.3,
       "best": [
         {
           "symbol": "TRENT",
@@ -11267,11 +11235,11 @@
           "days": 266
         },
         {
-          "symbol": "ITC",
-          "bought": "2022-04-19",
-          "sold": "2023-08-22",
-          "change": 84.9,
-          "days": 490
+          "symbol": "BEL",
+          "bought": "2023-06-27",
+          "sold": "2024-09-17",
+          "change": 143.7,
+          "days": 448
         },
         {
           "symbol": "HAL",
@@ -11288,16 +11256,16 @@
     "kind": "Multi asset",
     "name": "Allcap Multi Asset",
     "universe": "Nifty Total Market, 15 stocks plus a debt fund and a gold fund, every 8 weeks",
-    "cagr": 17.02,
-    "maxDd": -15.9,
+    "cagr": 15.38,
+    "maxDd": -17.6,
     "minimum": "₹3L",
     "slug": "allcap-multi-asset",
-    "summary": "Allcap Multi Asset is an AKNA Capital index that holds 15 stocks from the Nifty Total Market, ranked by momentum, with 10% in debt and 10% in gold, rebalanced every 8 weeks. Model CAGR 17.0% (back tested, as of 7 Dec 2026), minimum about ₹3,00,000 (as of 7 Dec 2026), moderately high risk band.",
-    "backtest": "17.02% a year since inception on 18 Nov 2024, to 7 Dec 2026, against 3.22% for the Nifty 500 over the same window. Deepest fall −15.86%. Not a promise of future returns.",
+    "summary": "Allcap Multi Asset is an AKNA Capital index that holds 15 stocks from the Nifty Total Market, ranked by momentum, with 10% in debt and 10% in gold, rebalanced every 8 weeks. Model CAGR 15.4% (back tested, as of 14 Dec 2026), minimum about ₹3,00,000 (as of 14 Dec 2026), moderately high risk band.",
+    "backtest": "15.38% a year since inception on 18 Nov 2024, to 14 Dec 2026, against 3.20% for the Nifty 500 over the same window. Deepest fall −17.59%. Not a promise of future returns.",
     "growth": {
       "start": "18 Nov 2024",
-      "end": "7 Dec 2026",
-      "model": 138.0,
+      "end": "14 Dec 2026",
+      "model": 134.0,
       "nifty": 111.0
     },
     "calendar": [
@@ -11309,12 +11277,12 @@
       {
         "year": "2025",
         "note": "",
-        "ret": 2.4
+        "ret": -2.5
       },
       {
         "year": "2026",
-        "note": "to 7 Dec",
-        "ret": 36.1
+        "note": "to 14 Dec",
+        "ret": 39.3
       }
     ],
     "monthly": [
@@ -11331,154 +11299,154 @@
       {
         "y": 2025,
         "m": 2,
-        "r": -8.53
+        "r": -10.7
       },
       {
         "y": 2025,
         "m": 3,
-        "r": 7.6
+        "r": 10.52
       },
       {
         "y": 2025,
         "m": 4,
-        "r": 0.5
+        "r": -0.42
       },
       {
         "y": 2025,
         "m": 5,
-        "r": 5.69
+        "r": 6.3
       },
       {
         "y": 2025,
         "m": 6,
-        "r": 0.47
+        "r": -0.48
       },
       {
         "y": 2025,
         "m": 7,
-        "r": -5.97
+        "r": -2.47
       },
       {
         "y": 2025,
         "m": 8,
-        "r": -1.57
+        "r": -3.76
       },
       {
         "y": 2025,
         "m": 9,
-        "r": 5.2
+        "r": 5.06
       },
       {
         "y": 2025,
         "m": 10,
-        "r": 8.39
+        "r": 5.73
       },
       {
         "y": 2025,
         "m": 11,
-        "r": -6.01
+        "r": -2.06
       },
       {
         "y": 2025,
         "m": 12,
-        "r": 3.28
+        "r": -3.49
       },
       {
         "y": 2026,
         "m": 1,
-        "r": 3.61
+        "r": 1.43
       },
       {
         "y": 2026,
         "m": 2,
-        "r": 2.26
+        "r": 2.82
       },
       {
         "y": 2026,
         "m": 3,
-        "r": -11.57
+        "r": -8.03
       },
       {
         "y": 2026,
         "m": 4,
-        "r": 11.6
+        "r": 20.66
       },
       {
         "y": 2026,
         "m": 5,
-        "r": 3.12
+        "r": 6.56
       },
       {
         "y": 2026,
         "m": 6,
-        "r": 8.14
+        "r": 5.91
       },
       {
         "y": 2026,
         "m": 7,
-        "r": 3.78
+        "r": -2.39
       },
       {
         "y": 2026,
         "m": 8,
-        "r": 12.5
+        "r": 10.72
       },
       {
         "y": 2026,
         "m": 9,
-        "r": 2.45
+        "r": 2.3
       },
       {
         "y": 2026,
         "m": 10,
-        "r": -6.62
+        "r": -7.59
       },
       {
         "y": 2026,
         "m": 11,
-        "r": 1.94
+        "r": 1.27
       },
       {
         "y": 2026,
         "m": 12,
-        "r": 2.53
+        "r": 3.05
       }
     ],
     "drawdowns": [
       {
-        "depth": -15.86,
+        "depth": -17.2,
         "when": "5 Jan 2025 to 12 Oct 2025",
         "days": "280 days"
       },
       {
-        "depth": -10.29,
+        "depth": -11.22,
         "when": "11 Oct 2026, not yet recovered",
-        "days": "57 days so far"
+        "days": "64 days so far"
       },
       {
-        "depth": -10.16,
-        "when": "1 Mar 2026 to 19 Apr 2026",
-        "days": "49 days"
+        "depth": -10.58,
+        "when": "16 Nov 2025 to 12 Apr 2026",
+        "days": "147 days"
       },
       {
-        "depth": -8.36,
-        "when": "2 Nov 2025 to 1 Feb 2026",
-        "days": "91 days"
+        "depth": -3.97,
+        "when": "12 Jul 2026 to 16 Aug 2026",
+        "days": "35 days"
       },
       {
-        "depth": -3.72,
-        "when": "19 Apr 2026 to 7 Jun 2026",
-        "days": "49 days"
+        "depth": -2.42,
+        "when": "13 Sep 2026 to 11 Oct 2026",
+        "days": "28 days"
       }
     ],
     "rolling": [
       {
         "label": "Any 1 year, return",
-        "worst": -4.3,
-        "median": 17.9,
-        "best": 50.3,
-        "positive": 91,
-        "windows": 56
+        "worst": -4.9,
+        "median": 23.8,
+        "best": 49.2,
+        "positive": 86,
+        "windows": 57
       }
     ],
     "holdingCount": 17,
@@ -11494,32 +11462,17 @@
         "tag": "Gold"
       },
       {
+        "sym": "ANANDRATHI",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
         "sym": "CUPID",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "IGIL",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "LAURUSLABS",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "PVRINOX",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "SHREEJISPG",
+        "sym": "KALYANKJIL",
         "weight": 5.33,
         "tag": null
       },
@@ -11529,12 +11482,37 @@
         "tag": null
       },
       {
-        "sym": "THELEELA",
+        "sym": "SHILPAMED",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "WELCORP",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "LAURUSLABS",
         "weight": 5.33,
         "tag": null
       },
       {
         "sym": "ATHERENERG",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "IGIL",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "THELEELA",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "PVRINOX",
         "weight": 5.33,
         "tag": null
       },
@@ -11557,16 +11535,6 @@
         "sym": "KOTAKBANK",
         "weight": 5.33,
         "tag": null
-      },
-      {
-        "sym": "ICICIBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "LTTS",
-        "weight": 5.33,
-        "tag": null
       }
     ],
     "sleeves": [
@@ -11585,15 +11553,15 @@
     ],
     "sectors": [
       {
-        "name": "Financial Services",
+        "name": "Capital Goods",
         "weight": 16.0
       },
       {
-        "name": "Capital Goods",
+        "name": "Financial Services",
         "weight": 10.7
       },
       {
-        "name": "Services",
+        "name": "Healthcare",
         "weight": 10.7
       },
       {
@@ -11605,6 +11573,10 @@
         "weight": 5.3
       },
       {
+        "name": "Consumer Durables",
+        "weight": 5.3
+      },
+      {
         "name": "Consumer Services",
         "weight": 5.3
       },
@@ -11613,20 +11585,16 @@
         "weight": 5.3
       },
       {
-        "name": "Healthcare",
-        "weight": 5.3
-      },
-      {
-        "name": "Information Technology",
-        "weight": 5.3
-      },
-      {
         "name": "Media Entertainment & Publication",
+        "weight": 5.3
+      },
+      {
+        "name": "Services",
         "weight": 5.3
       }
     ],
     "rebalances": {
-      "count": "13",
+      "count": "14",
       "latest": "7 Dec 2026",
       "next": "1 Feb 2027"
     },
@@ -11635,7 +11603,7 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 3.22,
+      "cagr": 3.2,
       "maxDd": -14.2,
       "growth": 107.0,
       "monthly": [
@@ -11762,7 +11730,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.63
+          "r": -0.68
         }
       ],
       "calendar": [
@@ -11782,14 +11750,14 @@
     },
     "tested": true,
     "net": {
-      "cagr": 14.26,
-      "maxDd": -16.1,
-      "model": 131.0
+      "cagr": 14.19,
+      "maxDd": -17.7,
+      "model": 132.0
     },
     "trades": {
-      "count": 131,
-      "gained": 61,
-      "typical": -1.8,
+      "count": 57,
+      "gained": 17,
+      "typical": -7.1,
       "best": [
         {
           "symbol": "MTARTECH",
@@ -11799,18 +11767,18 @@
           "days": 168
         },
         {
-          "symbol": "HINDCOPPER",
-          "bought": "2025-11-11",
-          "sold": "2026-04-28",
-          "change": 54.9,
-          "days": 168
+          "symbol": "BSE",
+          "bought": "2025-02-04",
+          "sold": "2026-08-18",
+          "change": 79.4,
+          "days": 560
         },
         {
-          "symbol": "KIRLOSENG",
-          "bought": "2026-04-28",
+          "symbol": "THANGAMAYL",
+          "bought": "2026-01-06",
           "sold": "2026-06-23",
-          "change": 45.2,
-          "days": 56
+          "change": 54.2,
+          "days": 168
         }
       ]
     }
