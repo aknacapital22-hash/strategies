@@ -68,7 +68,7 @@ export default function Home() {
 
         <MoneyCalculator baskets={testedCards} first={best.slug} />
       </section>
-      <p className="wrap pb-2 text-right text-[11px] text-pmuted">The faint lines show {tested.length} baskets on old prices, before charges.</p>
+      <p className="wrap pb-2 text-right text-xs text-pmuted">The faint lines show {tested.length} baskets on old prices. Figures don&apos;t include fee.</p>
       </div>
 
       <section className="wrap grid items-start gap-6 py-8 md:py-10 lg:grid-cols-2">

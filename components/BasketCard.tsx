@@ -18,7 +18,8 @@ export default function BasketCard({ s, extra, level = "h3" }: { s: CardData; ex
       {s.tested ? (
         <>
           <div className="mt-4 rounded-xl bg-[var(--gain-ink)]/10 p-4">
-            <p className="text-xs text-pmuted">₹1 lakh would have become, <b>before charges</b></p>
+            <p className="text-xs text-pmuted">₹1 lakh would have become</p>
+            <p className="text-xs text-pmuted">Figures don&apos;t include fee</p>
             <p className="num up mt-1 text-3xl font-extrabold">{lakh(s.value)}</p>
             <p className="text-xs text-pmuted">in {duration(s.start, s.end)}</p>
             <p className="num mt-2 border-t border-pline pt-2 text-xs text-pmuted">{s.bmName} gave: {lakh(s.bmValue)}</p>

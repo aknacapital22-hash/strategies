@@ -35,14 +35,15 @@ export default function MoneyCalculator({ baskets, first }: { baskets: CardData[
       </label>
 
       <div className="mt-4 rounded-2xl bg-[var(--gain-ink)]/10 p-4" aria-live="polite">
-        <p className="text-sm text-pmuted">{label(amount)} would have become, <b>before charges</b></p>
+        <p className="text-sm text-pmuted">{label(amount)} would have become</p>
+        <p className="text-xs text-pmuted">Figures don&apos;t include fee</p>
         <p className="num up mt-1 text-5xl font-extrabold" data-result>{lakh(result)}</p>
         <p className="mt-1 text-sm text-pmuted">in {duration(s.start, s.end)} ({s.start} to {s.end})</p>
         <div className="mt-3 text-[var(--gain-ink)]" aria-hidden><SparkSvg line={s.spark} /></div>
       </div>
 
       <ul className="mt-4 space-y-3">
-        {([[`${s.name}, before charges`, result, "bg-aink"], [`Market (${s.bmName})`, index, "bg-[var(--page-muted)] opacity-60"]] as const).map(([name, v, tone]) => (
+        {([[s.name, result, "bg-aink"], [`Market (${s.bmName})`, index, "bg-[var(--page-muted)] opacity-60"]] as const).map(([name, v, tone]) => (
           <li key={name} className="text-sm">
             <div className="flex justify-between gap-3"><span>{name}</span><b className="num">{lakh(v)}</b></div>
             <div className="mt-1.5 h-2.5 rounded-full bg-page3" aria-hidden><div className={`h-2.5 rounded-full transition-all duration-500 ${tone}`} style={{ width: `${(v / top) * 100}%` }} /></div>
@@ -53,7 +54,7 @@ export default function MoneyCalculator({ baskets, first }: { baskets: CardData[
       <Link href={`/strategies/${s.slug}#holdings`} className="btn btn-primary mt-5 w-full !py-3.5 !text-base">See what&apos;s inside {s.name} →</Link>
       <p className="mt-3 text-xs leading-relaxed text-pmuted">
         {s.slug === best.slug ? `This is the top result of the ${baskets.length} baskets we sell. Others did less. We stopped selling some weaker ones. ` : ""}
-        Before charges means no costs or tax are taken out, so you would keep less. {PAST_NOTE} <Link href={`/strategies/${s.slug}#risk`} className="font-medium text-aink hover:underline">See the risks</Link>
+        Figures don&apos;t include fee, trading costs or tax, so you would keep less. {PAST_NOTE} <Link href={`/strategies/${s.slug}#risk`} className="font-medium text-aink hover:underline">See the risks</Link>
       </p>
     </div>
   );

@@ -24,7 +24,7 @@ export default function FeeCalculator() {
               key={x.id} type="button" aria-pressed={plan === x.id} onClick={() => setPlan(x.id)}
               className={`rounded-xl border px-4 py-3 text-left transition ${plan === x.id ? "border-[var(--accent-ink)] bg-aink/5" : "border-pline"}`}
             >
-              <span className="block text-sm font-semibold">{x.name}{x.id === "year" && <span className="up ml-1 text-[11px]">Best</span>}</span>
+              <span className="block text-sm font-semibold">{x.name}{x.id === "year" && <span className="up ml-1 text-xs">Best</span>}</span>
               <span className="num mt-1 block text-lg font-bold">{inr(x.price)}<span className="text-xs font-medium text-pmuted"> / {x.per}</span></span>
             </button>
           ))}

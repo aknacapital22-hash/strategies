@@ -25,7 +25,7 @@ export function YearBars({ rows, name, bmName }: { rows: { label: string; a: num
             <div role="img" aria-label={`${r.label}: ${name} ${pct(r.a, 1)}, ${bmName} ${pct(r.b, 1)}`}>
               <div className="relative h-3.5">{bar(r.a, r.a < 0 ? "bg-[var(--loss-ink)]" : "bg-aink")}<span className="absolute top-0 h-full w-px bg-[var(--page-line)]" style={{ left: `${zero}%` }} /></div>
               <div className="relative mt-1 h-2">{bar(r.b, "bg-[var(--page-muted)] opacity-50")}</div>
-              <p className="num mt-1 flex justify-between text-[11px] text-pmuted">
+              <p className="num mt-1 flex justify-between text-xs text-pmuted">
                 <span className={r.a < 0 ? "down font-semibold" : "up font-semibold"}>{r.a < 0 ? "▼" : "▲"} {pct(r.a, 1)}</span>
                 <span>{pct(r.b, 1)}</span>
               </p>

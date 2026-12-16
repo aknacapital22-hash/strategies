@@ -63,7 +63,7 @@ function RiskStep({ risk, on, count, onClick }: { risk: string; on: boolean; cou
     >
       <span className="flex items-center justify-between gap-2">
         {any ? <span aria-hidden className="h-4 text-xs font-semibold leading-4 text-pmuted">All levels</span> : <RiskBars level={levelOf(risk)} color={color} />}
-        <span aria-hidden className="grid h-4 w-4 place-items-center rounded-full bg-ptext text-[10px] font-bold text-page opacity-0 transition-opacity group-aria-pressed:opacity-100">✓</span>
+        <span aria-hidden className="grid h-4 w-4 place-items-center rounded-full bg-ptext text-xs font-bold text-page opacity-0 transition-opacity group-aria-pressed:opacity-100">✓</span>
       </span>
       <span className="flex items-baseline justify-between gap-2">
         <span className="text-sm font-semibold leading-tight">{risk}</span>
@@ -74,7 +74,7 @@ function RiskStep({ risk, on, count, onClick }: { risk: string; on: boolean; cou
   );
 }
 
-const groupLabel = "mb-2 block text-[11px] font-bold uppercase tracking-[.16em] text-pmuted";
+const groupLabel = "mb-2 block text-xs font-bold uppercase tracking-[.16em] text-pmuted";
 const track = "flex flex-wrap gap-1 rounded-2xl bg-page3 p-1";
 
 export default function CardExplorer({ list }: { list: Card[] }) {
@@ -134,7 +134,7 @@ export default function CardExplorer({ list }: { list: Card[] }) {
             />
           </div>
           <div role="group" aria-label="Sort" className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-            <span aria-hidden className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[.16em] text-pmuted">Sort by</span>
+            <span aria-hidden className="whitespace-nowrap text-xs font-bold uppercase tracking-[.16em] text-pmuted">Sort by</span>
             <div className={`${track} grid grid-cols-2 sm:flex sm:flex-1`}>
               {(Object.keys(sorts) as (keyof typeof sorts)[]).map((k) => <Segment key={k} on={sort === k} onClick={() => setSort(k)}>{sorts[k].label}</Segment>)}
             </div>
@@ -144,7 +144,7 @@ export default function CardExplorer({ list }: { list: Card[] }) {
 
       <div className="mt-5 flex min-h-8 flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p className="text-sm text-pmuted" aria-live="polite">
-          <strong className="num text-ptext">{shown.length}</strong> of {list.length} baskets{(sort === "sharpe" || minSharpe > 0) && " · Sharpe uses model monthly returns before charges and a 6.5% risk-free rate"}{sort === "dd" && " · Smallest fall first"}
+          <strong className="num text-ptext">{shown.length}</strong> of {list.length} baskets{(sort === "sharpe" || minSharpe > 0) && " · Sharpe uses model monthly returns and a 6.5% risk-free rate"}{sort === "dd" && " · Smallest fall first"}
         </p>
         {filtered && <button type="button" className="chip" onClick={reset}><span aria-hidden>✕</span> Reset filters</button>}
       </div>
@@ -155,8 +155,8 @@ export default function CardExplorer({ list }: { list: Card[] }) {
             key={s.slug} s={s} level="h2"
             extra={
               <div className="num mt-3 grid grid-cols-2 gap-2 border-t border-pline pt-3 text-sm" data-measures>
-                <div><span className="block text-xs text-pmuted">Max drawdown, before charges</span>{s.tested ? <b className="down">▼ {Math.abs(s.maxDd).toFixed(1)}%</b> : <b className="text-pmuted">Not shown yet</b>}</div>
-                <div><span className="block text-xs text-pmuted">Sharpe ratio, before charges</span>{s.tested ? <b>{s.sharpe.toFixed(2)}</b> : <b className="text-pmuted">Not shown yet</b>}</div>
+                <div><span className="block text-xs text-pmuted">Max drawdown</span>{s.tested ? <b className="down">▼ {Math.abs(s.maxDd).toFixed(1)}%</b> : <b className="text-pmuted">Not shown yet</b>}</div>
+                <div><span className="block text-xs text-pmuted">Sharpe ratio</span>{s.tested ? <b>{s.sharpe.toFixed(2)}</b> : <b className="text-pmuted">Not shown yet</b>}</div>
               </div>
             }
           />

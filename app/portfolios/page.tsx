@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { strategies } from "@/lib/strategies";
+import { isOnSale } from "@/lib/offer";
 import { getViewer } from "@/lib/auth/basket";
 import { basketState, payHref } from "@/lib/subscription";
 import { dateIN } from "@/lib/pricing";
@@ -27,7 +28,7 @@ async function Baskets() {
     );
   }
 
-  const mine = strategies.filter((s) => user.subs.includes(s.slug)).sort((a, b) => b.cagr - a.cagr);
+  const mine = strategies.filter((s) => isOnSale(s.slug) && user.subs.includes(s.slug)).sort((a, b) => b.cagr - a.cagr);
   // A request still waiting is not a subscription yet, so it is not listed: just a way to follow it up.
   const waiting = pending.filter((r) => !user.subs.includes(r.slug));
   const nameOf = (slug: string) => strategies.find((s) => s.slug === slug)?.name ?? slug;
@@ -79,15 +80,15 @@ async function Baskets() {
 
                   <dl className="num mt-4 grid grid-cols-3 gap-2 border-t border-pline pt-4 text-sm">
                     {s.net ? (
-                      <div><dt className="text-[11px] text-pmuted">₹1 lakh became, before charges*</dt><dd className="up font-bold">{lakh(s.growth!.model)}</dd><dd className="text-[11px] text-pmuted">in {duration(s.growth!.start, s.growth!.end)}</dd></div>
+                      <div><dt className="text-xs text-pmuted">₹1 lakh became*</dt><dd className="up font-bold">{lakh(s.growth!.model)}</dd><dd className="text-xs text-pmuted">in {duration(s.growth!.start, s.growth!.end)}</dd></div>
                     ) : (
-                      <div><dt className="text-[11px] text-pmuted">Past results</dt><dd className="font-bold">Not shown yet</dd></div>
+                      <div><dt className="text-xs text-pmuted">Past results</dt><dd className="font-bold">Not shown yet</dd></div>
                     )}
-                    <div><dt className="text-[11px] text-pmuted">Risk</dt><dd className="font-bold">{riskWord(s.risk)}</dd></div>
-                    <div><dt className="text-[11px] text-pmuted">Start with</dt><dd className="font-bold">{s.minimum}</dd></div>
+                    <div><dt className="text-xs text-pmuted">Risk</dt><dd className="font-bold">{riskWord(s.risk)}</dd></div>
+                    <div><dt className="text-xs text-pmuted">Start with</dt><dd className="font-bold">{s.minimum}</dd></div>
                   </dl>
 
-                  <p className="mt-2 text-[11px] text-pmuted">* From old prices. This is not your own result.</p>
+                  <p className="mt-2 text-xs text-pmuted">* From old prices. This is not your own result.</p>
                   {next && <p className="num mt-3 text-xs text-pmuted" data-next>Next list update {dateIN(next)}</p>}
                   <p className="num mt-1 text-xs text-pmuted">
                     Active until {dateIN(state.until)}

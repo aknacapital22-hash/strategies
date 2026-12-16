@@ -23,7 +23,7 @@ export default function Race({ list }: { list: Strategy[] }) {
   return (
     <div className="card p-5 md:p-7" data-race>
       <h2 id="race" className="h2">Same ₹1 lakh. Same {time}. 🏁</h2>
-      <p className="mt-2 text-sm font-semibold">Results before charges, next to {marketName}</p>
+      <p className="mt-2 text-sm font-semibold">Results next to {marketName}</p>
       <ol className="mt-5 space-y-3">
         {rows.map((r) => {
           const bar = (
@@ -41,7 +41,7 @@ export default function Race({ list }: { list: Strategy[] }) {
         })}
       </ol>
       <p className="mt-4 text-xs leading-relaxed text-pmuted">
-        {from} to {end}. The basket bars are before charges, so you would keep less. This shows every basket with past results for this whole time{rest > 0 ? `; ${rest} others have a shorter test` : ""}. {marketName} is a broad list of companies and is not the closest match for every basket. {SELECTION_NOTE} {PAST_NOTE}
+        {from} to {end}. Figures don&apos;t include fee, so you would keep less. This shows every basket with past results for this whole time{rest > 0 ? `; ${rest} others have a shorter test` : ""}. {marketName} is a broad list of companies and is not the closest match for every basket. {SELECTION_NOTE} {PAST_NOTE}
       </p>
     </div>
   );

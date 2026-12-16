@@ -12,7 +12,7 @@ import { BASKET_PLANS, NOTIFY_LINE, SAVING_ON_MONTHLY, TWELVE_MONTHS, dateIN, in
 export const metadata = { title: "Subscribe to a basket", robots: { index: false, follow: true } };
 
 export function generateStaticParams() {
-  return strategies.map((s) => ({ slug: s.slug }));
+  return strategies.filter((s) => isOnSale(s.slug)).map((s) => ({ slug: s.slug }));
 }
 
 const includes = [
@@ -27,12 +27,11 @@ async function Inner({ params, searchParams }: { params: Promise<{ slug: string 
   const { plan: asked, change } = await searchParams;
   const wanted = isBasketPlan(asked) ? asked : "year";
   const s = strategies.find((x) => x.slug === slug);
-  if (!s) notFound();
+  if (!s || !isOnSale(slug)) notFound();
   const here = `/subscribe/${slug}`;
   const { user, state } = await getBasket(slug);
   // One short path: sign up (or log in) comes back here, then a single click subscribes.
   if (!user) redirect(`/signup?next=${encodeURIComponent(here)}`);
-  if (!isOnSale(slug) && (state.kind === "none" || state.kind === "expired")) redirect(`/strategies/${slug}`);
   const activeUntil = state.kind === "active" ? state.until : null; // renewing adds time on top
   const request = state.kind === "pending" || state.kind === "active" ? state.request : undefined;
 
@@ -75,12 +74,12 @@ async function Inner({ params, searchParams }: { params: Promise<{ slug: string 
 
         <dl className="num mt-6 grid grid-cols-3 gap-3 rounded-xl border border-pline bg-page p-4 text-sm">
           {s.net ? (
-            <div><dt className="text-[11px] text-pmuted">₹1 lakh would have become, before charges*</dt><dd className="up font-bold">{lakh(s.growth!.model)}</dd><dd className="text-[11px] text-pmuted">in {duration(s.growth!.start, s.growth!.end)}</dd></div>
+            <div><dt className="text-xs text-pmuted">₹1 lakh would have become*</dt><dd className="up font-bold">{lakh(s.growth!.model)}</dd><dd className="text-xs text-pmuted">in {duration(s.growth!.start, s.growth!.end)}</dd></div>
           ) : (
-            <div><dt className="text-[11px] text-pmuted">Past results</dt><dd className="font-bold">Not shown yet</dd></div>
+            <div><dt className="text-xs text-pmuted">Past results</dt><dd className="font-bold">Not shown yet</dd></div>
           )}
-          <div><dt className="text-[11px] text-pmuted">Risk</dt><dd className="font-bold">{riskWord(s.risk)}</dd></div>
-          <div><dt className="text-[11px] text-pmuted">Start with just</dt><dd className="font-bold">{s.minimum}</dd></div>
+          <div><dt className="text-xs text-pmuted">Risk</dt><dd className="font-bold">{riskWord(s.risk)}</dd></div>
+          <div><dt className="text-xs text-pmuted">Start with just</dt><dd className="font-bold">{s.minimum}</dd></div>
         </dl>
 
         <p className="mt-2 text-xs text-pmuted">{s.net ? `* ${PAST_NOTE}` : NOT_SHOWN} <Link href={`/strategies/${slug}#risk`} className="font-medium text-aink hover:underline">See the risks</Link></p>
@@ -103,7 +102,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ slug: string 
                   <input type="radio" name="plan" value={p.id} defaultChecked={p.id === wanted} className="sr-only" />
                   <span className="flex items-center justify-between gap-2 text-sm font-semibold">
                     {p.name}
-                    {p.id === "year" && <span className="rounded-full bg-[var(--gain-ink)]/12 px-2 py-0.5 text-[11px] up">Best value</span>}
+                    {p.id === "year" && <span className="rounded-full bg-[var(--gain-ink)]/12 px-2 py-0.5 text-xs up">Best value</span>}
                   </span>
                   <span className="num mt-2 text-2xl font-extrabold">{inr(p.price)}<span className="text-sm font-medium text-pmuted"> / {p.per}</span></span>
                   <span className="num mt-1 text-xs text-pmuted">about {perDay(p.id)} a day · {p.days} days of access</span>

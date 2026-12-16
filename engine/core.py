@@ -68,10 +68,25 @@ def eligible(raw, date, symbols, max_price):
     return list(px.index)
 
 
-def pick(scorer, raw, date, symbols, max_price, n, incumbents=(), buffer=0):
-    """Top n by score. With buffer > 0 an incumbent stays while its rank is within n + buffer."""
+def pick(scorer, raw, date, symbols, max_price, n, incumbents=(), buffer=0, cap=None):
+    """Top n by score. With buffer > 0 an incumbent stays while its rank is within n + buffer.
+    With cap set, at most `cap` held stocks are replaced in one update, the worst ranked first. A held stock that can
+    no longer be bought (left the list, too dear, no score) is always replaced and does not count towards the cap."""
     names = eligible(raw, date, symbols, max_price)
     sc = scorer.at(date)[names].dropna().sort_values(ascending=False)
     rk = list(sc.index)
     keep = [p for p in incumbents if p in rk[: n + buffer]] if buffer else []
-    return ([k for k in keep] + [x for x in rk if x not in keep])[:n]
+    want = ([k for k in keep] + [x for x in rk if x not in keep])[:n]
+    if cap is None or not incumbents:
+        return want
+    held = list(incumbents)
+    pos = {k: i for i, k in enumerate(rk)}
+    out = sorted((h for h in held if h not in want and h in pos), key=lambda h: -pos[h])
+    drop = {h for h in held if h not in pos} | set(out[:cap])
+    final = [h for h in held if h not in drop]
+    for x in [x for x in want if x not in held] + rk:
+        if len(final) >= n:
+            break
+        if x not in final:
+            final.append(x)
+    return final[:n]

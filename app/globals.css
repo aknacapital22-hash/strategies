@@ -33,6 +33,8 @@
 }
 
 @theme inline {
+  /* 12px on a phone: Google flags text under 12px as too small to read */
+  --text-xs: 0.8rem;
   --color-page: var(--page);
   --color-page2: var(--page-2);
   --color-page3: var(--page-3);

@@ -6,6 +6,7 @@ Rules implemented (inferred from the reference strategy pages, calibrated on the
   -> fixed calendar rebalance -> optional debt/gold sleeves. Signal at close of day t,
   trades executed at the close of day t+1 (no look ahead).
 Each basket checks every `wk` weeks and keeps a stock it holds while it still ranks within the top n + buffer.
+At most SWAP_CAP stocks are replaced in one update, and an update trades only the stocks that change (see trade_changes).
 A back test date chooses from the companies in the index on that date (lists.py); a new list from today's.
 """
 import importlib.util, json, os
@@ -28,8 +29,14 @@ COST = 0.0032  # per rupee traded: 0.2% platform fee + ~0.12% STT, exchange, sta
 DEBT_FALLBACK = 0.065  # annual accrual used before LIQUIDCASE listed
 
 MAX_STOCKS = 15  # no basket may hold more than 15 stocks
-S = lambda **k: {**k, "n": min(k["n"], MAX_STOCKS)}
-# wk: weeks between list checks. buffer: a stock already held stays while it ranks within n + buffer.
+# Rules to cut trading, found by testing on the back test (December 2026): the keep buffer is 10 wider, at most
+# SWAP_CAP held stocks are replaced per update, and an update only sells the stocks that leave and buys the ones that
+# join, instead of resetting every stock to equal weight. Together they cut the money traded by about 40%.
+BUFFER_EXTRA = 10
+SWAP_CAP = 4
+S = lambda **k: {**k, "n": min(k["n"], MAX_STOCKS), "buffer": k["buffer"] + BUFFER_EXTRA, "cap": SWAP_CAP}
+# wk: weeks between list checks. buffer: a stock already held stays while it ranks within n + buffer (the number below
+# plus BUFFER_EXTRA). cap: the most stocks replaced in one update.
 STRATEGIES = {
     "allcap": S(uni="total_market", maxp=5000, n=40, wk=8, buffer=30, w=(1, 0, 0), start="2022-11-25"),
     "midcap-smallcap": S(uni="total_market", maxp=2000, n=40, wk=4, buffer=30, w=(1, 0, 0), start="2021-11-19"),
@@ -159,13 +166,56 @@ def target_weights(slug, cfg, date, incumbents=()):
     else:
         eq_w, w_debt, w_gold = cfg["w"]
     syms = universe_symbols(cfg, date)
-    names = core.pick(scorer, raw, date, syms, cfg["maxp"], cfg["n"], incumbents, cfg.get("buffer", 0))
+    names = core.pick(scorer, raw, date, syms, cfg["maxp"], cfg["n"], incumbents, cfg.get("buffer", 0), cfg.get("cap"))
     wts = {t: eq_w / len(names) for t in names} if names and eq_w else {}
     if w_debt:
         wts["DEBT"] = w_debt
     if w_gold:
         wts[gold_col] = w_gold
     return wts
+
+
+def trade_changes(old_val, wts, value):
+    """Values to hold after an update that sells only the stocks that leave and buys the ones that join.
+    Stocks that stay are left alone, so their weights drift. A stock is only reset to its share when it has grown past
+    1.5 times or shrunk below half of it, and the debt and gold parts are reset when they are 5 points off their share."""
+    is_stock = lambda k: k.endswith(".NS") and k != gold_col
+    want = [k for k in wts if is_stock(k)]
+    w_eq = sum(wts[k] for k in want)
+    w_debt, w_gold = wts.get("DEBT", 0.0), wts.get(gold_col, 0.0)
+    held = {k: x for k, x in old_val.items() if is_stock(k)}
+    kept = {k: x for k, x in held.items() if k in want}
+    freed = sum(x for k, x in held.items() if k not in want)
+    joining = [k for k in want if k not in held]
+    new = dict(kept)
+    if joining and freed > 0:
+        new.update({k: freed / len(joining) for k in joining})
+    elif joining:  # nothing sold: fund the new stocks from the ones kept
+        total = sum(kept.values())
+        each = total / len(want) * 0.5
+        new = {k: x * (1 - each * len(joining) / max(total, 1e-9)) for k, x in kept.items()}
+        new.update({k: each for k in joining})
+    elif freed > 0 and kept:  # a stock left and no one joined: spread the money over the rest
+        total = sum(kept.values())
+        new = {k: x * (1 + freed / total) for k, x in kept.items()}
+    share = sum(new.values()) / max(len(new), 1)
+    for k in kept:
+        if new[k] > 1.5 * share or new[k] < 0.5 * share:
+            new[k] = share
+    debt_now, gold_now = old_val.get("DEBT", 0.0), old_val.get(gold_col, 0.0)
+    if abs(debt_now / value - w_debt) > 0.05 or abs(gold_now / value - w_gold) > 0.05:
+        scale = w_eq * value / max(sum(new.values()), 1e-9)
+        new = {k: x * scale for k, x in new.items()}
+        if w_debt:
+            new["DEBT"] = w_debt * value
+        if w_gold:
+            new[gold_col] = w_gold * value
+    else:
+        if debt_now:
+            new["DEBT"] = debt_now
+        if gold_now:
+            new[gold_col] = gold_now
+    return new
 
 
 def backtest(slug, cfg, cost_rate=COST):
@@ -196,8 +246,8 @@ def backtest(slug, cfg, cost_rate=COST):
             sig = exec_map[t]
             wts = target_weights(slug, cfg, sig, [k for k in shares if k.endswith(".NS")])
             if wts:
-                new_val = {k: v * value for k, v in wts.items()}
                 old_val = {k: sh * px.at[t, k] for k, sh in shares.items()}
+                new_val = trade_changes(old_val, wts, value) if shares else {k: v * value for k, v in wts.items()}
                 traded = sum(abs(new_val.get(k, 0) - old_val.get(k, 0)) for k in set(new_val) | set(old_val))
                 traded = traded if shares else sum(new_val.values())
                 cost = traded * cost_rate
@@ -309,7 +359,7 @@ def run_all():
         pub_names = {s.strip() for s in pl["Details"].split(",")}
         mine = {p["symbol"] for p in port}
         out[slug] = dict(
-            config=dict(universe=cfg["uni"], maxPrice=cfg["maxp"], holdings=cfg["n"], everyWeeks=cfg["wk"], keepBuffer=cfg["buffer"], pastMembers=True, sleeves=cfg["w"], start=cfg["start"]),
+            config=dict(universe=cfg["uni"], maxPrice=cfg["maxp"], holdings=cfg["n"], everyWeeks=cfg["wk"], keepBuffer=cfg["buffer"], swapCap=cfg["cap"], tradeChangesOnly=True, pastMembers=True, sleeves=cfg["w"], start=cfg["start"]),
             metrics={k: round(v, 2) for k, v in m.items()},
             benchmarkCagr=round(bm * 100, 2), publishedCagr=pub_cagr.get(slug),
             turnoverPerYear=round(turn / ((nav.index[-1] - nav.index[0]).days / 365.25) * 100, 0),

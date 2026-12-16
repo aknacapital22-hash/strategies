@@ -63,7 +63,7 @@ export default function About() {
         <Link href="/product" className="btn btn-ghost">How it works</Link>
       </div>
 
-      <p className="mt-10 max-w-3xl border-t border-pline pt-4 text-[11px] leading-relaxed text-pmuted">
+      <p className="mt-10 max-w-3xl border-t border-pline pt-4 text-xs leading-relaxed text-pmuted">
         {RESEARCH_LINE} <Link href={RESEARCH_PATH} className="underline">Research Analyst details</Link>. Nothing here is advice made for you personally. Growth figures come from testing on past
         data and are not a promise of future returns. Investments in securities are subject to market risk, and you can lose money.
       </p>

@@ -51,7 +51,7 @@ ${[
 
 ## Baskets
 
-${list().map((s) => link(s.name, `/strategies/${s.slug}`, `${aboutBasket(s.slug)} Risk: ${riskWord(s.risk).toLowerCase()}. ${s.net ? `Biggest fall in the back test, before charges: ${pct(s.maxDd)}.` : "Past results are not shown yet."}`)).join("\n")}
+${list().map((s) => link(s.name, `/strategies/${s.slug}`, `${aboutBasket(s.slug)} Risk: ${riskWord(s.risk).toLowerCase()}. ${s.net ? `Biggest fall in the back test: ${pct(s.maxDd)}.` : "Past results are not shown yet."}`)).join("\n")}
 
 ## Articles
 
@@ -71,13 +71,13 @@ Page: ${abs(`/strategies/${s.slug}`)}
 ${aboutBasket(s.slug)} Holds: ${kindWord(s.kind)}. The list is checked ${howOften(s.universe)}.
 Risk level: ${riskWord(s.risk)}. Starting amount: ${s.minimum} (L means lakh, K means thousand rupees).
 
-${s.net ? `| Back test, ${g.start} to ${g.end} (${duration(g.start, g.end)}) | ${s.name}, before charges | ${b.name} index |
+${s.net ? `| Back test, ${g.start} to ${g.end} (${duration(g.start, g.end)}) | ${s.name} | ${b.name} index |
 | --- | --- | --- |
 | ₹1 lakh would have become | ${lakh(g.model)} | ${lakh(b.growth)} |
 | Growth per year (CAGR) | ${pct(s.cagr)} | ${pct(b.cagr)} |
 | Biggest fall (max drawdown) | ${pct(s.maxDd)} | ${pct(b.maxDd)} |
 ${b.note ? `\nAbout the index: ${b.note}\n` : ""}
-Return in each calendar year, before charges: ${s.calendar.map((c) => `${c.year}${c.note ? ` (${c.note})` : ""} ${pct(c.ret)}`).join("; ")}.` : NOT_SHOWN}
+Return in each calendar year: ${s.calendar.map((c) => `${c.year}${c.note ? ` (${c.note})` : ""} ${pct(c.ret)}`).join("; ")}.` : NOT_SHOWN}
 `;
 };
 

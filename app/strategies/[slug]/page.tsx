@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DATA_AS_OF, forSale, strategies, pct } from "@/lib/strategies";
-import { RETIRED_NOTE, SELECTION_NOTE, isOnSale } from "@/lib/offer";
+import { SELECTION_NOTE, isOnSale } from "@/lib/offer";
 import { NOT_SHOWN, PAST_LISTS_NOTE, PAST_NOTE, RULES_NOTE, aboutBasket, duration, howOften, kindWord, lakh, riskWord } from "@/lib/plain";
 import OpenOnJump from "@/components/OpenOnJump";
 import JsonLd from "@/components/JsonLd";
@@ -20,7 +20,7 @@ import { FallBars, RiskMeter, RollingRange, YearBars } from "@/components/Bars";
 import type { ReactNode } from "react";
 
 export function generateStaticParams() {
-  return strategies.map((s) => ({ slug: s.slug }));
+  return forSale.map((s) => ({ slug: s.slug }));
 }
 
 /** Search title, description and address for one basket. */
@@ -38,9 +38,8 @@ function seoFor(s: (typeof strategies)[number]) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const s = strategies.find((x) => x.slug === slug);
-  if (!s) return { title: "Basket not found", robots: { index: false } };
-  const meta = pageMeta({ ...seoFor(s), ownImage: true });
-  return isOnSale(s.slug) ? meta : { ...meta, robots: { index: false, follow: true } };
+  if (!s || !isOnSale(s.slug)) return { title: "Basket not found", robots: { index: false } };
+  return pageMeta({ ...seoFor(s), ownImage: true });
 }
 
 /** The page is built once, for visitors. A signed-in person's buttons and holdings are fetched by BasketProvider. */
@@ -80,7 +79,7 @@ function More({ id, title, hint, children }: { id: string; title: string; hint: 
 // generateStaticParams, so every real page is still prerendered; unknown slugs are rejected with a 404 in proxy.ts.
 export default function StrategyPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<div className="wrap py-20 text-pmuted" aria-busy>Loading strategy…</div>}>
+    <Suspense fallback={<div className="wrap min-h-[100svh] py-20 text-pmuted" aria-busy>Loading strategy…</div>}>
       <StrategyContent params={params} />
     </Suspense>
   );
@@ -89,13 +88,13 @@ export default function StrategyPage({ params }: { params: Promise<{ slug: strin
 async function StrategyContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const s = strategies.find((x) => x.slug === slug);
-  if (!s) notFound();
+  if (!s || !isOnSale(s.slug)) notFound();
   const sched = scheduleFor(s.slug); // dates only, no stock names
 
   const years = [...new Set(s.monthly.map((m) => m.y))];
   const cell = (y: number, m: number) => s.monthly.find((x) => x.y === y && x.m === m)?.r;
   const grown = s.growth!;
-  const model = grown.model; // before charges
+  const model = grown.model;
   const nifty = s.benchmark.growth; // the comparison index, which the panel names
   const time = duration(grown.start, grown.end);
   const top = Math.max(model, nifty);
@@ -123,7 +122,6 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
               <span className="chip">{kindWord(s.kind)}</span>
             </div>
             <h1 className="h1 mt-4 !text-[clamp(2rem,4.2vw,3rem)]">{s.name}</h1>
-            {!isOnSale(s.slug) && <p className="mt-3 max-w-xl rounded-xl border border-pline bg-page3 p-3 text-sm font-semibold" role="note" data-retired-note>{RETIRED_NOTE}</p>}
             <p className="lead mt-3 max-w-xl">{aboutBasket(s.slug)} We pick them by fixed rules. You buy them in your own share app.</p>
           </div>
 
@@ -135,14 +133,14 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
               </p>
             )}
 
-            <dl className="mt-6 grid grid-cols-2 gap-3">
+            <div className="mt-6 grid grid-cols-2 gap-3">
               {facts.map(([ic, k, v]) => (
                 <div key={k} className="card flex items-center gap-3 p-4">
                   <span className="tile tile-sm !h-9 !w-9" aria-hidden>{ic}</span>
-                  <div className="min-w-0"><dt className="text-xs text-pmuted">{k}</dt><dd className="num text-base font-extrabold leading-tight">{v}</dd></div>
+                  <div className="min-w-0"><p className="text-xs text-pmuted">{k}</p><p className="num text-base font-extrabold leading-tight">{v}</p></div>
                 </div>
               ))}
-            </dl>
+            </div>
 
             {/* The placeholder offers nothing, so a subscriber never sees "Subscribe" flash up while their plan loads. */}
             <div className="mt-6">
@@ -154,19 +152,18 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
             <div className="grid-lines absolute inset-0" aria-hidden />
             {s.tested ? (
               <div className="relative">
-                <p className="text-sm text-teal-100/90">₹1 lakh in this basket would have become, <b>before charges</b></p>
+                <p className="text-sm text-teal-100/90">₹1 lakh in this basket would have become</p>
+                <p className="text-xs text-teal-100/70">Figures don&apos;t include fee</p>
                 <p className="num gold mt-1 text-5xl font-extrabold">{lakh(model)}</p>
                 <p className="mt-1 text-sm text-teal-100/90">in {time} ({grown.start} to {grown.end})</p>
                 <ul className="mt-6 space-y-4">
-                  {([[`${s.name}, before charges`, model, "bg-[#fcd34d]"], [`Market (${s.benchmark.name}), same time`, nifty, "bg-white/60"]] as const).map(([label, v, tone]) => (
+                  {([[s.name, model, "bg-[#fcd34d]"], [`Market (${s.benchmark.name}), same time`, nifty, "bg-white/60"]] as const).map(([label, v, tone]) => (
                     <li key={label} className="text-sm">
                       <div className="flex justify-between gap-3 text-white"><span>{label}</span><b className="num">{lakh(v)}</b></div>
                       <div className="mt-1.5 h-3 rounded-full bg-white/15" aria-hidden><div className={`h-3 rounded-full ${tone}`} style={{ width: `${(v / top) * 100}%` }} /></div>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-2 text-xs text-teal-100/90">{s.benchmark.note}</p>
-                <p className="mt-4 rounded-xl bg-white/10 p-3 text-xs leading-relaxed text-white">{PAST_NOTE} {RULES_NOTE} <a href="#risk" className="font-semibold underline underline-offset-2">See the risks</a></p>
               </div>
             ) : (
               <div className="relative" data-not-shown>
@@ -189,7 +186,7 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
 
         <section id="performance" className="scroll-mt-32 pt-14">
           <h2 className="h2 !text-[clamp(1.5rem,2.8vw,2rem)]">How ₹1 lakh grew</h2>
-          <p className="mt-2 max-w-3xl text-pmuted">Touch the chart to see the amount in any month. The chart and the basket figures below are before charges.</p>
+          <p className="mt-2 max-w-3xl text-pmuted">Touch the chart to see the amount in any month. Figures don&apos;t include fee.</p>
           <div className="mt-6"><Curve s={{ name: s.name, slug: s.slug, growth: s.growth, monthly: s.monthly, benchmark: s.benchmark }} /></div>
 
           <p className="mt-10 font-semibold">Want every detail? Tap a box below.</p>
@@ -204,7 +201,7 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
                 <thead>
                   <tr className="text-left text-pmuted">
                     <th scope="col" className="p-3 font-medium">Measure</th>
-                    <th scope="col" className="p-3 font-medium">{s.name}, before charges</th>
+                    <th scope="col" className="p-3 font-medium">{s.name}</th>
                     <th scope="col" className="p-3 font-medium">{s.benchmark.name}</th>
                   </tr>
                 </thead>
@@ -223,11 +220,11 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
               </table>
             </div>
 
-            <h3 className="mt-10 text-xl font-semibold">Growth in each year, before charges</h3>
+            <h3 className="mt-10 text-xl font-semibold">Growth in each year</h3>
             <div className="mt-4"><YearBars name={s.name} bmName={s.benchmark.name} rows={s.calendar.map((c) => ({ label: `${c.year}${c.note ? " *" : ""}`, a: c.ret, b: s.benchmark.calendar.find((x) => x.year === c.year)?.ret ?? 0 }))} /></div>
             {s.calendar.some((c) => c.note) && <p className="mt-2 text-xs text-pmuted">* part year: {s.calendar.filter((c) => c.note).map((c) => `${c.year} ${c.note}`).join(", ")}.</p>}
 
-            <h3 className="mt-10 text-xl font-semibold">Growth in each month (%), before charges</h3>
+            <h3 className="mt-10 text-xl font-semibold">Growth in each month (%)</h3>
             <div className="mt-4 overflow-x-auto rounded-xl border border-pline">
               <table className="num w-full min-w-[760px] border-separate border-spacing-1 p-2 text-center text-xs">
                 <caption className="sr-only">Monthly past-data returns by year</caption>
@@ -258,7 +255,7 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
         </section>
 
         <More id="risk" title="Good to know: when it fell" hint="Please read before you put in money">
-          <p className="max-w-3xl text-sm text-pmuted">Share prices go up and down. These were the hardest times in our test, before charges. A future fall can be bigger.</p>
+          <p className="max-w-3xl text-sm text-pmuted">Share prices go up and down. These were the hardest times in our test. A future fall can be bigger.</p>
           <div className="mt-5 max-w-md rounded-xl bg-[#0f766e] p-4 text-white">
             <p className="mb-2 text-xs text-teal-100/90">Risk level</p>
             <RiskMeter risk={s.risk} />
@@ -302,7 +299,7 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
                   <h3 className="font-semibold">{o.name}</h3>
                   {o.net ? (
                     <>
-                      <p className="mt-2 text-xs text-pmuted">₹1 lakh would have become, before charges</p>
+                      <p className="mt-2 text-xs text-pmuted">₹1 lakh would have become</p>
                       <p className="num up text-xl font-bold">{lakh(o.growth!.model)}</p>
                       <p className="text-xs text-pmuted">in {duration(o.growth!.start, o.growth!.end)}, tested on past data</p>
                     </>

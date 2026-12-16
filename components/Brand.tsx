@@ -8,7 +8,7 @@ export default function Brand() {
       <Image src="/logo-mark-dark-sm.png" alt="" width={46} height={35} unoptimized className="logo-dark h-[35px] w-auto shrink-0" />
       <span className="leading-none">
         <span className="block text-[19px] font-extrabold tracking-tight text-ptext">15<span className="text-aink">Stocks</span></span>
-        <span className="mt-1 block text-[10px] font-medium tracking-wide text-pmuted">by AKNA Capital</span>
+        <span className="mt-1 block text-xs font-medium tracking-wide text-pmuted">by AKNA Capital</span>
       </span>
     </span>
   );

@@ -41,8 +41,8 @@ export default function Footer() {
       </div>
       <div className="border-t border-pline">
         <div className="wrap py-6">
-          <nav aria-label="Policies" className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-pmuted">
-            {LEGAL_PAGES.map(([label, href]) => <Link key={href} href={href} className="hover:text-ptext hover:underline">{label}</Link>)}
+          <nav aria-label="Policies" className="mb-4 flex flex-wrap gap-x-4 text-xs text-pmuted">
+            {LEGAL_PAGES.map(([label, href]) => <Link key={href} href={href} className="inline-block py-2.5 hover:text-ptext hover:underline">{label}</Link>)}
           </nav>
           <details className="text-xs text-pmuted">
             <summary className="flex w-fit items-center gap-2 font-medium text-ptext">

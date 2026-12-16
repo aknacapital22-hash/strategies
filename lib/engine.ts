@@ -2,7 +2,7 @@ import raw from "../engine/out/results.json";
 
 export type EnginePortfolioRow = { symbol: string; weight: number; sector: string | null; price: number | null };
 export type EngineResult = {
-  config: { universe: string; maxPrice: number; holdings: number; everyWeeks: number; keepBuffer: number; pastMembers: boolean; sleeves: number[] | null; start: string };
+  config: { universe: string; maxPrice: number; holdings: number; everyWeeks: number; keepBuffer: number; swapCap: number; tradeChangesOnly: boolean; pastMembers: boolean; sleeves: number[] | null; start: string };
   /** After trading charges; metricsGross is the same test before them. */
   metrics: { cagr: number; maxDd: number; vol: number; sharpe: number };
   metricsGross: { cagr: number; maxDd: number; vol: number; sharpe: number };
