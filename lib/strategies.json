@@ -4,17 +4,17 @@
     "kind": "Momentum",
     "name": "Focused Alpha 5",
     "universe": "Nifty Alpha 50, 5 stocks, every 8 weeks",
-    "cagr": 8.3,
+    "cagr": 7.72,
     "maxDd": -44.3,
     "minimum": "₹12K",
     "slug": "focused-alpha-5",
-    "summary": "Focused Alpha 5 is an AKNA Capital index that holds 5 stocks from the Nifty Alpha 50, ranked by price momentum, rebalanced every 8 weeks. Model CAGR 8.3% (back tested, as of 14 Dec 2026), minimum about ₹12,000 (as of 14 Dec 2026), very high risk band.",
-    "backtest": "8.30% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −44.29%. Not a promise of future returns.",
+    "summary": "Focused Alpha 5 is an AKNA Capital index that holds 5 stocks from the Nifty Alpha 50, ranked by price momentum, rebalanced every 8 weeks. Model CAGR 7.7% (back tested, as of 21 Dec 2026), minimum about ₹12,000 (as of 21 Dec 2026), very high risk band.",
+    "backtest": "7.72% a year since inception on 22 Nov 2021, to 21 Dec 2026, against 10.13% for the Nifty 500 over the same window. Deepest fall −44.29%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "14 Dec 2026",
-      "model": 150.0,
-      "nifty": 162.0
+      "end": "21 Dec 2026",
+      "model": 146.0,
+      "nifty": 160.0
     },
     "calendar": [
       {
@@ -44,8 +44,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": -8.7
+        "note": "to 21 Dec",
+        "ret": -11.0
       }
     ],
     "monthly": [
@@ -352,14 +352,14 @@
       {
         "y": 2026,
         "m": 12,
-        "r": -0.76
+        "r": -3.26
       }
     ],
     "drawdowns": [
       {
         "depth": -44.29,
         "when": "14 Jul 2024, not yet recovered",
-        "days": "883 days so far"
+        "days": "890 days so far"
       },
       {
         "depth": -32.79,
@@ -386,18 +386,18 @@
       {
         "label": "Any 1 year, return",
         "worst": -26.2,
-        "median": -2.4,
+        "median": -2.6,
         "best": 127.8,
         "positive": 47,
-        "windows": 213
+        "windows": 214
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 2.1,
+        "worst": 1.9,
         "median": 15.3,
         "best": 29.9,
         "positive": 100,
-        "windows": 109
+        "windows": 110
       }
     ],
     "holdingCount": 5,
@@ -458,9 +458,9 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.4,
+      "cagr": 10.13,
       "maxDd": -18.0,
-      "growth": 165.0,
+      "growth": 163.0,
       "monthly": [
         {
           "y": 2021,
@@ -765,7 +765,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -791,15 +791,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 6.64,
+      "cagr": 6.08,
       "maxDd": -46.5,
-      "model": 138.0
+      "model": 135.0
     },
     "trades": {
       "count": 61,
@@ -835,17 +835,17 @@
     "kind": "Momentum",
     "name": "Allcap",
     "universe": "Nifty Total Market, 15 stocks, every 8 weeks",
-    "cagr": 34.11,
+    "cagr": 34.34,
     "maxDd": -30.4,
     "minimum": "₹3L",
     "slug": "allcap",
-    "summary": "Allcap is an AKNA Capital index that holds 15 stocks from the Nifty Total Market, ranked by price momentum, rebalanced every 8 weeks. Model CAGR 34.1% (back tested, as of 14 Dec 2026), minimum about ₹3,00,000 (as of 14 Dec 2026), moderately high risk band.",
-    "backtest": "34.11% a year since inception on 25 Nov 2022, to 14 Dec 2026, against 10.78% for the Nifty 500 over the same window. Deepest fall −30.43%. Not a promise of future returns.",
+    "summary": "Allcap is an AKNA Capital index that holds 15 stocks from the Nifty Total Market, ranked by price momentum, rebalanced every 8 weeks. Model CAGR 34.3% (back tested, as of 21 Dec 2026), minimum about ₹3,00,000 (as of 21 Dec 2026), moderately high risk band.",
+    "backtest": "34.34% a year since inception on 25 Nov 2022, to 21 Dec 2026, against 10.44% for the Nifty 500 over the same window. Deepest fall −30.43%. Not a promise of future returns.",
     "growth": {
       "start": "25 Nov 2022",
-      "end": "14 Dec 2026",
-      "model": 328.0,
-      "nifty": 154.0
+      "end": "21 Dec 2026",
+      "model": 333.0,
+      "nifty": 152.0
     },
     "calendar": [
       {
@@ -870,8 +870,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": 50.3
+        "note": "to 21 Dec",
+        "ret": 52.2
       }
     ],
     "monthly": [
@@ -1118,7 +1118,7 @@
       {
         "y": 2026,
         "m": 12,
-        "r": 3.76
+        "r": 5.07
       }
     ],
     "drawdowns": [
@@ -1140,7 +1140,7 @@
       {
         "depth": -13.27,
         "when": "11 Oct 2026, not yet recovered",
-        "days": "64 days so far"
+        "days": "71 days so far"
       },
       {
         "depth": -9.45,
@@ -1152,18 +1152,18 @@
       {
         "label": "Any 1 year, return",
         "worst": -23.3,
-        "median": 28.5,
+        "median": 28.7,
         "best": 172.4,
         "positive": 71,
-        "windows": 161
+        "windows": 162
       },
       {
         "label": "Any 3 years, CAGR",
         "worst": 22.1,
-        "median": 34.7,
+        "median": 34.6,
         "best": 42.7,
         "positive": 100,
-        "windows": 57
+        "windows": 58
       }
     ],
     "holdingCount": 15,
@@ -1302,9 +1302,9 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.78,
+      "cagr": 10.44,
       "maxDd": -18.0,
-      "growth": 152.0,
+      "growth": 150.0,
       "monthly": [
         {
           "y": 2022,
@@ -1549,7 +1549,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -1571,15 +1571,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 32.58,
+      "cagr": 32.81,
       "maxDd": -30.9,
-      "model": 314.0
+      "model": 317.0
     },
     "trades": {
       "count": 109,
@@ -1615,17 +1615,17 @@
     "kind": "Dynamic multi asset",
     "name": "Dynamic Asset Allocator",
     "universe": "Nifty Total Market plus debt and gold, 15 stocks plus a debt fund, every 8 weeks",
-    "cagr": 31.23,
+    "cagr": 31.46,
     "maxDd": -19.8,
     "minimum": "₹5L",
     "slug": "dynamic-asset-allocator",
-    "summary": "Dynamic Asset Allocator is an AKNA Capital index that holds 15 stocks from the Nifty Total Market plus debt and gold, with the mix shifted by market regime, rebalanced every 8 weeks. Model CAGR 31.2% (back tested, as of 14 Dec 2026), minimum about ₹5,00,000 (as of 14 Dec 2026), moderately high risk band.",
-    "backtest": "31.23% a year since inception on 25 Nov 2022, to 14 Dec 2026, against 10.78% for the Nifty 500 over the same window. Deepest fall −19.79%. Not a promise of future returns.",
+    "summary": "Dynamic Asset Allocator is an AKNA Capital index that holds 15 stocks from the Nifty Total Market plus debt and gold, with the mix shifted by market regime, rebalanced every 8 weeks. Model CAGR 31.5% (back tested, as of 21 Dec 2026), minimum about ₹5,00,000 (as of 21 Dec 2026), moderately high risk band.",
+    "backtest": "31.46% a year since inception on 25 Nov 2022, to 21 Dec 2026, against 10.44% for the Nifty 500 over the same window. Deepest fall −19.79%. Not a promise of future returns.",
     "growth": {
       "start": "25 Nov 2022",
-      "end": "14 Dec 2026",
-      "model": 301.0,
-      "nifty": 154.0
+      "end": "21 Dec 2026",
+      "model": 305.0,
+      "nifty": 152.0
     },
     "calendar": [
       {
@@ -1650,8 +1650,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": 30.0
+        "note": "to 21 Dec",
+        "ret": 31.6
       }
     ],
     "monthly": [
@@ -1898,7 +1898,7 @@
       {
         "y": 2026,
         "m": 12,
-        "r": 1.9
+        "r": 3.19
       }
     ],
     "drawdowns": [
@@ -1925,7 +1925,7 @@
       {
         "depth": -7.78,
         "when": "11 Oct 2026, not yet recovered",
-        "days": "64 days so far"
+        "days": "71 days so far"
       }
     ],
     "rolling": [
@@ -1935,7 +1935,7 @@
         "median": 29.2,
         "best": 131.6,
         "positive": 94,
-        "windows": 161
+        "windows": 162
       },
       {
         "label": "Any 3 years, CAGR",
@@ -1943,7 +1943,7 @@
         "median": 38.1,
         "best": 46.5,
         "positive": 100,
-        "windows": 57
+        "windows": 58
       }
     ],
     "holdingCount": 15,
@@ -2082,9 +2082,9 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.78,
+      "cagr": 10.44,
       "maxDd": -18.0,
-      "growth": 152.0,
+      "growth": 150.0,
       "monthly": [
         {
           "y": 2022,
@@ -2329,7 +2329,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -2351,15 +2351,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 28.93,
+      "cagr": 29.18,
       "maxDd": -19.8,
-      "model": 280.0
+      "model": 284.0
     },
     "trades": {
       "count": 109,
@@ -2395,17 +2395,17 @@
     "kind": "Momentum",
     "name": "Midcap Smallcap",
     "universe": "NSE Universe, 15 stocks, every 4 weeks",
-    "cagr": 21.03,
+    "cagr": 21.49,
     "maxDd": -38.2,
     "minimum": "₹2.5L",
     "slug": "midcap-smallcap",
-    "summary": "Midcap Smallcap is an AKNA Capital index that holds 15 stocks from the NSE Universe, ranked by price momentum, rebalanced every 4 weeks. Model CAGR 21.0% (back tested, as of 14 Dec 2026), minimum about ₹2,50,000 (as of 14 Dec 2026), moderately high risk band.",
-    "backtest": "21.03% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −38.24%. Not a promise of future returns.",
+    "summary": "Midcap Smallcap is an AKNA Capital index that holds 15 stocks from the NSE Universe, ranked by price momentum, rebalanced every 4 weeks. Model CAGR 21.5% (back tested, as of 21 Dec 2026), minimum about ₹2,50,000 (as of 21 Dec 2026), moderately high risk band.",
+    "backtest": "21.49% a year since inception on 22 Nov 2021, to 21 Dec 2026, against 10.13% for the Nifty 500 over the same window. Deepest fall −38.24%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "14 Dec 2026",
-      "model": 263.0,
-      "nifty": 162.0
+      "end": "21 Dec 2026",
+      "model": 269.0,
+      "nifty": 160.0
     },
     "calendar": [
       {
@@ -2435,8 +2435,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": 22.7
+        "note": "to 21 Dec",
+        "ret": 25.6
       }
     ],
     "monthly": [
@@ -2743,14 +2743,14 @@
       {
         "y": 2026,
         "m": 12,
-        "r": 2.6
+        "r": 5.01
       }
     ],
     "drawdowns": [
       {
         "depth": -35.07,
         "when": "5 Jan 2025, not yet recovered",
-        "days": "708 days so far"
+        "days": "715 days so far"
       },
       {
         "depth": -31.24,
@@ -2777,18 +2777,18 @@
       {
         "label": "Any 1 year, return",
         "worst": -31.1,
-        "median": 10.1,
+        "median": 10.4,
         "best": 159.5,
         "positive": 59,
-        "windows": 213
+        "windows": 214
       },
       {
         "label": "Any 3 years, CAGR",
         "worst": 5.1,
-        "median": 27.3,
+        "median": 27.0,
         "best": 43.2,
         "positive": 100,
-        "windows": 109
+        "windows": 110
       }
     ],
     "holdingCount": 15,
@@ -2931,9 +2931,9 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.4,
+      "cagr": 10.13,
       "maxDd": -18.0,
-      "growth": 165.0,
+      "growth": 163.0,
       "monthly": [
         {
           "y": 2021,
@@ -3238,7 +3238,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -3264,15 +3264,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 18.54,
+      "cagr": 19.01,
       "maxDd": -39.9,
-      "model": 236.0
+      "model": 242.0
     },
     "trades": {
       "count": 252,
@@ -3308,17 +3308,17 @@
     "kind": "Momentum",
     "name": "Microcap",
     "universe": "Nifty Microcap 250, 15 stocks, every 8 weeks",
-    "cagr": 35.57,
+    "cagr": 36.09,
     "maxDd": -30.4,
     "minimum": "₹2.5L",
     "slug": "microcap",
-    "summary": "Microcap is an AKNA Capital index that holds 15 stocks from the Nifty Microcap 250, ranked by price momentum, rebalanced every 8 weeks. Model CAGR 35.6% (back tested, as of 14 Dec 2026), minimum about ₹2,50,000 (as of 14 Dec 2026), moderately high risk band.",
-    "backtest": "35.57% a year since inception on 25 Nov 2022, to 14 Dec 2026, against 10.78% for the Nifty 500 over the same window. Deepest fall −30.35%. Not a promise of future returns.",
+    "summary": "Microcap is an AKNA Capital index that holds 15 stocks from the Nifty Microcap 250, ranked by price momentum, rebalanced every 8 weeks. Model CAGR 36.1% (back tested, as of 21 Dec 2026), minimum about ₹2,50,000 (as of 21 Dec 2026), moderately high risk band.",
+    "backtest": "36.09% a year since inception on 25 Nov 2022, to 21 Dec 2026, against 10.44% for the Nifty 500 over the same window. Deepest fall −30.35%. Not a promise of future returns.",
     "growth": {
       "start": "25 Nov 2022",
-      "end": "14 Dec 2026",
-      "model": 343.0,
-      "nifty": 154.0
+      "end": "21 Dec 2026",
+      "model": 351.0,
+      "nifty": 152.0
     },
     "calendar": [
       {
@@ -3343,8 +3343,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": 34.7
+        "note": "to 21 Dec",
+        "ret": 37.6
       }
     ],
     "monthly": [
@@ -3591,7 +3591,7 @@
       {
         "y": 2026,
         "m": 12,
-        "r": 2.84
+        "r": 5.05
       }
     ],
     "drawdowns": [
@@ -3613,7 +3613,7 @@
       {
         "depth": -12.22,
         "when": "11 Oct 2026, not yet recovered",
-        "days": "64 days so far"
+        "days": "71 days so far"
       },
       {
         "depth": -11.25,
@@ -3625,18 +3625,18 @@
       {
         "label": "Any 1 year, return",
         "worst": -16.5,
-        "median": 26.0,
+        "median": 26.1,
         "best": 146.6,
         "positive": 83,
-        "windows": 161
+        "windows": 162
       },
       {
         "label": "Any 3 years, CAGR",
         "worst": 22.5,
-        "median": 36.4,
+        "median": 36.0,
         "best": 44.6,
         "positive": 100,
-        "windows": 57
+        "windows": 58
       }
     ],
     "holdingCount": 15,
@@ -3767,9 +3767,9 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.78,
+      "cagr": 10.44,
       "maxDd": -18.0,
-      "growth": 152.0,
+      "growth": 150.0,
       "monthly": [
         {
           "y": 2022,
@@ -4014,7 +4014,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -4036,15 +4036,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 33.82,
+      "cagr": 34.34,
       "maxDd": -31.3,
-      "model": 326.0
+      "model": 333.0
     },
     "trades": {
       "count": 125,
@@ -4080,17 +4080,17 @@
     "kind": "Momentum",
     "name": "Large Midcap",
     "universe": "Nifty LargeMidCap 250, 15 stocks, every 2 weeks",
-    "cagr": 22.48,
+    "cagr": 21.99,
     "maxDd": -25.2,
     "minimum": "₹2.5L",
     "slug": "large-midcap",
-    "summary": "Large Midcap is an AKNA Capital index that holds 15 stocks from the Nifty LargeMidCap 250, ranked by price momentum, rebalanced every 2 weeks. Model CAGR 22.5% (back tested, as of 14 Dec 2026), minimum about ₹2,50,000 (as of 14 Dec 2026), moderately high risk band.",
-    "backtest": "22.48% a year since inception on 12 Aug 2022, to 14 Dec 2026, against 11.15% for the Nifty 500 over the same window. Deepest fall −25.19%. Not a promise of future returns.",
+    "summary": "Large Midcap is an AKNA Capital index that holds 15 stocks from the Nifty LargeMidCap 250, ranked by price momentum, rebalanced every 2 weeks. Model CAGR 22.0% (back tested, as of 21 Dec 2026), minimum about ₹2,50,000 (as of 21 Dec 2026), moderately high risk band.",
+    "backtest": "21.99% a year since inception on 12 Aug 2022, to 21 Dec 2026, against 10.82% for the Nifty 500 over the same window. Deepest fall −25.19%. Not a promise of future returns.",
     "growth": {
       "start": "12 Aug 2022",
-      "end": "14 Dec 2026",
-      "model": 241.0,
-      "nifty": 160.0
+      "end": "21 Dec 2026",
+      "model": 238.0,
+      "nifty": 158.0
     },
     "calendar": [
       {
@@ -4115,8 +4115,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": -0.9
+        "note": "to 21 Dec",
+        "ret": -2.3
       }
     ],
     "monthly": [
@@ -4378,7 +4378,7 @@
       {
         "y": 2026,
         "m": 12,
-        "r": 1.43
+        "r": 0.05
       }
     ],
     "drawdowns": [
@@ -4390,7 +4390,7 @@
       {
         "depth": -16.64,
         "when": "1 Mar 2026, not yet recovered",
-        "days": "288 days so far"
+        "days": "295 days so far"
       },
       {
         "depth": -13.34,
@@ -4415,34 +4415,19 @@
         "median": 15.2,
         "best": 106.5,
         "positive": 78,
-        "windows": 176
+        "windows": 177
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 12.9,
-        "median": 27.4,
+        "worst": 11.6,
+        "median": 27.1,
         "best": 34.9,
         "positive": 100,
-        "windows": 72
+        "windows": 73
       }
     ],
     "holdingCount": 15,
     "holdings": [
-      {
-        "sym": "LAURUSLABS",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "FEDERALBNK",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "PAYTM",
-        "weight": 6.67,
-        "tag": null
-      },
       {
         "sym": "COFORGE",
         "weight": 6.67,
@@ -4454,32 +4439,7 @@
         "tag": null
       },
       {
-        "sym": "AUROPHARMA",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "MCX",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "KOTAKBANK",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "TECHM",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "LTTS",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
+        "sym": "ICICIBANK",
         "weight": 6.67,
         "tag": null
       },
@@ -4489,17 +4449,57 @@
         "tag": null
       },
       {
-        "sym": "ICICIBANK",
+        "sym": "KOTAKBANK",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "ANTHEM",
+        "sym": "LAURUSLABS",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "LTTS",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "MCX",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "PNB",
         "weight": 6.67,
         "tag": null
       },
       {
         "sym": "PRESTIGE",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "TECHM",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "GLENMARK",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "ITCHOTELS",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "PHOENIXLTD",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "MOTILALOFS",
         "weight": 6.67,
         "tag": null
       }
@@ -4513,10 +4513,10 @@
     "sectors": [
       {
         "name": "Financial Services",
-        "weight": 40.0
+        "weight": 33.4
       },
       {
-        "name": "Healthcare",
+        "name": "Consumer Services",
         "weight": 20.0
       },
       {
@@ -4524,27 +4524,27 @@
         "weight": 20.0
       },
       {
-        "name": "Consumer Services",
+        "name": "Healthcare",
         "weight": 13.3
       },
       {
         "name": "Realty",
-        "weight": 6.7
+        "weight": 13.3
       }
     ],
     "rebalances": {
       "count": "113",
-      "latest": "7 Dec 2026",
-      "next": "21 Dec 2026"
+      "latest": "21 Dec 2026",
+      "next": "4 Jan 2027"
     },
     "startDate": "12 Aug 2022",
     "benchmark": {
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 11.15,
+      "cagr": 10.82,
       "maxDd": -18.0,
-      "growth": 158.0,
+      "growth": 156.0,
       "monthly": [
         {
           "y": 2022,
@@ -4804,7 +4804,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -4826,15 +4826,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 18.91,
+      "cagr": 18.45,
       "maxDd": -26.8,
-      "model": 212.0
+      "model": 209.0
     },
     "trades": {
       "count": 310,
@@ -4870,17 +4870,17 @@
     "kind": "Momentum",
     "name": "Midcap",
     "universe": "Nifty Midcap 150, 15 stocks, every 2 weeks",
-    "cagr": 26.58,
+    "cagr": 26.12,
     "maxDd": -23.8,
     "minimum": "₹2.5L",
     "slug": "midcap",
-    "summary": "Midcap is an AKNA Capital index that holds 15 stocks from the Nifty Midcap 150, ranked by price momentum, rebalanced every 2 weeks. Model CAGR 26.6% (back tested, as of 14 Dec 2026), minimum about ₹2,50,000 (as of 14 Dec 2026), moderately high risk band.",
-    "backtest": "26.58% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −23.79%. Not a promise of future returns.",
+    "summary": "Midcap is an AKNA Capital index that holds 15 stocks from the Nifty Midcap 150, ranked by price momentum, rebalanced every 2 weeks. Model CAGR 26.1% (back tested, as of 21 Dec 2026), minimum about ₹2,50,000 (as of 21 Dec 2026), moderately high risk band.",
+    "backtest": "26.12% a year since inception on 22 Nov 2021, to 21 Dec 2026, against 10.13% for the Nifty 500 over the same window. Deepest fall −23.79%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "14 Dec 2026",
-      "model": 330.0,
-      "nifty": 162.0
+      "end": "21 Dec 2026",
+      "model": 325.0,
+      "nifty": 160.0
     },
     "calendar": [
       {
@@ -4910,8 +4910,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": 8.0
+        "note": "to 21 Dec",
+        "ret": 6.5
       }
     ],
     "monthly": [
@@ -5218,7 +5218,7 @@
       {
         "y": 2026,
         "m": 12,
-        "r": 1.9
+        "r": 0.47
       }
     ],
     "drawdowns": [
@@ -5252,54 +5252,24 @@
       {
         "label": "Any 1 year, return",
         "worst": -5.3,
-        "median": 24.0,
+        "median": 23.9,
         "best": 104.4,
         "positive": 98,
-        "windows": 213
+        "windows": 214
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 19.7,
+        "worst": 18.3,
         "median": 33.4,
         "best": 42.9,
         "positive": 100,
-        "windows": 109
+        "windows": 110
       }
     ],
     "holdingCount": 15,
     "holdings": [
       {
-        "sym": "LAURUSLABS",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "RADICO",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "NYKAA",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "KALYANKJIL",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "FEDERALBNK",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "PAYTM",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "COFORGE",
+        "sym": "ANTHEM",
         "weight": 6.67,
         "tag": null
       },
@@ -5309,7 +5279,7 @@
         "tag": null
       },
       {
-        "sym": "LTTS",
+        "sym": "COFORGE",
         "weight": 6.67,
         "tag": null
       },
@@ -5319,12 +5289,17 @@
         "tag": null
       },
       {
-        "sym": "MOTILALOFS",
+        "sym": "KALYANKJIL",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "PETRONET",
+        "sym": "LAURUSLABS",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "LTTS",
         "weight": 6.67,
         "tag": null
       },
@@ -5334,12 +5309,37 @@
         "tag": null
       },
       {
-        "sym": "ANTHEM",
+        "sym": "MOTILALOFS",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "NYKAA",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "PETRONET",
         "weight": 6.67,
         "tag": null
       },
       {
         "sym": "PRESTIGE",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "GLENMARK",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "ITCHOTELS",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "PHOENIXLTD",
         "weight": 6.67,
         "tag": null
       }
@@ -5352,15 +5352,15 @@
     ],
     "sectors": [
       {
-        "name": "Financial Services",
+        "name": "Healthcare",
         "weight": 26.7
       },
       {
-        "name": "Healthcare",
+        "name": "Consumer Services",
         "weight": 20.0
       },
       {
-        "name": "Consumer Services",
+        "name": "Financial Services",
         "weight": 13.3
       },
       {
@@ -5368,35 +5368,31 @@
         "weight": 13.3
       },
       {
-        "name": "Consumer Durables",
-        "weight": 6.7
+        "name": "Realty",
+        "weight": 13.3
       },
       {
-        "name": "Fast Moving Consumer Goods",
+        "name": "Consumer Durables",
         "weight": 6.7
       },
       {
         "name": "Oil Gas & Consumable Fuels",
         "weight": 6.7
-      },
-      {
-        "name": "Realty",
-        "weight": 6.7
       }
     ],
     "rebalances": {
       "count": "132",
-      "latest": "7 Dec 2026",
-      "next": "21 Dec 2026"
+      "latest": "21 Dec 2026",
+      "next": "4 Jan 2027"
     },
     "startDate": "22 Nov 2021",
     "benchmark": {
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.4,
+      "cagr": 10.13,
       "maxDd": -18.0,
-      "growth": 165.0,
+      "growth": 163.0,
       "monthly": [
         {
           "y": 2021,
@@ -5701,7 +5697,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -5727,15 +5723,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 23.64,
+      "cagr": 23.2,
       "maxDd": -24.8,
-      "model": 293.0
+      "model": 289.0
     },
     "trades": {
       "count": 289,
@@ -5771,17 +5767,17 @@
     "kind": "Multi asset",
     "name": "Large Mid Multi Asset",
     "universe": "Nifty LargeMidCap 250, 15 stocks plus a debt fund and a gold fund, every 2 weeks",
-    "cagr": 20.1,
+    "cagr": 19.74,
     "maxDd": -19.4,
     "minimum": "₹3L",
     "slug": "largemid-multi-asset",
-    "summary": "Large Mid Multi Asset is an AKNA Capital index that holds 15 stocks from the Nifty LargeMidCap 250, ranked by momentum, with 10% in debt and 10% in gold, rebalanced every 2 weeks. Model CAGR 20.1% (back tested, as of 14 Dec 2026), minimum about ₹3,00,000 (as of 14 Dec 2026), moderate risk band.",
-    "backtest": "20.10% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −19.43%. Not a promise of future returns.",
+    "summary": "Large Mid Multi Asset is an AKNA Capital index that holds 15 stocks from the Nifty LargeMidCap 250, ranked by momentum, with 10% in debt and 10% in gold, rebalanced every 2 weeks. Model CAGR 19.7% (back tested, as of 21 Dec 2026), minimum about ₹3,00,000 (as of 21 Dec 2026), moderate risk band.",
+    "backtest": "19.74% a year since inception on 22 Nov 2021, to 21 Dec 2026, against 10.13% for the Nifty 500 over the same window. Deepest fall −19.43%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "14 Dec 2026",
-      "model": 253.0,
-      "nifty": 162.0
+      "end": "21 Dec 2026",
+      "model": 250.0,
+      "nifty": 160.0
     },
     "calendar": [
       {
@@ -5811,8 +5807,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": -1.1
+        "note": "to 21 Dec",
+        "ret": -2.2
       }
     ],
     "monthly": [
@@ -6119,7 +6115,7 @@
       {
         "y": 2026,
         "m": 12,
-        "r": 1.22
+        "r": 0.07
       }
     ],
     "drawdowns": [
@@ -6131,7 +6127,7 @@
       {
         "depth": -14.15,
         "when": "1 Mar 2026, not yet recovered",
-        "days": "288 days so far"
+        "days": "295 days so far"
       },
       {
         "depth": -13.31,
@@ -6153,18 +6149,18 @@
       {
         "label": "Any 1 year, return",
         "worst": -7.3,
-        "median": 19.5,
+        "median": 19.4,
         "best": 86.6,
-        "positive": 88,
-        "windows": 213
+        "positive": 87,
+        "windows": 214
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 14.0,
-        "median": 27.6,
+        "worst": 12.7,
+        "median": 27.5,
         "best": 34.1,
         "positive": 100,
-        "windows": 109
+        "windows": 110
       }
     ],
     "holdingCount": 17,
@@ -6180,21 +6176,6 @@
         "tag": "Gold"
       },
       {
-        "sym": "LAURUSLABS",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "FEDERALBNK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "PAYTM",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
         "sym": "COFORGE",
         "weight": 5.33,
         "tag": null
@@ -6205,32 +6186,7 @@
         "tag": null
       },
       {
-        "sym": "AUROPHARMA",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "MCX",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "KOTAKBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "TECHM",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "LTTS",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
+        "sym": "ICICIBANK",
         "weight": 5.33,
         "tag": null
       },
@@ -6240,17 +6196,57 @@
         "tag": null
       },
       {
-        "sym": "ICICIBANK",
+        "sym": "KOTAKBANK",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "ANTHEM",
+        "sym": "LAURUSLABS",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "LTTS",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "MCX",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "PNB",
         "weight": 5.33,
         "tag": null
       },
       {
         "sym": "PRESTIGE",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "TECHM",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "GLENMARK",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "ITCHOTELS",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "PHOENIXLTD",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "MOTILALOFS",
         "weight": 5.33,
         "tag": null
       }
@@ -6272,10 +6268,10 @@
     "sectors": [
       {
         "name": "Financial Services",
-        "weight": 32.0
+        "weight": 26.6
       },
       {
-        "name": "Healthcare",
+        "name": "Consumer Services",
         "weight": 16.0
       },
       {
@@ -6283,27 +6279,27 @@
         "weight": 16.0
       },
       {
-        "name": "Consumer Services",
+        "name": "Healthcare",
         "weight": 10.7
       },
       {
         "name": "Realty",
-        "weight": 5.3
+        "weight": 10.7
       }
     ],
     "rebalances": {
       "count": "132",
-      "latest": "7 Dec 2026",
-      "next": "21 Dec 2026"
+      "latest": "21 Dec 2026",
+      "next": "4 Jan 2027"
     },
     "startDate": "22 Nov 2021",
     "benchmark": {
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.4,
+      "cagr": 10.13,
       "maxDd": -18.0,
-      "growth": 165.0,
+      "growth": 163.0,
       "monthly": [
         {
           "y": 2021,
@@ -6608,7 +6604,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -6634,15 +6630,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 17.31,
+      "cagr": 16.97,
       "maxDd": -20.7,
-      "model": 224.0
+      "model": 222.0
     },
     "trades": {
       "count": 357,
@@ -6678,17 +6674,17 @@
     "kind": "Hybrid",
     "name": "Large Mid Hybrid",
     "universe": "Nifty LargeMidCap 250, 15 stocks plus a debt fund, every 2 weeks",
-    "cagr": 18.57,
+    "cagr": 18.26,
     "maxDd": -19.6,
     "minimum": "₹3L",
     "slug": "large-mid-hybrid",
-    "summary": "Large Mid Hybrid is an AKNA Capital index that holds 15 stocks from the Nifty LargeMidCap 250, ranked by momentum, with 20% in debt, rebalanced every 2 weeks. Model CAGR 18.6% (back tested, as of 14 Dec 2026), minimum about ₹3,00,000 (as of 14 Dec 2026), moderate risk band.",
-    "backtest": "18.57% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −19.61%. Not a promise of future returns.",
+    "summary": "Large Mid Hybrid is an AKNA Capital index that holds 15 stocks from the Nifty LargeMidCap 250, ranked by momentum, with 20% in debt, rebalanced every 2 weeks. Model CAGR 18.3% (back tested, as of 21 Dec 2026), minimum about ₹3,00,000 (as of 21 Dec 2026), moderate risk band.",
+    "backtest": "18.26% a year since inception on 22 Nov 2021, to 21 Dec 2026, against 10.13% for the Nifty 500 over the same window. Deepest fall −19.61%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "14 Dec 2026",
-      "model": 237.0,
-      "nifty": 162.0
+      "end": "21 Dec 2026",
+      "model": 234.0,
+      "nifty": 160.0
     },
     "calendar": [
       {
@@ -6718,8 +6714,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": 0.3
+        "note": "to 21 Dec",
+        "ret": -0.8
       }
     ],
     "monthly": [
@@ -7026,7 +7022,7 @@
       {
         "y": 2026,
         "m": 12,
-        "r": 1.13
+        "r": 0.12
       }
     ],
     "drawdowns": [
@@ -7043,7 +7039,7 @@
       {
         "depth": -12.34,
         "when": "1 Mar 2026, not yet recovered",
-        "days": "288 days so far"
+        "days": "295 days so far"
       },
       {
         "depth": -10.62,
@@ -7060,18 +7056,18 @@
       {
         "label": "Any 1 year, return",
         "worst": -8.9,
-        "median": 16.7,
+        "median": 16.6,
         "best": 84.2,
         "positive": 85,
-        "windows": 213
+        "windows": 214
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 11.8,
+        "worst": 10.7,
         "median": 25.2,
         "best": 32.4,
         "positive": 100,
-        "windows": 109
+        "windows": 110
       }
     ],
     "holdingCount": 16,
@@ -7080,21 +7076,6 @@
         "sym": "LIQUIDCASE",
         "weight": 20.0,
         "tag": "Debt"
-      },
-      {
-        "sym": "LAURUSLABS",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "FEDERALBNK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "PAYTM",
-        "weight": 5.33,
-        "tag": null
       },
       {
         "sym": "COFORGE",
@@ -7107,32 +7088,7 @@
         "tag": null
       },
       {
-        "sym": "AUROPHARMA",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "MCX",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "KOTAKBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "TECHM",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "LTTS",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
+        "sym": "ICICIBANK",
         "weight": 5.33,
         "tag": null
       },
@@ -7142,17 +7098,57 @@
         "tag": null
       },
       {
-        "sym": "ICICIBANK",
+        "sym": "KOTAKBANK",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "ANTHEM",
+        "sym": "LAURUSLABS",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "LTTS",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "MCX",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "PNB",
         "weight": 5.33,
         "tag": null
       },
       {
         "sym": "PRESTIGE",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "TECHM",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "GLENMARK",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "ITCHOTELS",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "PHOENIXLTD",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "MOTILALOFS",
         "weight": 5.33,
         "tag": null
       }
@@ -7170,10 +7166,10 @@
     "sectors": [
       {
         "name": "Financial Services",
-        "weight": 32.0
+        "weight": 26.6
       },
       {
-        "name": "Healthcare",
+        "name": "Consumer Services",
         "weight": 16.0
       },
       {
@@ -7181,27 +7177,27 @@
         "weight": 16.0
       },
       {
-        "name": "Consumer Services",
+        "name": "Healthcare",
         "weight": 10.7
       },
       {
         "name": "Realty",
-        "weight": 5.3
+        "weight": 10.7
       }
     ],
     "rebalances": {
       "count": "132",
-      "latest": "7 Dec 2026",
-      "next": "21 Dec 2026"
+      "latest": "21 Dec 2026",
+      "next": "4 Jan 2027"
     },
     "startDate": "22 Nov 2021",
     "benchmark": {
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.4,
+      "cagr": 10.13,
       "maxDd": -18.0,
-      "growth": 165.0,
+      "growth": 163.0,
       "monthly": [
         {
           "y": 2021,
@@ -7506,7 +7502,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -7532,15 +7528,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 15.85,
+      "cagr": 15.55,
       "maxDd": -20.9,
-      "model": 211.0
+      "model": 208.0
     },
     "trades": {
       "count": 357,
@@ -7576,17 +7572,17 @@
     "kind": "Thematic",
     "name": "Energy Basket",
     "universe": "CNX Energy, 10 stocks, every 6 weeks",
-    "cagr": 32.34,
+    "cagr": 32.47,
     "maxDd": -34.6,
     "minimum": "₹15K",
     "slug": "energy-basket",
-    "summary": "Energy Basket is an AKNA Capital index that holds 10 stocks from the CNX Energy, ranked by price momentum, rebalanced every 6 weeks. Model CAGR 32.3% (back tested, as of 14 Dec 2026), minimum about ₹15,000 (as of 14 Dec 2026), high risk band.",
-    "backtest": "32.34% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −34.61%. Not a promise of future returns.",
+    "summary": "Energy Basket is an AKNA Capital index that holds 10 stocks from the CNX Energy, ranked by price momentum, rebalanced every 6 weeks. Model CAGR 32.5% (back tested, as of 21 Dec 2026), minimum about ₹15,000 (as of 21 Dec 2026), high risk band.",
+    "backtest": "32.47% a year since inception on 22 Nov 2021, to 21 Dec 2026, against 10.13% for the Nifty 500 over the same window. Deepest fall −34.61%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "14 Dec 2026",
-      "model": 413.0,
-      "nifty": 162.0
+      "end": "21 Dec 2026",
+      "model": 417.0,
+      "nifty": 160.0
     },
     "calendar": [
       {
@@ -7616,8 +7612,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": 6.2
+        "note": "to 21 Dec",
+        "ret": 7.4
       }
     ],
     "monthly": [
@@ -7924,7 +7920,7 @@
       {
         "y": 2026,
         "m": 12,
-        "r": -0.3
+        "r": 0.76
       }
     ],
     "drawdowns": [
@@ -7941,7 +7937,7 @@
       {
         "depth": -18.35,
         "when": "31 May 2026, not yet recovered",
-        "days": "197 days so far"
+        "days": "204 days so far"
       },
       {
         "depth": -18.0,
@@ -7958,18 +7954,18 @@
       {
         "label": "Any 1 year, return",
         "worst": -21.5,
-        "median": 18.8,
+        "median": 18.6,
         "best": 183.4,
         "positive": 83,
-        "windows": 213
+        "windows": 214
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 20.5,
-        "median": 43.1,
+        "worst": 19.6,
+        "median": 42.9,
         "best": 60.2,
         "positive": 100,
-        "windows": 109
+        "windows": 110
       }
     ],
     "holdingCount": 10,
@@ -8055,9 +8051,9 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.4,
+      "cagr": 10.13,
       "maxDd": -18.0,
-      "growth": 165.0,
+      "growth": 163.0,
       "monthly": [
         {
           "y": 2021,
@@ -8362,7 +8358,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -8388,15 +8384,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 31.72,
+      "cagr": 31.86,
       "maxDd": -34.7,
-      "model": 403.0
+      "model": 407.0
     },
     "trades": {
       "count": 31,
@@ -8432,17 +8428,17 @@
     "kind": "Momentum",
     "name": "Focused Largecap 15",
     "universe": "Nifty 100, 15 stocks, every 2 weeks",
-    "cagr": 12.34,
+    "cagr": 11.82,
     "maxDd": -25.5,
     "minimum": "₹2L",
     "slug": "focused-largecap-15",
-    "summary": "Focused Largecap 15 is an AKNA Capital index that holds 15 stocks from the Nifty 100, ranked by price momentum, rebalanced every 2 weeks. Model CAGR 12.3% (back tested, as of 14 Dec 2026), minimum about ₹2,00,000 (as of 14 Dec 2026), moderately high risk band.",
-    "backtest": "12.34% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −25.50%. Not a promise of future returns.",
+    "summary": "Focused Largecap 15 is an AKNA Capital index that holds 15 stocks from the Nifty 100, ranked by price momentum, rebalanced every 2 weeks. Model CAGR 11.8% (back tested, as of 21 Dec 2026), minimum about ₹2,00,000 (as of 21 Dec 2026), moderately high risk band.",
+    "backtest": "11.82% a year since inception on 22 Nov 2021, to 21 Dec 2026, against 10.13% for the Nifty 500 over the same window. Deepest fall −25.50%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "14 Dec 2026",
-      "model": 180.0,
-      "nifty": 162.0
+      "end": "21 Dec 2026",
+      "model": 176.0,
+      "nifty": 160.0
     },
     "calendar": [
       {
@@ -8472,8 +8468,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": -5.5
+        "note": "to 21 Dec",
+        "ret": -7.5
       }
     ],
     "monthly": [
@@ -8780,14 +8776,14 @@
       {
         "y": 2026,
         "m": 12,
-        "r": -0.17
+        "r": -2.26
       }
     ],
     "drawdowns": [
       {
         "depth": -25.5,
         "when": "29 Sep 2024, not yet recovered",
-        "days": "806 days so far"
+        "days": "813 days so far"
       },
       {
         "depth": -16.01,
@@ -8814,29 +8810,74 @@
       {
         "label": "Any 1 year, return",
         "worst": -16.0,
-        "median": 5.2,
+        "median": 4.7,
         "best": 73.8,
-        "positive": 65,
-        "windows": 213
+        "positive": 64,
+        "windows": 214
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 8.2,
+        "worst": 6.4,
         "median": 16.6,
         "best": 26.0,
         "positive": 100,
-        "windows": 109
+        "windows": 110
       }
     ],
     "holdingCount": 15,
     "holdings": [
       {
-        "sym": "MOTHERSON",
+        "sym": "BHARTIARTL",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "DLF",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "DRREDDY",
         "weight": 6.67,
         "tag": null
       },
       {
         "sym": "ETERNAL",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "HCLTECH",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "HDFCBANK",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "ICICIBANK",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "KOTAKBANK",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "PNB",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "SBIN",
+        "weight": 6.67,
+        "tag": null
+      },
+      {
+        "sym": "TECHM",
         "weight": 6.67,
         "tag": null
       },
@@ -8851,57 +8892,12 @@
         "tag": null
       },
       {
-        "sym": "DLF",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "KOTAKBANK",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "TECHM",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "HCLTECH",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "DRREDDY",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "BHARTIARTL",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "ICICIBANK",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
         "sym": "WIPRO",
         "weight": 6.67,
         "tag": null
       },
       {
-        "sym": "SBIN",
-        "weight": 6.67,
-        "tag": null
-      },
-      {
-        "sym": "HDFCBANK",
+        "sym": "BANKBARODA",
         "weight": 6.67,
         "tag": null
       }
@@ -8915,7 +8911,7 @@
     "sectors": [
       {
         "name": "Financial Services",
-        "weight": 40.0
+        "weight": 46.7
       },
       {
         "name": "Information Technology",
@@ -8923,7 +8919,7 @@
       },
       {
         "name": "Automobile and Auto Components",
-        "weight": 13.3
+        "weight": 6.7
       },
       {
         "name": "Consumer Services",
@@ -8944,17 +8940,17 @@
     ],
     "rebalances": {
       "count": "132",
-      "latest": "7 Dec 2026",
-      "next": "21 Dec 2026"
+      "latest": "21 Dec 2026",
+      "next": "4 Jan 2027"
     },
     "startDate": "22 Nov 2021",
     "benchmark": {
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.4,
+      "cagr": 10.13,
       "maxDd": -18.0,
-      "growth": 165.0,
+      "growth": 163.0,
       "monthly": [
         {
           "y": 2021,
@@ -9259,7 +9255,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -9285,15 +9281,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 10.38,
+      "cagr": 9.88,
       "maxDd": -28.0,
-      "model": 165.0
+      "model": 161.0
     },
     "trades": {
       "count": 213,
@@ -9333,11 +9329,11 @@
     "maxDd": 0,
     "minimum": "₹42K",
     "slug": "healthcare-basket",
-    "summary": "Healthcare Basket is an AKNA Capital index that holds 10 stocks from the Nifty MidSmall Healthcare, ranked by price momentum, rebalanced every 8 weeks. Past results are not shown yet (back tested, as of 14 Dec 2026), minimum about ₹42,000 (as of 14 Dec 2026), high risk band.",
+    "summary": "Healthcare Basket is an AKNA Capital index that holds 10 stocks from the Nifty MidSmall Healthcare, ranked by price momentum, rebalanced every 8 weeks. Past results are not shown yet (back tested, as of 21 Dec 2026), minimum about ₹42,000 (as of 21 Dec 2026), high risk band.",
     "backtest": "Past results are not shown: who was in this basket's index on past dates is not known yet.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "14 Dec 2026",
+      "end": "21 Dec 2026",
       "model": 0.0,
       "nifty": 0.0
     },
@@ -9435,17 +9431,17 @@
     "kind": "Multi asset",
     "name": "Large Cap Multi Asset",
     "universe": "Nifty 100, 15 stocks plus a debt fund and a gold fund, every 2 weeks",
-    "cagr": 12.64,
+    "cagr": 12.21,
     "maxDd": -18.1,
     "minimum": "₹3L",
     "slug": "largecap-multi-asset",
-    "summary": "Large Cap Multi Asset is an AKNA Capital index that holds 15 stocks from the Nifty 100, ranked by momentum, with 10% in debt and 10% in gold, rebalanced every 2 weeks. Model CAGR 12.6% (back tested, as of 14 Dec 2026), minimum about ₹3,00,000 (as of 14 Dec 2026), moderately high risk band.",
-    "backtest": "12.64% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −18.14%. Not a promise of future returns.",
+    "summary": "Large Cap Multi Asset is an AKNA Capital index that holds 15 stocks from the Nifty 100, ranked by momentum, with 10% in debt and 10% in gold, rebalanced every 2 weeks. Model CAGR 12.2% (back tested, as of 21 Dec 2026), minimum about ₹3,00,000 (as of 21 Dec 2026), moderately high risk band.",
+    "backtest": "12.21% a year since inception on 22 Nov 2021, to 21 Dec 2026, against 10.13% for the Nifty 500 over the same window. Deepest fall −18.14%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "14 Dec 2026",
-      "model": 183.0,
-      "nifty": 162.0
+      "end": "21 Dec 2026",
+      "model": 179.0,
+      "nifty": 160.0
     },
     "calendar": [
       {
@@ -9475,8 +9471,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": -4.6
+        "note": "to 21 Dec",
+        "ret": -6.2
       }
     ],
     "monthly": [
@@ -9783,14 +9779,14 @@
       {
         "y": 2026,
         "m": 12,
-        "r": -0.03
+        "r": -1.74
       }
     ],
     "drawdowns": [
       {
         "depth": -17.37,
         "when": "1 Mar 2026, not yet recovered",
-        "days": "288 days so far"
+        "days": "295 days so far"
       },
       {
         "depth": -16.21,
@@ -9820,15 +9816,15 @@
         "median": 7.4,
         "best": 61.5,
         "positive": 79,
-        "windows": 213
+        "windows": 214
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 9.9,
+        "worst": 8.4,
         "median": 17.0,
         "best": 23.6,
         "positive": 100,
-        "windows": 109
+        "windows": 110
       }
     ],
     "holdingCount": 17,
@@ -9844,12 +9840,57 @@
         "tag": "Gold"
       },
       {
-        "sym": "MOTHERSON",
+        "sym": "BHARTIARTL",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "DLF",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "DRREDDY",
         "weight": 5.33,
         "tag": null
       },
       {
         "sym": "ETERNAL",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "HCLTECH",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "HDFCBANK",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "ICICIBANK",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "KOTAKBANK",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "PNB",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "SBIN",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "TECHM",
         "weight": 5.33,
         "tag": null
       },
@@ -9864,57 +9905,12 @@
         "tag": null
       },
       {
-        "sym": "DLF",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "KOTAKBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "TECHM",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "HCLTECH",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "DRREDDY",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "BHARTIARTL",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "ICICIBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
         "sym": "WIPRO",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "SBIN",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "HDFCBANK",
+        "sym": "BANKBARODA",
         "weight": 5.33,
         "tag": null
       }
@@ -9936,7 +9932,7 @@
     "sectors": [
       {
         "name": "Financial Services",
-        "weight": 32.0
+        "weight": 37.3
       },
       {
         "name": "Information Technology",
@@ -9944,7 +9940,7 @@
       },
       {
         "name": "Automobile and Auto Components",
-        "weight": 10.7
+        "weight": 5.3
       },
       {
         "name": "Consumer Services",
@@ -9965,17 +9961,17 @@
     ],
     "rebalances": {
       "count": "132",
-      "latest": "7 Dec 2026",
-      "next": "21 Dec 2026"
+      "latest": "21 Dec 2026",
+      "next": "4 Jan 2027"
     },
     "startDate": "22 Nov 2021",
     "benchmark": {
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.4,
+      "cagr": 10.13,
       "maxDd": -18.0,
-      "growth": 165.0,
+      "growth": 163.0,
       "monthly": [
         {
           "y": 2021,
@@ -10280,7 +10276,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -10306,15 +10302,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 11.06,
+      "cagr": 10.64,
       "maxDd": -18.8,
-      "model": 170.0
+      "model": 167.0
     },
     "trades": {
       "count": 213,
@@ -10350,17 +10346,17 @@
     "kind": "Hybrid",
     "name": "Largecap Hybrid",
     "universe": "Nifty 100, 15 stocks plus a debt fund, every 2 weeks",
-    "cagr": 11.08,
+    "cagr": 10.67,
     "maxDd": -19.9,
     "minimum": "₹2L",
     "slug": "largecap-hybrid",
-    "summary": "Largecap Hybrid is an AKNA Capital index that holds 15 stocks from the Nifty 100, ranked by momentum, with 20% in debt, rebalanced every 2 weeks. Model CAGR 11.1% (back tested, as of 14 Dec 2026), minimum about ₹2,00,000 (as of 14 Dec 2026), moderately high risk band.",
-    "backtest": "11.08% a year since inception on 22 Nov 2021, to 14 Dec 2026, against 10.40% for the Nifty 500 over the same window. Deepest fall −19.92%. Not a promise of future returns.",
+    "summary": "Largecap Hybrid is an AKNA Capital index that holds 15 stocks from the Nifty 100, ranked by momentum, with 20% in debt, rebalanced every 2 weeks. Model CAGR 10.7% (back tested, as of 21 Dec 2026), minimum about ₹2,00,000 (as of 21 Dec 2026), moderately high risk band.",
+    "backtest": "10.67% a year since inception on 22 Nov 2021, to 21 Dec 2026, against 10.13% for the Nifty 500 over the same window. Deepest fall −19.92%. Not a promise of future returns.",
     "growth": {
       "start": "22 Nov 2021",
-      "end": "14 Dec 2026",
-      "model": 170.0,
-      "nifty": 162.0
+      "end": "21 Dec 2026",
+      "model": 167.0,
+      "nifty": 160.0
     },
     "calendar": [
       {
@@ -10390,8 +10386,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": -3.7
+        "note": "to 21 Dec",
+        "ret": -5.3
       }
     ],
     "monthly": [
@@ -10698,14 +10694,14 @@
       {
         "y": 2026,
         "m": 12,
-        "r": -0.09
+        "r": -1.76
       }
     ],
     "drawdowns": [
       {
         "depth": -19.92,
         "when": "29 Sep 2024, not yet recovered",
-        "days": "806 days so far"
+        "days": "813 days so far"
       },
       {
         "depth": -12.78,
@@ -10732,18 +10728,18 @@
       {
         "label": "Any 1 year, return",
         "worst": -12.7,
-        "median": 5.4,
+        "median": 5.1,
         "best": 59.4,
         "positive": 69,
-        "windows": 213
+        "windows": 214
       },
       {
         "label": "Any 3 years, CAGR",
-        "worst": 7.8,
+        "worst": 6.3,
         "median": 14.5,
         "best": 22.1,
         "positive": 100,
-        "windows": 109
+        "windows": 110
       }
     ],
     "holdingCount": 16,
@@ -10754,12 +10750,57 @@
         "tag": "Debt"
       },
       {
-        "sym": "MOTHERSON",
+        "sym": "BHARTIARTL",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "DLF",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "DRREDDY",
         "weight": 5.33,
         "tag": null
       },
       {
         "sym": "ETERNAL",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "HCLTECH",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "HDFCBANK",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "ICICIBANK",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "KOTAKBANK",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "PNB",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "SBIN",
+        "weight": 5.33,
+        "tag": null
+      },
+      {
+        "sym": "TECHM",
         "weight": 5.33,
         "tag": null
       },
@@ -10774,57 +10815,12 @@
         "tag": null
       },
       {
-        "sym": "DLF",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "KOTAKBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "TECHM",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "HCLTECH",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "DRREDDY",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "PNB",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "BHARTIARTL",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "ICICIBANK",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
         "sym": "WIPRO",
         "weight": 5.33,
         "tag": null
       },
       {
-        "sym": "SBIN",
-        "weight": 5.33,
-        "tag": null
-      },
-      {
-        "sym": "HDFCBANK",
+        "sym": "BANKBARODA",
         "weight": 5.33,
         "tag": null
       }
@@ -10842,7 +10838,7 @@
     "sectors": [
       {
         "name": "Financial Services",
-        "weight": 32.0
+        "weight": 37.3
       },
       {
         "name": "Information Technology",
@@ -10850,7 +10846,7 @@
       },
       {
         "name": "Automobile and Auto Components",
-        "weight": 10.7
+        "weight": 5.3
       },
       {
         "name": "Consumer Services",
@@ -10871,17 +10867,17 @@
     ],
     "rebalances": {
       "count": "132",
-      "latest": "7 Dec 2026",
-      "next": "21 Dec 2026"
+      "latest": "21 Dec 2026",
+      "next": "4 Jan 2027"
     },
     "startDate": "22 Nov 2021",
     "benchmark": {
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 10.4,
+      "cagr": 10.13,
       "maxDd": -18.0,
-      "growth": 165.0,
+      "growth": 163.0,
       "monthly": [
         {
           "y": 2021,
@@ -11186,7 +11182,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -11212,15 +11208,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 9.49,
+      "cagr": 9.09,
       "maxDd": -22.1,
-      "model": 158.0
+      "model": 156.0
     },
     "trades": {
       "count": 213,
@@ -11256,17 +11252,17 @@
     "kind": "Multi asset",
     "name": "Allcap Multi Asset",
     "universe": "Nifty Total Market, 15 stocks plus a debt fund and a gold fund, every 8 weeks",
-    "cagr": 15.38,
+    "cagr": 15.72,
     "maxDd": -17.6,
     "minimum": "₹3L",
     "slug": "allcap-multi-asset",
-    "summary": "Allcap Multi Asset is an AKNA Capital index that holds 15 stocks from the Nifty Total Market, ranked by momentum, with 10% in debt and 10% in gold, rebalanced every 8 weeks. Model CAGR 15.4% (back tested, as of 14 Dec 2026), minimum about ₹3,00,000 (as of 14 Dec 2026), moderately high risk band.",
-    "backtest": "15.38% a year since inception on 18 Nov 2024, to 14 Dec 2026, against 3.20% for the Nifty 500 over the same window. Deepest fall −17.59%. Not a promise of future returns.",
+    "summary": "Allcap Multi Asset is an AKNA Capital index that holds 15 stocks from the Nifty Total Market, ranked by momentum, with 10% in debt and 10% in gold, rebalanced every 8 weeks. Model CAGR 15.7% (back tested, as of 21 Dec 2026), minimum about ₹3,00,000 (as of 21 Dec 2026), moderately high risk band.",
+    "backtest": "15.72% a year since inception on 18 Nov 2024, to 21 Dec 2026, against 2.57% for the Nifty 500 over the same window. Deepest fall −17.59%. Not a promise of future returns.",
     "growth": {
       "start": "18 Nov 2024",
-      "end": "14 Dec 2026",
-      "model": 134.0,
-      "nifty": 111.0
+      "end": "21 Dec 2026",
+      "model": 136.0,
+      "nifty": 109.0
     },
     "calendar": [
       {
@@ -11281,8 +11277,8 @@
       },
       {
         "year": "2026",
-        "note": "to 14 Dec",
-        "ret": 39.3
+        "note": "to 21 Dec",
+        "ret": 40.5
       }
     ],
     "monthly": [
@@ -11409,7 +11405,7 @@
       {
         "y": 2026,
         "m": 12,
-        "r": 3.05
+        "r": 3.99
       }
     ],
     "drawdowns": [
@@ -11421,7 +11417,7 @@
       {
         "depth": -11.22,
         "when": "11 Oct 2026, not yet recovered",
-        "days": "64 days so far"
+        "days": "71 days so far"
       },
       {
         "depth": -10.58,
@@ -11446,7 +11442,7 @@
         "median": 23.8,
         "best": 49.2,
         "positive": 86,
-        "windows": 57
+        "windows": 58
       }
     ],
     "holdingCount": 17,
@@ -11603,9 +11599,9 @@
       "name": "Nifty 500",
       "note": "Nifty 500 is a broad market index, so it is not the closest match for every basket. Its figures leave out dividends and have no charges taken off.",
       "proxy": true,
-      "cagr": 3.2,
+      "cagr": 2.57,
       "maxDd": -14.2,
-      "growth": 107.0,
+      "growth": 105.0,
       "monthly": [
         {
           "y": 2024,
@@ -11730,7 +11726,7 @@
         {
           "y": 2026,
           "m": 12,
-          "r": -0.68
+          "r": -1.94
         }
       ],
       "calendar": [
@@ -11744,15 +11740,15 @@
         },
         {
           "year": "2026",
-          "ret": 1.5
+          "ret": 0.2
         }
       ]
     },
     "tested": true,
     "net": {
-      "cagr": 14.19,
+      "cagr": 14.55,
       "maxDd": -17.7,
-      "model": 132.0
+      "model": 133.0
     },
     "trades": {
       "count": 57,
