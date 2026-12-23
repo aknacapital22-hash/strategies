@@ -1,4 +1,4 @@
-import { isOnSale } from "@/lib/offer";
+import { isContactOnly, isOnSale } from "@/lib/offer";
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -80,7 +80,8 @@ async function Account() {
                     <ConfirmButton message={`Cancel your ${s.name} subscription? You will lose access to its holdings straight away.`} className="btn btn-ghost !min-h-0 !py-1.5 text-xs">Cancel</ConfirmButton>
                   </form>
                 )}
-                {!on && !pend && mine.kind !== "pending" && isOnSale(s.slug) && <Link href={`/subscribe/${s.slug}`} className="btn btn-primary !min-h-0 !py-2">{mine.kind === "expired" ? "Renew" : "Subscribe"}</Link>}
+                {!on && isContactOnly(s.slug) && <Link href={`/strategies/${s.slug}#holdings`} className="btn btn-primary !min-h-0 !py-2">Contact us</Link>}
+                {!on && !pend && mine.kind !== "pending" && isOnSale(s.slug) && !isContactOnly(s.slug) && <Link href={`/subscribe/${s.slug}`} className="btn btn-primary !min-h-0 !py-2">{mine.kind === "expired" ? "Renew" : "Subscribe"}</Link>}
               </div>
             </li>
           );

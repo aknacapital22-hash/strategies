@@ -1,4 +1,4 @@
-import { isOnSale } from "@/lib/offer";
+import { isContactOnly, isOnSale } from "@/lib/offer";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -12,7 +12,7 @@ import { BASKET_PLANS, NOTIFY_LINE, SAVING_ON_MONTHLY, TWELVE_MONTHS, dateIN, in
 export const metadata = { title: "Subscribe to a basket", robots: { index: false, follow: true } };
 
 export function generateStaticParams() {
-  return strategies.filter((s) => isOnSale(s.slug)).map((s) => ({ slug: s.slug }));
+  return strategies.filter((s) => isOnSale(s.slug) && !isContactOnly(s.slug)).map((s) => ({ slug: s.slug }));
 }
 
 const includes = [
@@ -28,6 +28,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ slug: string 
   const wanted = isBasketPlan(asked) ? asked : "year";
   const s = strategies.find((x) => x.slug === slug);
   if (!s || !isOnSale(slug)) notFound();
+  if (isContactOnly(slug)) redirect(`/strategies/${slug}#holdings`); // no listed price: access is arranged with the business team
   const here = `/subscribe/${slug}`;
   const { user, state } = await getBasket(slug);
   // One short path: sign up (or log in) comes back here, then a single click subscribes.

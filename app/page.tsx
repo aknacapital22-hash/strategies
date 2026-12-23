@@ -36,7 +36,7 @@ const more: [string, string, string][] = [
 export default function Home() {
   const list = [...forSale].sort((a, b) => b.cagr - a.cagr);
   const cards = list.map(cardData);
-  const tested = list.filter((s) => s.tested); // only these have past results to draw or compare
+  const tested = list.filter((s) => s.tested && s.slug !== "us-momentum-15"); // only these have past results to draw or compare; the US basket is measured against the S&P 500, not the Nifty, so it is left out of the Nifty race
   const testedCards = cards.filter((c) => c.tested);
   const best = testedCards.reduce((a, b) => (b.value > a.value ? b : a));
 

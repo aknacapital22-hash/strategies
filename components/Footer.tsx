@@ -9,7 +9,7 @@ import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/payment";
 
 const cols = [
-  { h: "Product", l: [["How it works", "/product"], ["All baskets", "/strategies"], ["My baskets", "/portfolios"], ["Pricing", "/pricing"]] },
+  { h: "Product", l: [["How it works", "/product"], ["All baskets", "/strategies"], ["My baskets", "/portfolios"], ["Pricing", "/pricing"], ["US stocks", "/us-stocks"]] },
   { h: "Learn", l: [["Learn hub", "/learn"], ["Blog", "/blog"], ["See what suits you", "/start"]] },
   { h: "Company", l: [["About", "/about"], ["Log in", "/login"]] },
 ];

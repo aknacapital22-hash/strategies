@@ -43,6 +43,7 @@ export const llmsIndex = () => `${intro()}
 ${[
   link("All baskets", "/strategies", "every basket with its back-tested results, risk level and starting amount"),
   link("How it works", "/product", "the six steps from choosing a basket to placing orders"),
+  link("US stocks", "/us-stocks", "how Indian investors can invest in US stocks, and the US Momentum 15 basket (contact the business team for access, no listed price)"),
   link("Pricing", "/pricing", "plans, costs and pricing questions"),
   link("Help me choose", "/start", "a three-question finder"),
   link("Learn", "/learn", "short lessons and definitions of money words"),

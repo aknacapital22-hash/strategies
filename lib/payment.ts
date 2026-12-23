@@ -11,5 +11,11 @@ export const upiLink = (amount: number, note: string) =>
 
 export const whatsappLink = (message: string) => `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(message)}`;
 
+/** WhatsApp and email links for asking the business team about a basket that has no listed price. */
+export const basketContact = (name: string) => {
+  const text = `Hi, I would like access to the ${name} basket. Please share the details.`;
+  return { whatsapp: whatsappLink(text), email: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Access to ${name}`)}&body=${encodeURIComponent(text)}` };
+};
+
 /** Short, readable request code shown to the user and the admin. */
 export const shortId = (id: string) => id.replace(/-/g, "").slice(0, 8).toUpperCase();

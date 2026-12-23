@@ -59,20 +59,20 @@ class Scorer:
         return self.score.iloc[i]
 
 
-def eligible(raw, date, symbols, max_price):
+def eligible(raw, date, symbols, max_price, suffix=".NS"):
     i = raw.index.searchsorted(date, side="right") - 1
     px = raw.iloc[i]
-    ok = [s + ".NS" for s in symbols if (s + ".NS") in px.index]
+    ok = [s + suffix for s in symbols if (s + suffix) in px.index]
     px = px[ok].dropna()
     px = px[px < max_price] if max_price else px
     return list(px.index)
 
 
-def pick(scorer, raw, date, symbols, max_price, n, incumbents=(), buffer=0, cap=None):
+def pick(scorer, raw, date, symbols, max_price, n, incumbents=(), buffer=0, cap=None, suffix=".NS"):
     """Top n by score. With buffer > 0 an incumbent stays while its rank is within n + buffer.
     With cap set, at most `cap` held stocks are replaced in one update, the worst ranked first. A held stock that can
     no longer be bought (left the list, too dear, no score) is always replaced and does not count towards the cap."""
-    names = eligible(raw, date, symbols, max_price)
+    names = eligible(raw, date, symbols, max_price, suffix)
     sc = scorer.at(date)[names].dropna().sort_values(ascending=False)
     rk = list(sc.index)
     keep = [p for p in incumbents if p in rk[: n + buffer]] if buffer else []

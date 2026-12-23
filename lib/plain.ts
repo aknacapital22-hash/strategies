@@ -53,6 +53,7 @@ const ABOUT: Record<string, string> = {
   "largecap-multi-asset": "Shares of large companies, plus a debt fund and a gold fund.",
   "largecap-hybrid": "Shares of large companies, plus a debt fund.",
   "allcap-multi-asset": "Shares of all sizes of company, plus a debt fund and a gold fund.",
+  "us-momentum-15": "Shares picked from the 500 largest US companies, priced in rupees.",
 };
 export const aboutBasket = (slug: string) => ABOUT[slug] ?? "A ready-made list of shares that follows fixed rules.";
 

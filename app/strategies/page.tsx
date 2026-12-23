@@ -11,7 +11,7 @@ import StrategyExplorer from "@/components/StrategyExplorer";
 import Words from "@/components/Words";
 
 const TITLE = `${forSale.length} Rules-Based Stock Baskets: Returns and Risk`;
-const DESCRIPTION = `Compare ${forSale.length} rules-based Indian stock baskets: back-tested growth, index comparison, risk level and starting amount. Past data, not a promise.`;
+const DESCRIPTION = `Compare ${forSale.length} rules-based stock baskets, mostly Indian: back-tested growth, index comparison, risk level and starting amount. Past data, not a promise.`;
 export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: "/strategies" });
 
 export default function Strategies() {

@@ -165,6 +165,9 @@ def main():
     latest = E.raw.ffill().iloc[-1]
     prices = {c.replace(".NS", ""): round(float(v), 2) for c, v in latest.items() if v == v}
     results, compared, revised = load_module("ledger").freeze(published, computed, prices)
+    US = "us-momentum-15"  # built by us_basket.py, not by this engine: carry it through untouched
+    if US in published:
+        results[US] = published[US]
     reviewed = os.environ.get("REVIEWED") == "true"  # a person has looked at it and approved this run
     if compared >= 20 and revised / compared > MAX_REVISED and not reviewed:
         json.dump(published, open(path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
@@ -176,6 +179,9 @@ def main():
     out = []
     for old in site:
         slug = old["slug"]
+        if slug == US:
+            out.append(old)
+            continue
         net_nav, count, gross_nav = E.RUNS[slug]
         out.append({**entry(old, gross_nav, count, results[slug], E.broad, net_nav), "trades": E.TRADES[slug]})
     json.dump(out, open(SITE, "w", encoding="utf8"), ensure_ascii=False, indent=2)

@@ -15,8 +15,8 @@ export async function loadBasketViews(slug: string): Promise<BasketViews | null>
   const viewer = await getBasket(s.slug); // looked up once: each lookup is a call to the backend and the database
   const { state } = viewer;
   return {
-    hero: <HeroView slug={s.slug} state={state} />,
-    bar: <BarView slug={s.slug} state={state} />,
+    hero: <HeroView slug={s.slug} state={state} name={s.name} />,
+    bar: <BarView slug={s.slug} state={state} name={s.name} />,
     banner: <BannerView slug={s.slug} name={s.name} state={state} />,
     holdings: <HoldingsGate slug={s.slug} returnTo={`/strategies/${s.slug}#holdings`} viewer={viewer} />,
   };

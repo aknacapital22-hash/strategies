@@ -6,7 +6,7 @@ import { SELECTION_NOTE, isOnSale } from "@/lib/offer";
 import { NOT_SHOWN, PAST_LISTS_NOTE, PAST_NOTE, RULES_NOTE, aboutBasket, duration, howOften, kindWord, lakh, riskWord } from "@/lib/plain";
 import OpenOnJump from "@/components/OpenOnJump";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbs, graph, isoDate, pageMeta, webPage } from "@/lib/seo";
+import { breadcrumbs, faqPage, graph, isoDate, pageMeta, webPage } from "@/lib/seo";
 import Words from "@/components/Words";
 import SectionNav from "@/components/SectionNav";
 import { BannerView, BarView, HeroView } from "@/components/BasketCta";
@@ -18,6 +18,7 @@ import NextRebalance from "@/components/NextRebalance";
 import PastTrades from "@/components/PastTrades";
 import { Locked } from "@/components/HoldingsGate";
 import { FallBars, RiskMeter, RollingRange, YearBars } from "@/components/Bars";
+import { US_BASKET_DESCRIPTION, US_BASKET_TITLE, US_FAQS, US_PATH, US_SLUG } from "@/lib/usBasket";
 import type { ReactNode } from "react";
 
 export function generateStaticParams() {
@@ -26,6 +27,7 @@ export function generateStaticParams() {
 
 /** Search title, description and address for one basket. */
 function seoFor(s: (typeof strategies)[number]) {
+  if (s.slug === US_SLUG) return { title: US_BASKET_TITLE, description: US_BASKET_DESCRIPTION, path: `/strategies/${s.slug}` };
   const kind = /basket$/i.test(s.name) ? s.name : `${s.name} Stock Basket`;
   return {
     title: `${kind}: Past Returns and Risk`,
@@ -114,6 +116,7 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
       <JsonLd data={graph(
         { ...webPage("WebPage", seo.title, seo.description, seo.path), dateModified: isoDate(DATA_AS_OF) },
         breadcrumbs(["All baskets", "/strategies"], [s.name, seo.path]),
+        ...(s.slug === US_SLUG ? [faqPage(US_FAQS)] : []),
       )} />
       <div className="wrap pt-8 md:pt-12">
         <Link href="/strategies" className="text-sm font-medium text-aink hover:underline">← All baskets</Link>
@@ -145,7 +148,7 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
 
             {/* The placeholder offers nothing, so a subscriber never sees "Subscribe" flash up while their plan loads. */}
             <div className="mt-6">
-              <BasketSlot name="hero" anon={<HeroView slug={s.slug} state={VISITOR} />} pending={<div className="h-[4.75rem]" aria-busy />} />
+              <BasketSlot name="hero" anon={<HeroView slug={s.slug} state={VISITOR} name={s.name} />} pending={<div className="h-[4.75rem]" aria-busy />} />
             </div>
           </div>
 
@@ -178,7 +181,7 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
       </div>
 
       <OpenOnJump />
-      <SectionNav items={(s.tested ? tabs.filter(([id]) => id !== "trades" || s.trades) : tabs.filter(([id]) => id === "holdings")) as unknown as [string, string][]} action={<BasketSlot name="bar" anon={<BarView slug={s.slug} state={VISITOR} />} pending={null} />} />
+      <SectionNav items={(s.tested ? tabs.filter(([id]) => id !== "trades" || s.trades) : tabs.filter(([id]) => id === "holdings")) as unknown as [string, string][]} action={<BasketSlot name="bar" anon={<BarView slug={s.slug} state={VISITOR} name={s.name} />} pending={null} />} />
 
       <div className="wrap pb-16">
         {s.tested && (
@@ -290,6 +293,18 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
             />
           </div>
         </section>
+
+        {s.slug === US_SLUG && (
+          <section id="faq" className="scroll-mt-32 pt-16">
+            <h2 className="h2 !text-[clamp(1.5rem,2.8vw,2rem)]">Investing in US stocks: common questions</h2>
+            <div className="mt-5 max-w-3xl divide-y divide-[var(--page-line)] rounded-2xl border border-pline">
+              {US_FAQS.map(([q, a]) => (
+                <details key={q} className="p-4"><summary className="font-semibold">{q}</summary><p className="mt-2 text-sm leading-relaxed text-pmuted">{a}</p></details>
+              ))}
+            </div>
+            <p className="mt-4 text-sm text-pmuted">Read the full guide: <Link href={US_PATH} className="font-medium text-aink hover:underline">US stocks for Indian investors</Link>.</p>
+          </section>
+        )}
 
         {others.length > 0 && (
           <section className="pt-16">

@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { isContactOnly } from "@/lib/offer";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { ALL_ACCESS, isBasketPlan, type PlanId } from "@/lib/pricing";
@@ -109,6 +110,7 @@ export async function requestSubscription(fd: FormData) {
   const slug = str(fd, "slug");
   const asked = str(fd, "plan");
   const plan: PlanId = slug === ALL_ACCESS ? "all" : isBasketPlan(asked) ? asked : "year";
+  if (isContactOnly(slug)) redirect(`/strategies/${encodeURIComponent(slug)}#holdings`); // no listed price: access is arranged with the business team
   if (!user) redirect(`/login?next=${encodeURIComponent(`/subscribe/${slug}`)}`);
   const state = basketState(user, slug, (await requestsFor(user.id)).filter((r) => r.status === "pending"));
   if (!canRequest(state)) {

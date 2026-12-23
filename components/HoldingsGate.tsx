@@ -1,4 +1,5 @@
-import { RETIRED_NOTE, isOnSale } from "@/lib/offer";
+import { RETIRED_NOTE, isContactOnly, isOnSale } from "@/lib/offer";
+import { basketContact } from "@/lib/payment";
 import Link from "next/link";
 import type { getBasket } from "@/lib/auth/basket";
 import { payHref, type BasketState } from "@/lib/subscription";
@@ -36,6 +37,8 @@ export function Locked({ slug, name, loggedIn, returnTo, state, count, next }: {
   const q = encodeURIComponent(returnTo);
   const waiting = state.kind === "pending";
   const lapsed = state.kind === "expired";
+  const contactOnly = isContactOnly(slug);
+  const contact = basketContact(name);
   return (
     <div className="card grid gap-6 p-5 md:p-8 lg:grid-cols-[1.05fr_1fr] lg:items-center">
       <div>
@@ -54,8 +57,9 @@ export function Locked({ slug, name, loggedIn, returnTo, state, count, next }: {
             ))}
           </ul>
         )}
+        {!waiting && !lapsed && contactOnly && <p className="mt-4 text-sm text-pmuted">Access to this basket is arranged with our business team. Contact us on WhatsApp or email and we will tell you how to get it.</p>}
         {!waiting && next && <p className="num mt-4 rounded-xl bg-page3 p-3 text-sm" data-next-check>📅 Next list update: <b>{dateIN(next)}</b>. With a plan, you get it by email.</p>}
-        {!waiting && (
+        {!waiting && !contactOnly && (
           <p className="num mt-5">
             <span className="text-3xl font-extrabold">About {PER_DAY} a day</span>
             <span className="mt-1 block text-sm text-pmuted">Yearly plan: {inr(PLANS.year.price)}. Or {inr(PLANS.month.price)} a month, or {inr(PLANS.quarter.price)} for 3 months. For this one basket.</span>
@@ -64,12 +68,17 @@ export function Locked({ slug, name, loggedIn, returnTo, state, count, next }: {
         <div className="mt-5 flex flex-wrap items-center gap-3">
           {waiting && state.kind === "pending" ? (
             <Link href={payHref(state.request.slug, state.request.id)} className="btn btn-primary">Payment status</Link>
+          ) : contactOnly ? (
+            <>
+              <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-primary !px-7 !py-3.5 !text-base">Contact our business team on WhatsApp →</a>
+              <a href={contact.email} className="btn btn-ghost">Email us</a>
+            </>
           ) : (
             <Link href={`/subscribe/${slug}`} className="btn btn-primary !px-7 !py-3.5 !text-base">{lapsed ? `Renew ${name}` : `Get ${name} →`}</Link>
           )}
-          {!loggedIn && <Link href={`/login?next=${q}`} className="btn btn-ghost">Log in</Link>}
+          {!loggedIn && !contactOnly && <Link href={`/login?next=${q}`} className="btn btn-ghost">Log in</Link>}
         </div>
-        {!waiting && <p className="mt-3 text-xs text-pmuted">No auto-payment. Pay by UPI. We switch your plan on after we check the payment. Share prices can fall and you can lose money.</p>}
+        {!waiting && !contactOnly && <p className="mt-3 text-xs text-pmuted">No auto-payment. Pay by UPI. We switch your plan on after we check the payment. Share prices can fall and you can lose money.</p>}
       </div>
       <LockedRows count={count} />
     </div>

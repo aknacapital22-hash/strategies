@@ -11,6 +11,10 @@ export const RETIRED: ReadonlySet<string> = new Set(["focused-alpha-5", "focused
 
 export const isOnSale = (slug: string) => !RETIRED.has(slug);
 
+/** Baskets with no listed plan price. People contact the business team (WhatsApp or email) to get access. */
+export const CONTACT_ONLY: ReadonlySet<string> = new Set(["us-momentum-15"]);
+export const isContactOnly = (slug: string) => CONTACT_ONLY.has(slug);
+
 /** Must stay beside the past results: showing only the baskets that did well would otherwise mislead. */
 export const SELECTION_NOTE = `These are the baskets we sell now. In December 2026 we stopped selling ${RETIRED.size} others: four did not do well enough compared with Nifty 500 in our test, and one had no past results we could show. Because past results helped decide which baskets stay, the ones shown here look better as a group than a fair picture of our rules.`;
 

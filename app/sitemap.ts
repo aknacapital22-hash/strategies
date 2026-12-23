@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     // These two show figures from the latest engine run.
     ...["/", "/strategies"].map((p) => ({ url: abs(p), lastModified: dataDate })),
-    ...["/product", "/pricing", "/learn", "/about", "/start", "/terms", "/privacy", "/refunds", "/risk", "/contact"].map((p) => ({ url: abs(p) })),
+    ...["/product", "/us-stocks", "/pricing", "/learn", "/about", "/start", "/terms", "/privacy", "/refunds", "/risk", "/contact"].map((p) => ({ url: abs(p) })),
     { url: abs("/blog"), lastModified: newestPost },
     ...forSale.map((s) => ({ url: abs(`/strategies/${s.slug}`), lastModified: dataDate })),
     ...posts.map((p) => ({ url: abs(`/blog/${p.slug}`), lastModified: p.updated ?? p.date })),
