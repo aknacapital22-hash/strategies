@@ -24392,5 +24392,434 @@
    "sharpe": 1.09
   },
   "tested": true
+ },
+ "us-momentum-15": {
+  "config": {
+   "universe": "sp500",
+   "maxPrice": 12000,
+   "holdings": 15,
+   "everyWeeks": 4,
+   "keepBuffer": 20,
+   "swapCap": 4,
+   "tradeChangesOnly": true,
+   "pastMembers": true,
+   "sleeves": [
+    1,
+    0,
+    0
+   ],
+   "start": "2021-11-19"
+  },
+  "metrics": {
+   "cagr": 16.86,
+   "maxDd": -24.81,
+   "vol": 21.42,
+   "sharpe": 0.51
+  },
+  "metricsGross": {
+   "cagr": 20.3,
+   "maxDd": -24.64,
+   "vol": 21.4,
+   "sharpe": 0.64
+  },
+  "tested": true,
+  "benchmarkCagr": null,
+  "publishedCagr": null,
+  "turnoverPerYear": null,
+  "portfolioAsOf": "2026-12-07",
+  "portfolio": [
+   {
+    "symbol": "APA",
+    "weight": 6.67,
+    "sector": "Energy",
+    "price": 3767.81
+   },
+   {
+    "symbol": "BAX",
+    "weight": 6.67,
+    "sector": "Health Care",
+    "price": 2377.73
+   },
+   {
+    "symbol": "BBY",
+    "weight": 6.67,
+    "sector": "Consumer Discretionary",
+    "price": 8480.8
+   },
+   {
+    "symbol": "BEN",
+    "weight": 6.67,
+    "sector": "Financials",
+    "price": 2854.01
+   },
+   {
+    "symbol": "CNC",
+    "weight": 6.67,
+    "sector": "Health Care",
+    "price": 5921.24
+   },
+   {
+    "symbol": "HAS",
+    "weight": 6.67,
+    "sector": "Consumer Discretionary",
+    "price": 9698.28
+   },
+   {
+    "symbol": "HST",
+    "weight": 6.67,
+    "sector": "Real Estate",
+    "price": 2201.43
+   },
+   {
+    "symbol": "KDP",
+    "weight": 6.67,
+    "sector": "Consumer Staples",
+    "price": 3010.92
+   },
+   {
+    "symbol": "PYPL",
+    "weight": 6.67,
+    "sector": "Financials",
+    "price": 5115.43
+   },
+   {
+    "symbol": "VLTO",
+    "weight": 6.67,
+    "sector": "Industrials",
+    "price": 10677.61
+   },
+   {
+    "symbol": "VTRS",
+    "weight": 6.67,
+    "sector": "Health Care",
+    "price": 1808.22
+   },
+   {
+    "symbol": "CLX",
+    "weight": 6.67,
+    "sector": "Consumer Staples",
+    "price": 9641.05
+   },
+   {
+    "symbol": "ROIV",
+    "weight": 6.67,
+    "sector": "Health Care",
+    "price": 3876.73
+   },
+   {
+    "symbol": "EW",
+    "weight": 6.67,
+    "sector": "Health Care",
+    "price": 9770.27
+   },
+   {
+    "symbol": "GEHC",
+    "weight": 6.67,
+    "sector": "Health Care",
+    "price": 7183.02
+   }
+  ],
+  "rebalances": 52,
+  "changes": [
+   {
+    "signal": "2026-12-07",
+    "exec": "2026-12-08",
+    "status": "done",
+    "in": [
+     "CLX",
+     "EW",
+     "GEHC",
+     "ROIV"
+    ],
+    "out": [
+     "HPE",
+     "HPQ",
+     "PFG",
+     "SWKS"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-11-09",
+    "exec": "2026-11-10",
+    "status": "done",
+    "in": [
+     "HAS",
+     "HST",
+     "KDP",
+     "VLTO"
+    ],
+    "out": [
+     "CSCO",
+     "HOOD",
+     "INTC",
+     "SMCI"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-10-12",
+    "exec": "2026-10-13",
+    "status": "done",
+    "in": [
+     "HOOD",
+     "SMCI",
+     "SWKS",
+     "VTRS"
+    ],
+    "out": [
+     "BAC",
+     "GEN",
+     "MNST",
+     "PAYX"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-08-17",
+    "exec": "2026-08-18",
+    "status": "done",
+    "in": [
+     "BAX",
+     "GEN",
+     "HPQ",
+     "PAYX",
+     "PYPL"
+    ],
+    "out": [
+     "CVS",
+     "FLEX",
+     "HST",
+     "OXY",
+     "VTRS"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-07-20",
+    "exec": "2026-07-21",
+    "status": "done",
+    "in": [
+     "BAC",
+     "BBY",
+     "FLEX",
+     "INTC"
+    ],
+    "out": [
+     "BKR",
+     "FCX",
+     "HAL",
+     "SLB"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-06-22",
+    "exec": "2026-06-23",
+    "status": "done",
+    "in": [
+     "BEN",
+     "CNC",
+     "CSCO",
+     "CVS",
+     "HST",
+     "MNST",
+     "PFG"
+    ],
+    "out": [
+     "BG",
+     "DOW",
+     "INTC",
+     "IRM",
+     "LYB",
+     "MRNA",
+     "ON"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-04-27",
+    "exec": "2026-04-28",
+    "status": "done",
+    "in": [
+     "DOW",
+     "HPE",
+     "INTC",
+     "IRM",
+     "ON"
+    ],
+    "out": [
+     "BALL",
+     "BMY",
+     "MRK",
+     "SNDK",
+     "VZ"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-03-30",
+    "exec": "2026-03-31",
+    "status": "done",
+    "in": [
+     "APA",
+     "LYB",
+     "OXY",
+     "VZ"
+    ],
+    "out": [
+     "APH",
+     "LUV",
+     "MNST",
+     "NEM"
+    ],
+    "size": 15
+   }
+  ],
+  "computed": [
+   {
+    "signal": "2026-12-07",
+    "status": "done",
+    "in": [
+     "CLX",
+     "EW",
+     "GEHC",
+     "ROIV"
+    ],
+    "out": [
+     "HPE",
+     "HPQ",
+     "PFG",
+     "SWKS"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "HAS",
+     "HST",
+     "KDP",
+     "VLTO"
+    ],
+    "out": [
+     "CSCO",
+     "HOOD",
+     "INTC",
+     "SMCI"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "HOOD",
+     "SMCI",
+     "SWKS",
+     "VTRS"
+    ],
+    "out": [
+     "BAC",
+     "GEN",
+     "MNST",
+     "PAYX"
+    ]
+   },
+   {
+    "signal": "2026-08-17",
+    "status": "done",
+    "in": [
+     "BAX",
+     "GEN",
+     "HPQ",
+     "PAYX",
+     "PYPL"
+    ],
+    "out": [
+     "CVS",
+     "FLEX",
+     "HST",
+     "OXY",
+     "VTRS"
+    ]
+   },
+   {
+    "signal": "2026-07-20",
+    "status": "done",
+    "in": [
+     "BAC",
+     "BBY",
+     "FLEX",
+     "INTC"
+    ],
+    "out": [
+     "BKR",
+     "FCX",
+     "HAL",
+     "SLB"
+    ]
+   },
+   {
+    "signal": "2026-06-22",
+    "status": "done",
+    "in": [
+     "BEN",
+     "CNC",
+     "CSCO",
+     "CVS",
+     "HST",
+     "MNST",
+     "PFG"
+    ],
+    "out": [
+     "BG",
+     "DOW",
+     "INTC",
+     "IRM",
+     "LYB",
+     "MRNA",
+     "ON"
+    ]
+   },
+   {
+    "signal": "2026-04-27",
+    "status": "done",
+    "in": [
+     "DOW",
+     "HPE",
+     "INTC",
+     "IRM",
+     "ON"
+    ],
+    "out": [
+     "BALL",
+     "BMY",
+     "MRK",
+     "SNDK",
+     "VZ"
+    ]
+   },
+   {
+    "signal": "2026-03-30",
+    "status": "done",
+    "in": [
+     "APA",
+     "LYB",
+     "OXY",
+     "VZ"
+    ],
+    "out": [
+     "APH",
+     "LUV",
+     "MNST",
+     "NEM"
+    ]
+   }
+  ],
+  "schedule": {
+   "everyWeeks": 4,
+   "lastSignal": "2026-12-07",
+   "next": "2027-01-04"
+  }
  }
 }
