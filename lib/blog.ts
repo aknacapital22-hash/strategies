@@ -1,4 +1,5 @@
 // Educational articles for /blog. Not investment advice.
+import { usPosts } from "./blogUs";
 export type Section = { h: string; p: string[] };
 export type Post = {
   slug: string;
@@ -11,6 +12,10 @@ export type Post = {
   intro: string;
   sections: Section[];
   related: string[];
+  /** For readers in any country (the US guides), not only India: changes the page language tag and locale. */
+  global?: boolean;
+  /** The box at the end of the article. Defaults to all baskets. */
+  cta?: { title: string; text: string; href: string; label: string };
 };
 
 export const AUTHOR = "AKNA Capital research team";
@@ -149,7 +154,7 @@ export const posts: Post[] = [
         "Check the biggest fall, how many shares are held, how often they change, and what that costs. High growth with a deep fall means you took a big risk to get it.",
       ] },
     ],
-    related: ["rebalancing-explained", "max-drawdown-explained", "what-is-quant-investing"],
+    related: ["sp500-momentum-strategy", "rebalancing-explained", "max-drawdown-explained"],
   },
   {
     slug: "rebalancing-explained",
@@ -175,6 +180,7 @@ export const posts: Post[] = [
     ],
     related: ["momentum-investing-explained", "what-is-quant-investing", "how-to-read-a-backtest"],
   },
+  ...usPosts,
 ];
 
 export const bySlug = (slug: string) => posts.find((p) => p.slug === slug);

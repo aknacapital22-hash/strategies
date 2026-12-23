@@ -10,7 +10,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, "..", "lib", "strategies.json")
-FUNDS = {"LIQUIDCASE": "Debt", "GOLDBEES": "Gold"}
+FUNDS = {"LIQUIDCASE": "Debt", "GOLDBEES": "Gold", "SHV": "Debt", "GLD": "Gold"}
 
 
 def day(d):
@@ -165,9 +165,11 @@ def main():
     latest = E.raw.ffill().iloc[-1]
     prices = {c.replace(".NS", ""): round(float(v), 2) for c, v in latest.items() if v == v}
     results, compared, revised = load_module("ledger").freeze(published, computed, prices)
-    US = "us-momentum-15"  # built by us_basket.py, not by this engine: carry it through untouched
-    if US in published:
-        results[US] = published[US]
+    site = json.load(open(SITE, encoding="utf8"))
+    # The US (dollar) baskets are built by us_basket.py, not by this engine: carry them through untouched.
+    US = {e["slug"] for e in site if e.get("currency") == "USD"}
+    for slug in US & published.keys():
+        results[slug] = published[slug]
     reviewed = os.environ.get("REVIEWED") == "true"  # a person has looked at it and approved this run
     if compared >= 20 and revised / compared > MAX_REVISED and not reviewed:
         json.dump(published, open(path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
@@ -175,11 +177,10 @@ def main():
     if revised:
         print(f"note: {revised} of {compared} past rebalances compute differently from last time; the published ones are kept")
     json.dump(results, open(path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
-    site = json.load(open(SITE, encoding="utf8"))
     out = []
     for old in site:
         slug = old["slug"]
-        if slug == US:
+        if slug in US:
             out.append(old)
             continue
         net_nav, count, gross_nav = E.RUNS[slug]
@@ -188,6 +189,8 @@ def main():
     runpy.run_path(os.path.join(HERE, "benchmarks.py"))  # adds startDate and each basket's own benchmark
     out = json.load(open(SITE, encoding="utf8"))
     for e in out:
+        if e["slug"] in US:
+            continue
         e["maxDdExact"] = results[e["slug"]]["metricsGross"]["maxDd"]
         e["backtest"] = backtest_line(e)
         del e["maxDdExact"]

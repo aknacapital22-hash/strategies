@@ -24393,10 +24393,10 @@
   },
   "tested": true
  },
- "us-momentum-15": {
+ "atlas-us": {
   "config": {
    "universe": "sp500",
-   "maxPrice": 12000,
+   "maxPrice": 0,
    "holdings": 15,
    "everyWeeks": 4,
    "keepBuffer": 20,
@@ -24404,23 +24404,23 @@
    "tradeChangesOnly": true,
    "pastMembers": true,
    "sleeves": [
-    1,
-    0,
-    0
+    0.8,
+    0.1,
+    0.1
    ],
    "start": "2021-11-19"
   },
   "metrics": {
-   "cagr": 16.86,
-   "maxDd": -24.81,
-   "vol": 21.42,
-   "sharpe": 0.51
+   "cagr": 22.16,
+   "maxDd": -28.44,
+   "vol": 24.27,
+   "sharpe": 0.65
   },
   "metricsGross": {
-   "cagr": 20.3,
-   "maxDd": -24.64,
-   "vol": 21.4,
-   "sharpe": 0.64
+   "cagr": 22.66,
+   "maxDd": -28.3,
+   "vol": 24.26,
+   "sharpe": 0.67
   },
   "tested": true,
   "benchmarkCagr": null,
@@ -24429,94 +24429,106 @@
   "portfolioAsOf": "2026-12-07",
   "portfolio": [
    {
+    "symbol": "SHV",
+    "weight": 10.0,
+    "sector": "Debt",
+    "price": 109.88
+   },
+   {
+    "symbol": "GLD",
+    "weight": 10.0,
+    "sector": "Gold",
+    "price": 331.29
+   },
+   {
     "symbol": "APA",
-    "weight": 6.67,
+    "weight": 5.33,
     "sector": "Energy",
-    "price": 3767.81
+    "price": 40.82
    },
    {
     "symbol": "BAX",
-    "weight": 6.67,
+    "weight": 5.33,
     "sector": "Health Care",
-    "price": 2377.73
+    "price": 25.76
    },
    {
     "symbol": "BBY",
-    "weight": 6.67,
+    "weight": 5.33,
     "sector": "Consumer Discretionary",
-    "price": 8480.8
+    "price": 91.88
    },
    {
     "symbol": "BEN",
-    "weight": 6.67,
+    "weight": 5.33,
     "sector": "Financials",
-    "price": 2854.01
+    "price": 30.92
    },
    {
     "symbol": "CNC",
-    "weight": 6.67,
+    "weight": 5.33,
     "sector": "Health Care",
-    "price": 5921.24
+    "price": 64.15
    },
    {
     "symbol": "HAS",
-    "weight": 6.67,
+    "weight": 5.33,
     "sector": "Consumer Discretionary",
-    "price": 9698.28
+    "price": 105.07
    },
    {
     "symbol": "HST",
-    "weight": 6.67,
+    "weight": 5.33,
     "sector": "Real Estate",
-    "price": 2201.43
+    "price": 23.85
    },
    {
-    "symbol": "KDP",
-    "weight": 6.67,
-    "sector": "Consumer Staples",
-    "price": 3010.92
+    "symbol": "PFE",
+    "weight": 5.33,
+    "sector": "Health Care",
+    "price": 26.11
    },
    {
     "symbol": "PYPL",
-    "weight": 6.67,
+    "weight": 5.33,
     "sector": "Financials",
-    "price": 5115.43
+    "price": 55.42
+   },
+   {
+    "symbol": "SWKS",
+    "weight": 5.33,
+    "sector": "Information Technology",
+    "price": 79.3
    },
    {
     "symbol": "VLTO",
-    "weight": 6.67,
+    "weight": 5.33,
     "sector": "Industrials",
-    "price": 10677.61
-   },
-   {
-    "symbol": "VTRS",
-    "weight": 6.67,
-    "sector": "Health Care",
-    "price": 1808.22
+    "price": 115.68
    },
    {
     "symbol": "CLX",
-    "weight": 6.67,
+    "weight": 5.33,
     "sector": "Consumer Staples",
-    "price": 9641.05
+    "price": 104.45
    },
    {
-    "symbol": "ROIV",
-    "weight": 6.67,
-    "sector": "Health Care",
-    "price": 3876.73
+    "symbol": "DIS",
+    "weight": 5.33,
+    "sector": "Communication Services",
+    "price": 130.73
    },
    {
     "symbol": "EW",
-    "weight": 6.67,
+    "weight": 5.33,
     "sector": "Health Care",
-    "price": 9770.27
+    "price": 105.85
    },
    {
-    "symbol": "GEHC",
-    "weight": 6.67,
+    "symbol": "ROIV",
+    "weight": 5.33,
     "sector": "Health Care",
-    "price": 7183.02
+    "price": 42.0
    }
   ],
   "rebalances": 52,
@@ -24527,15 +24539,15 @@
     "status": "done",
     "in": [
      "CLX",
+     "DIS",
      "EW",
-     "GEHC",
      "ROIV"
     ],
     "out": [
+     "CSCO",
      "HPE",
      "HPQ",
-     "PFG",
-     "SWKS"
+     "PFG"
     ],
     "size": 15
    },
@@ -24546,11 +24558,11 @@
     "in": [
      "HAS",
      "HST",
-     "KDP",
+     "PFE",
      "VLTO"
     ],
     "out": [
-     "CSCO",
+     "GPC",
      "HOOD",
      "INTC",
      "SMCI"
@@ -24562,15 +24574,17 @@
     "exec": "2026-10-13",
     "status": "done",
     "in": [
+     "APA",
      "HOOD",
+     "HPQ",
      "SMCI",
-     "SWKS",
-     "VTRS"
+     "SWKS"
     ],
     "out": [
-     "BAC",
+     "CVS",
+     "DLTR",
      "GEN",
-     "MNST",
+     "MRNA",
      "PAYX"
     ],
     "size": 15
@@ -24582,15 +24596,15 @@
     "in": [
      "BAX",
      "GEN",
-     "HPQ",
+     "GPC",
      "PAYX",
      "PYPL"
     ],
     "out": [
-     "CVS",
-     "FLEX",
+     "CDW",
      "HST",
-     "OXY",
+     "IRM",
+     "ON",
      "VTRS"
     ],
     "size": 15
@@ -24600,13 +24614,13 @@
     "exec": "2026-07-21",
     "status": "done",
     "in": [
-     "BAC",
      "BBY",
-     "FLEX",
+     "CDW",
+     "DLTR",
      "INTC"
     ],
     "out": [
-     "BKR",
+     "APA",
      "FCX",
      "HAL",
      "SLB"
@@ -24623,17 +24637,15 @@
      "CSCO",
      "CVS",
      "HST",
-     "MNST",
      "PFG"
     ],
     "out": [
      "BG",
      "DOW",
      "INTC",
-     "IRM",
      "LYB",
-     "MRNA",
-     "ON"
+     "OXY",
+     "SNDK"
     ],
     "size": 15
    },
@@ -24650,10 +24662,10 @@
     ],
     "out": [
      "BALL",
+     "BKR",
      "BMY",
-     "MRK",
-     "SNDK",
-     "VZ"
+     "GLW",
+     "MRK"
     ],
     "size": 15
    },
@@ -24663,9 +24675,9 @@
     "status": "done",
     "in": [
      "APA",
+     "GLW",
      "LYB",
-     "OXY",
-     "VZ"
+     "OXY"
     ],
     "out": [
      "APH",
@@ -24682,85 +24694,355 @@
     "status": "done",
     "in": [
      "CLX",
-     "EW",
-     "GEHC",
-     "ROIV"
+     "REGN",
+     "SN",
+     "VLTO"
     ],
     "out": [
+     "DELL",
      "HPE",
-     "HPQ",
-     "PFG",
-     "SWKS"
+     "MU",
+     "NTAP"
     ]
    },
    {
     "signal": "2026-11-09",
     "status": "done",
     "in": [
+     "ACN",
+     "ALLE",
      "HAS",
-     "HST",
-     "KDP",
-     "VLTO"
+     "MPC"
     ],
     "out": [
-     "CSCO",
-     "HOOD",
-     "INTC",
-     "SMCI"
+     "AMD",
+     "FTNT",
+     "MRVL",
+     "SNDK"
     ]
    },
    {
     "signal": "2026-10-12",
     "status": "done",
     "in": [
-     "HOOD",
-     "SMCI",
-     "SWKS",
-     "VTRS"
+     "ILMN",
+     "MRNA"
     ],
     "out": [
-     "BAC",
-     "GEN",
-     "MNST",
-     "PAYX"
+     "ABNB",
+     "STX"
     ]
    },
    {
     "signal": "2026-08-17",
     "status": "done",
     "in": [
-     "BAX",
-     "GEN",
-     "HPQ",
-     "PAYX",
-     "PYPL"
+     "ABNB",
+     "CRL",
+     "CRWD",
+     "ZBRA"
     ],
     "out": [
-     "CVS",
-     "FLEX",
-     "HST",
-     "OXY",
-     "VTRS"
+     "BBY",
+     "INTC",
+     "LITE",
+     "WDC"
     ]
    },
    {
     "signal": "2026-07-20",
     "status": "done",
     "in": [
-     "BAC",
      "BBY",
-     "FLEX",
-     "INTC"
+     "FTNT",
+     "NTAP",
+     "PANW"
     ],
     "out": [
-     "BKR",
-     "FCX",
-     "HAL",
-     "SLB"
+     "CAT",
+     "COHR",
+     "LRCX",
+     "TER"
     ]
    },
    {
     "signal": "2026-06-22",
+    "status": "done",
+    "in": [
+     "AMD",
+     "HPE",
+     "HUM",
+     "MRVL"
+    ],
+    "out": [
+     "APA",
+     "CIEN",
+     "GLW",
+     "KEYS"
+    ]
+   },
+   {
+    "signal": "2026-04-27",
+    "status": "done",
+    "in": [
+     "COHR",
+     "DELL",
+     "INTC"
+    ],
+    "out": [
+     "MRNA",
+     "OXY",
+     "TPL"
+    ]
+   },
+   {
+    "signal": "2026-03-30",
+    "status": "done",
+    "in": [
+     "APA",
+     "KEYS",
+     "LITE",
+     "OXY"
+    ],
+    "out": [
+     "ALB",
+     "DG",
+     "FCX",
+     "NEM"
+    ]
+   }
+  ],
+  "schedule": {
+   "everyWeeks": 4,
+   "lastSignal": "2026-12-07",
+   "next": "2027-01-04"
+  }
+ },
+ "us-momentum-15": {
+  "config": {
+   "universe": "sp500",
+   "maxPrice": 0,
+   "holdings": 15,
+   "everyWeeks": 4,
+   "keepBuffer": 20,
+   "swapCap": 4,
+   "tradeChangesOnly": true,
+   "pastMembers": true,
+   "sleeves": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": "2021-11-19"
+  },
+  "metrics": {
+   "cagr": 23.92,
+   "maxDd": -32.92,
+   "vol": 29.48,
+   "sharpe": 0.63
+  },
+  "metricsGross": {
+   "cagr": 24.55,
+   "maxDd": -32.78,
+   "vol": 29.48,
+   "sharpe": 0.65
+  },
+  "tested": true,
+  "benchmarkCagr": null,
+  "publishedCagr": null,
+  "turnoverPerYear": null,
+  "portfolioAsOf": "2026-12-07",
+  "portfolio": [
+   {
+    "symbol": "APA",
+    "weight": 6.67,
+    "sector": "Energy",
+    "price": 40.82
+   },
+   {
+    "symbol": "BAX",
+    "weight": 6.67,
+    "sector": "Health Care",
+    "price": 25.76
+   },
+   {
+    "symbol": "BBY",
+    "weight": 6.67,
+    "sector": "Consumer Discretionary",
+    "price": 91.88
+   },
+   {
+    "symbol": "BEN",
+    "weight": 6.67,
+    "sector": "Financials",
+    "price": 30.92
+   },
+   {
+    "symbol": "CNC",
+    "weight": 6.67,
+    "sector": "Health Care",
+    "price": 64.15
+   },
+   {
+    "symbol": "HAS",
+    "weight": 6.67,
+    "sector": "Consumer Discretionary",
+    "price": 105.07
+   },
+   {
+    "symbol": "HST",
+    "weight": 6.67,
+    "sector": "Real Estate",
+    "price": 23.85
+   },
+   {
+    "symbol": "PFE",
+    "weight": 6.67,
+    "sector": "Health Care",
+    "price": 26.11
+   },
+   {
+    "symbol": "PYPL",
+    "weight": 6.67,
+    "sector": "Financials",
+    "price": 55.42
+   },
+   {
+    "symbol": "SWKS",
+    "weight": 6.67,
+    "sector": "Information Technology",
+    "price": 79.3
+   },
+   {
+    "symbol": "VLTO",
+    "weight": 6.67,
+    "sector": "Industrials",
+    "price": 115.68
+   },
+   {
+    "symbol": "CLX",
+    "weight": 6.67,
+    "sector": "Consumer Staples",
+    "price": 104.45
+   },
+   {
+    "symbol": "DIS",
+    "weight": 6.67,
+    "sector": "Communication Services",
+    "price": 130.73
+   },
+   {
+    "symbol": "EW",
+    "weight": 6.67,
+    "sector": "Health Care",
+    "price": 105.85
+   },
+   {
+    "symbol": "ROIV",
+    "weight": 6.67,
+    "sector": "Health Care",
+    "price": 42.0
+   }
+  ],
+  "rebalances": 52,
+  "changes": [
+   {
+    "signal": "2026-12-07",
+    "exec": "2026-12-08",
+    "status": "done",
+    "in": [
+     "CLX",
+     "DIS",
+     "EW",
+     "ROIV"
+    ],
+    "out": [
+     "CSCO",
+     "HPE",
+     "HPQ",
+     "PFG"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-11-09",
+    "exec": "2026-11-10",
+    "status": "done",
+    "in": [
+     "HAS",
+     "HST",
+     "PFE",
+     "VLTO"
+    ],
+    "out": [
+     "GPC",
+     "HOOD",
+     "INTC",
+     "SMCI"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-10-12",
+    "exec": "2026-10-13",
+    "status": "done",
+    "in": [
+     "APA",
+     "HOOD",
+     "HPQ",
+     "SMCI",
+     "SWKS"
+    ],
+    "out": [
+     "CVS",
+     "DLTR",
+     "GEN",
+     "MRNA",
+     "PAYX"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-08-17",
+    "exec": "2026-08-18",
+    "status": "done",
+    "in": [
+     "BAX",
+     "GEN",
+     "GPC",
+     "PAYX",
+     "PYPL"
+    ],
+    "out": [
+     "CDW",
+     "HST",
+     "IRM",
+     "ON",
+     "VTRS"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-07-20",
+    "exec": "2026-07-21",
+    "status": "done",
+    "in": [
+     "BBY",
+     "CDW",
+     "DLTR",
+     "INTC"
+    ],
+    "out": [
+     "APA",
+     "FCX",
+     "HAL",
+     "SLB"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-06-22",
+    "exec": "2026-06-23",
     "status": "done",
     "in": [
      "BEN",
@@ -24768,21 +25050,21 @@
      "CSCO",
      "CVS",
      "HST",
-     "MNST",
      "PFG"
     ],
     "out": [
      "BG",
      "DOW",
      "INTC",
-     "IRM",
      "LYB",
-     "MRNA",
-     "ON"
-    ]
+     "OXY",
+     "SNDK"
+    ],
+    "size": 15
    },
    {
     "signal": "2026-04-27",
+    "exec": "2026-04-28",
     "status": "done",
     "in": [
      "DOW",
@@ -24793,10 +25075,137 @@
     ],
     "out": [
      "BALL",
+     "BKR",
      "BMY",
-     "MRK",
-     "SNDK",
-     "VZ"
+     "GLW",
+     "MRK"
+    ],
+    "size": 15
+   },
+   {
+    "signal": "2026-03-30",
+    "exec": "2026-03-31",
+    "status": "done",
+    "in": [
+     "APA",
+     "GLW",
+     "LYB",
+     "OXY"
+    ],
+    "out": [
+     "APH",
+     "LUV",
+     "MNST",
+     "NEM"
+    ],
+    "size": 15
+   }
+  ],
+  "computed": [
+   {
+    "signal": "2026-12-07",
+    "status": "done",
+    "in": [
+     "CLX",
+     "REGN",
+     "SN",
+     "VLTO"
+    ],
+    "out": [
+     "DELL",
+     "HPE",
+     "MU",
+     "NTAP"
+    ]
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "ACN",
+     "ALLE",
+     "HAS",
+     "MPC"
+    ],
+    "out": [
+     "AMD",
+     "FTNT",
+     "MRVL",
+     "SNDK"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "ILMN",
+     "MRNA"
+    ],
+    "out": [
+     "ABNB",
+     "STX"
+    ]
+   },
+   {
+    "signal": "2026-08-17",
+    "status": "done",
+    "in": [
+     "ABNB",
+     "CRL",
+     "CRWD",
+     "ZBRA"
+    ],
+    "out": [
+     "BBY",
+     "INTC",
+     "LITE",
+     "WDC"
+    ]
+   },
+   {
+    "signal": "2026-07-20",
+    "status": "done",
+    "in": [
+     "BBY",
+     "FTNT",
+     "NTAP",
+     "PANW"
+    ],
+    "out": [
+     "CAT",
+     "COHR",
+     "LRCX",
+     "TER"
+    ]
+   },
+   {
+    "signal": "2026-06-22",
+    "status": "done",
+    "in": [
+     "AMD",
+     "HPE",
+     "HUM",
+     "MRVL"
+    ],
+    "out": [
+     "APA",
+     "CIEN",
+     "GLW",
+     "KEYS"
+    ]
+   },
+   {
+    "signal": "2026-04-27",
+    "status": "done",
+    "in": [
+     "COHR",
+     "DELL",
+     "INTC"
+    ],
+    "out": [
+     "MRNA",
+     "OXY",
+     "TPL"
     ]
    },
    {
@@ -24804,16 +25213,267 @@
     "status": "done",
     "in": [
      "APA",
-     "LYB",
-     "OXY",
-     "VZ"
+     "KEYS",
+     "LITE",
+     "OXY"
     ],
     "out": [
-     "APH",
-     "LUV",
-     "MNST",
+     "ALB",
+     "DG",
+     "FCX",
      "NEM"
     ]
+   }
+  ],
+  "schedule": {
+   "everyWeeks": 4,
+   "lastSignal": "2026-12-07",
+   "next": "2027-01-04"
+  }
+ },
+ "us-ai-semiconductors-10": {
+  "config": {
+   "universe": "sp500",
+   "maxPrice": 0,
+   "holdings": 10,
+   "everyWeeks": 4,
+   "keepBuffer": 10,
+   "swapCap": 4,
+   "tradeChangesOnly": true,
+   "pastMembers": true,
+   "sleeves": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": "2021-11-19"
+  },
+  "metrics": {
+   "cagr": 32.6,
+   "maxDd": -54.43,
+   "vol": 45.72,
+   "sharpe": 0.69
+  },
+  "metricsGross": {
+   "cagr": 32.72,
+   "maxDd": -54.39,
+   "vol": 45.72,
+   "sharpe": 0.69
+  },
+  "tested": true,
+  "benchmarkCagr": null,
+  "publishedCagr": null,
+  "turnoverPerYear": null,
+  "portfolioAsOf": "2026-12-07",
+  "portfolio": [
+   {
+    "symbol": "AMD",
+    "weight": 10.0,
+    "sector": "Semiconductors",
+    "price": 504.94
+   },
+   {
+    "symbol": "DELL",
+    "weight": 10.0,
+    "sector": "Technology Hardware, Storage & Peripherals",
+    "price": 355.68
+   },
+   {
+    "symbol": "MRVL",
+    "weight": 10.0,
+    "sector": "Semiconductors",
+    "price": 174.9
+   },
+   {
+    "symbol": "MU",
+    "weight": 10.0,
+    "sector": "Semiconductors",
+    "price": 800.0
+   },
+   {
+    "symbol": "P",
+    "weight": 10.0,
+    "sector": "Technology Hardware, Storage & Peripherals",
+    "price": 137.17
+   },
+   {
+    "symbol": "SNDK",
+    "weight": 10.0,
+    "sector": "Technology Hardware, Storage & Peripherals",
+    "price": 91.85
+   },
+   {
+    "symbol": "STX",
+    "weight": 10.0,
+    "sector": "Technology Hardware, Storage & Peripherals",
+    "price": 611.68
+   },
+   {
+    "symbol": "SWKS",
+    "weight": 10.0,
+    "sector": "Semiconductors",
+    "price": 79.3
+   },
+   {
+    "symbol": "TXN",
+    "weight": 10.0,
+    "sector": "Semiconductors",
+    "price": 299.03
+   },
+   {
+    "symbol": "WDC",
+    "weight": 10.0,
+    "sector": "Technology Hardware, Storage & Peripherals",
+    "price": 366.45
+   }
+  ],
+  "rebalances": 52,
+  "changes": [
+   {
+    "signal": "2026-12-07",
+    "exec": "2026-12-08",
+    "status": "done",
+    "in": [],
+    "out": [],
+    "size": 10
+   },
+   {
+    "signal": "2026-11-09",
+    "exec": "2026-11-10",
+    "status": "done",
+    "in": [
+     "SWKS",
+     "TXN"
+    ],
+    "out": [
+     "LRCX",
+     "TER"
+    ],
+    "size": 10
+   },
+   {
+    "signal": "2026-10-12",
+    "exec": "2026-10-13",
+    "status": "done",
+    "in": [
+     "P"
+    ],
+    "out": [
+     "KLAC"
+    ],
+    "size": 10
+   },
+   {
+    "signal": "2026-08-17",
+    "exec": "2026-08-18",
+    "status": "done",
+    "in": [],
+    "out": [],
+    "size": 10
+   },
+   {
+    "signal": "2026-07-20",
+    "exec": "2026-07-21",
+    "status": "done",
+    "in": [],
+    "out": [],
+    "size": 10
+   },
+   {
+    "signal": "2026-06-22",
+    "exec": "2026-06-23",
+    "status": "done",
+    "in": [
+     "DELL",
+     "MRVL"
+    ],
+    "out": [
+     "AVGO",
+     "NVDA"
+    ],
+    "size": 10
+   },
+   {
+    "signal": "2026-04-27",
+    "exec": "2026-04-28",
+    "status": "done",
+    "in": [],
+    "out": [],
+    "size": 10
+   },
+   {
+    "signal": "2026-03-30",
+    "exec": "2026-03-31",
+    "status": "done",
+    "in": [],
+    "out": [],
+    "size": 10
+   }
+  ],
+  "computed": [
+   {
+    "signal": "2026-12-07",
+    "status": "done",
+    "in": [],
+    "out": []
+   },
+   {
+    "signal": "2026-11-09",
+    "status": "done",
+    "in": [
+     "SWKS",
+     "TXN"
+    ],
+    "out": [
+     "LRCX",
+     "TER"
+    ]
+   },
+   {
+    "signal": "2026-10-12",
+    "status": "done",
+    "in": [
+     "P"
+    ],
+    "out": [
+     "KLAC"
+    ]
+   },
+   {
+    "signal": "2026-08-17",
+    "status": "done",
+    "in": [],
+    "out": []
+   },
+   {
+    "signal": "2026-07-20",
+    "status": "done",
+    "in": [],
+    "out": []
+   },
+   {
+    "signal": "2026-06-22",
+    "status": "done",
+    "in": [
+     "DELL",
+     "MRVL"
+    ],
+    "out": [
+     "AVGO",
+     "NVDA"
+    ]
+   },
+   {
+    "signal": "2026-04-27",
+    "status": "done",
+    "in": [],
+    "out": []
+   },
+   {
+    "signal": "2026-03-30",
+    "status": "done",
+    "in": [],
+    "out": []
    }
   ],
   "schedule": {

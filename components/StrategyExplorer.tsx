@@ -9,6 +9,9 @@ export type Card = CardData & { cagr: number; maxDd: number; minimumValue: numbe
 // "Dynamic multi asset" is filed under "Multi asset" in the filter; the card keeps its full name.
 const typeOf = (s: Card) => (s.kind === "Dynamic multi asset" ? "Multi asset" : s.kind);
 const TYPES = ["Momentum", "Multi asset", "Hybrid", "Thematic"];
+/** US baskets are bought in a US account and shown in dollars, so they get their own filter. */
+const MARKETS = ["India", "US"];
+const marketOf = (s: Card) => (s.currency === "USD" ? "US" : "India");
 /** "At least this Sharpe ratio" choices. 0 means no limit. */
 const SHARPE_STEPS = [0, 0.75, 1, 1.25];
 const sharpeLabel = (n: number) => (n === 0 ? "Any" : `${n.toFixed(2)} or more`);
@@ -80,6 +83,7 @@ const track = "flex flex-wrap gap-1 rounded-2xl bg-page3 p-1";
 export default function CardExplorer({ list }: { list: Card[] }) {
   const types = useMemo(() => present(TYPES, list.map(typeOf)), [list]);
   const risks = useMemo(() => present(Object.keys(RISKS), list.map((s) => s.risk)), [list]);
+  const [market, setMarket] = useState("All");
   const [type, setType] = useState("All");
   const [risk, setRisk] = useState("Any");
   const [sort, setSort] = useState<keyof typeof sorts>("cagr");
@@ -87,23 +91,31 @@ export default function CardExplorer({ list }: { list: Card[] }) {
   const [minSharpe, setMinSharpe] = useState(0);
 
   const named = list.filter((s) => s.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const byMarket = (s: Card, m: string) => m === "All" || marketOf(s) === m;
   const byType = (s: Card, t: string) => t === "All" || typeOf(s) === t;
   const byRisk = (s: Card, r: string) => r === "Any" || s.risk === r;
   // Each count says how many cards that button would show, with the other filters left as they are.
   // compared as printed on the card, so a card reading 1.00 is part of "1.00 or more"
   const bySharpe = (s: Card, n: number) => n === 0 || (s.tested && Number(s.sharpe.toFixed(2)) >= n);
-  const typeCount = (t: string) => named.filter((s) => byType(s, t) && byRisk(s, risk) && bySharpe(s, minSharpe)).length;
-  const riskCount = (r: string) => named.filter((s) => byType(s, type) && byRisk(s, r) && bySharpe(s, minSharpe)).length;
-  const sharpeCount = (n: number) => named.filter((s) => byType(s, type) && byRisk(s, risk) && bySharpe(s, n)).length;
-  const shown = named.filter((s) => byType(s, type) && byRisk(s, risk) && bySharpe(s, minSharpe)).sort(sorts[sort].fn);
+  const marketCount = (m: string) => named.filter((s) => byMarket(s, m) && byType(s, type) && byRisk(s, risk) && bySharpe(s, minSharpe)).length;
+  const typeCount = (t: string) => named.filter((s) => byMarket(s, market) && byType(s, t) && byRisk(s, risk) && bySharpe(s, minSharpe)).length;
+  const riskCount = (r: string) => named.filter((s) => byMarket(s, market) && byType(s, type) && byRisk(s, r) && bySharpe(s, minSharpe)).length;
+  const sharpeCount = (n: number) => named.filter((s) => byMarket(s, market) && byType(s, type) && byRisk(s, risk) && bySharpe(s, n)).length;
+  const shown = named.filter((s) => byMarket(s, market) && byType(s, type) && byRisk(s, risk) && bySharpe(s, minSharpe)).sort(sorts[sort].fn);
 
-  const filtered = type !== "All" || risk !== "Any" || minSharpe !== 0 || q.trim() !== "";
-  const reset = () => { setType("All"); setRisk("Any"); setMinSharpe(0); setQ(""); };
+  const filtered = market !== "All" || type !== "All" || risk !== "Any" || minSharpe !== 0 || q.trim() !== "";
+  const reset = () => { setMarket("All"); setType("All"); setRisk("Any"); setMinSharpe(0); setQ(""); };
 
   return (
     <div>
       <div className="rounded-3xl border border-pline bg-page2 shadow-[var(--shadow-hover)]">
         <div className="grid gap-5 p-4 sm:p-5">
+          <div role="group" aria-label="Market">
+            <span aria-hidden className={groupLabel}>Market</span>
+            <div className={`${track} grid grid-cols-3 sm:flex`}>
+              {["All", ...MARKETS].map((m) => <Segment key={m} on={market === m} count={marketCount(m)} onClick={() => setMarket(m)}>{m === "US" ? "US stocks" : m === "India" ? "Indian stocks" : "All"}</Segment>)}
+            </div>
+          </div>
           <div role="group" aria-label="Type">
             <span aria-hidden className={groupLabel}>Strategy type</span>
             <div className={`${track} grid grid-cols-2 sm:flex [&>:first-child]:col-span-2`}>
@@ -144,7 +156,7 @@ export default function CardExplorer({ list }: { list: Card[] }) {
 
       <div className="mt-5 flex min-h-8 flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p className="text-sm text-pmuted" aria-live="polite">
-          <strong className="num text-ptext">{shown.length}</strong> of {list.length} baskets{(sort === "sharpe" || minSharpe > 0) && " · Sharpe uses model monthly returns and a 6.5% risk-free rate"}{sort === "dd" && " · Smallest fall first"}
+          <strong className="num text-ptext">{shown.length}</strong> of {list.length} baskets{(sort === "sharpe" || minSharpe > 0) && " · Sharpe uses model monthly returns and a risk-free rate of 6.5% (Indian baskets) or 4% (US baskets)"}{sort === "dd" && " · Smallest fall first"}
         </p>
         {filtered && <button type="button" className="chip" onClick={reset}><span aria-hidden>✕</span> Reset filters</button>}
       </div>

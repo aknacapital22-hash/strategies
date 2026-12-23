@@ -3,11 +3,14 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { computeRebalance, parseHoldings, toCsv, toKiteBasket, toText, type Target } from "@/lib/rebalance";
 
-const inr = (n: number, d = 0) => "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: d, minimumFractionDigits: d });
 const SAVED = "akna-basket-saved";
 const field = "mt-1.5 w-full rounded-xl border border-pline bg-page px-4 py-3 outline-none focus:border-[var(--accent-ink)]";
 
-export default function Rebalance({ basket, asOf, targets, minimum, minimumAmount }: { basket: string; asOf: string; targets: Target[]; minimum: string; minimumAmount: number }) {
+export default function Rebalance({ basket, asOf, targets, minimum, minimumAmount, currency = "INR" }: { basket: string; asOf: string; targets: Target[]; minimum: string; minimumAmount: number; currency?: "INR" | "USD" }) {
+  const usd = currency === "USD"; // a US account: dollars, and shares can be bought in parts
+  const sym = usd ? "$" : "₹";
+  const locale = usd ? "en-US" : "en-IN";
+  const inr = (n: number, d = 0) => sym + n.toLocaleString(locale, { maximumFractionDigits: d, minimumFractionDigits: d });
   const [capital, setCapital] = useState("");
   const [buffer, setBuffer] = useState(1);
   const [holdText, setHoldText] = useState("");
@@ -41,13 +44,13 @@ export default function Rebalance({ basket, asOf, targets, minimum, minimumAmoun
   const toggle = (k: string) => setDone((d) => { const n = new Set(d); if (n.has(k)) n.delete(k); else n.add(k); return n; });
 
   const cap = Number(capital.replace(/,/g, ""));
-  const { held, errors } = useMemo(() => parseHoldings(holdText), [holdText]);
+  const { held, errors } = useMemo(() => parseHoldings(holdText, usd), [holdText, usd]);
   const overrides = useMemo(() => {
     const o: Record<string, number> = {};
     for (const [k, v] of Object.entries(prices)) if (Number(v) > 0) o[k] = Number(v);
     return o;
   }, [prices]);
-  const res = useMemo(() => (cap > 0 ? computeRebalance(targets, held, cap, buffer, overrides) : null), [cap, buffer, held, targets, overrides]);
+  const res = useMemo(() => (cap > 0 ? computeRebalance(targets, held, cap, buffer, overrides, usd) : null), [cap, buffer, held, targets, overrides, usd]);
 
   const trades = res?.lines.filter((l) => l.qty > 0) ?? [];
   const useTargetAsHeld = () => res && setHoldText(res.lines.filter((l) => l.targetQty > 0).map((l) => `${l.symbol} ${l.targetQty}`).join("\n"));
@@ -95,8 +98,8 @@ export default function Rebalance({ basket, asOf, targets, minimum, minimumAmoun
 
       <div className="mt-6 grid gap-5 md:grid-cols-2">
         <div>
-          <label htmlFor="rb-capital" className="text-sm font-medium">Your total money for this basket (₹)</label>
-          <input id="rb-capital" inputMode="numeric" value={capital} onChange={(e) => setCapital(e.target.value.replace(/[^\d,]/g, ""))} placeholder="e.g. 500000" className={`num ${field}`} />
+          <label htmlFor="rb-capital" className="text-sm font-medium">Your total money for this basket ({sym})</label>
+          <input id="rb-capital" inputMode="numeric" value={capital} onChange={(e) => setCapital(e.target.value.replace(/[^\d,]/g, ""))} placeholder={usd ? "e.g. 5000" : "e.g. 500000"} className={`num ${field}`} />
           <p className="mt-1 text-xs text-pmuted">Include what you already hold in this basket.</p>
 
           <label htmlFor="rb-buffer" className="mt-4 block text-sm font-medium">Keep some aside for charges and price changes</label>
@@ -108,7 +111,7 @@ export default function Rebalance({ basket, asOf, targets, minimum, minimumAmoun
           <label htmlFor="rb-held" className="text-sm font-medium">Shares you hold now (optional)</label>
           <textarea
             id="rb-held" rows={6} value={holdText} onChange={(e) => setHoldText(e.target.value)} spellCheck={false}
-            placeholder={"One per line: SYMBOL quantity\nRELIANCE 12\nTCS 5"} className={`num ${field} resize-y font-mono text-sm`}
+            placeholder={usd ? "One per line: SYMBOL quantity\nAAPL 1.5\nSHV 12" : "One per line: SYMBOL quantity\nRELIANCE 12\nTCS 5"} className={`num ${field} resize-y font-mono text-sm`}
           />
           {errors.length > 0 && (
             <ul role="alert" className="mt-2 space-y-0.5 text-xs down">{errors.slice(0, 4).map((e) => <li key={e}>{e}</li>)}{errors.length > 4 && <li>…and {errors.length - 4} more</li>}</ul>
@@ -136,7 +139,7 @@ export default function Rebalance({ basket, asOf, targets, minimum, minimumAmoun
               <p className="font-medium">No price on file for: {res.missingPrice.join(", ")}. Enter today&apos;s price to include them.</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 {res.missingPrice.map((s) => (
-                  <label key={s} className="text-xs">{s} price (₹)
+                  <label key={s} className="text-xs">{s} price ({sym})
                     <input inputMode="decimal" value={prices[s] ?? ""} onChange={(e) => setPrices({ ...prices, [s]: e.target.value.replace(/[^\d.]/g, "") })} className={`num ${field} !mt-1 !w-32 !py-2`} />
                   </label>
                 ))}
@@ -185,7 +188,7 @@ export default function Rebalance({ basket, asOf, targets, minimum, minimumAmoun
                       {l.action === "BUY" ? <span className="up">▲ BUY</span> : l.action === "SELL" ? <span className="down">▼ SELL</span> : <span className="text-pmuted">HOLD</span>}
                     </td>
                     <th scope="row" className="p-3 font-semibold">{l.symbol}{l.note && <span className="ml-2 text-xs font-normal text-pmuted">{l.note}</span>}</th>
-                    <td className="p-3 text-right font-bold">{l.qty > 0 ? l.qty.toLocaleString("en-IN") : "-"}</td>
+                    <td className="p-3 text-right font-bold">{l.qty > 0 ? l.qty.toLocaleString(locale, { maximumFractionDigits: 2 }) : "-"}</td>
                     <td className="p-3 text-right text-pmuted">{l.currentQty.toLocaleString("en-IN")}</td>
                     <td className="p-3 text-right text-pmuted">{l.targetQty.toLocaleString("en-IN")}</td>
                     <td className="p-3 text-right text-pmuted">{l.price ? inr(l.price, 2) : "-"}</td>
@@ -198,7 +201,7 @@ export default function Rebalance({ basket, asOf, targets, minimum, minimumAmoun
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <button type="button" className="btn btn-primary" onClick={copy} disabled={trades.length === 0}>{copied ? "Copied ✓" : "Copy order list"}</button>
-            <button type="button" className="btn btn-ghost" onClick={downloadKite} disabled={trades.length === 0}>Download Zerodha basket (JSON)</button>
+            {!usd && <button type="button" className="btn btn-ghost" onClick={downloadKite} disabled={trades.length === 0}>Download Zerodha basket (JSON)</button>}
             <button type="button" className="btn btn-ghost" onClick={download} disabled={trades.length === 0}>Download CSV</button>
             <button type="button" className="btn btn-ghost" onClick={useTargetAsHeld}>Copy &quot;should hold&quot; into my shares</button>
             <span className="text-xs text-pmuted">{done.size > 0 && trades.length > 0 ? `${Math.min(done.size, trades.length)} of ${trades.length} done · ` : ""}{trades.length} order{trades.length === 1 ? "" : "s"} · sells first, then buys</span>
@@ -209,7 +212,7 @@ export default function Rebalance({ basket, asOf, targets, minimum, minimumAmoun
             <button type="button" className="btn btn-primary mt-3 !min-h-0 !py-2" onClick={confirmBasket}>{acked ? "Saved ✓" : "I have done this rebalance"}</button>
           </div>
 
-          <details className="mt-5 rounded-xl border border-pline p-4 text-sm">
+          {!usd && <details className="mt-5 rounded-xl border border-pline p-4 text-sm">
             <summary className="flex cursor-pointer items-center justify-between gap-3 font-semibold">
               How to upload the basket in Zerodha Kite <span className="plus text-xl font-normal text-pmuted" aria-hidden>+</span>
             </summary>
@@ -225,9 +228,9 @@ export default function Rebalance({ basket, asOf, targets, minimum, minimumAmoun
               Kite rejects a name it does not recognise or cannot trade (for example a symbol that changed or a stock under a trading restriction). Fix or remove
               those lines in Kite and place them by hand. You stay in control: nothing is placed until you press Execute.
             </p>
-          </details>
+          </details>}
           <p className="mt-4 max-w-3xl text-xs leading-relaxed text-pmuted">
-            Prices are the last close on {asOf}. Check live prices when you place orders, as quantities can shift. Brokerage, STT, exchange charges and GST are
+            Prices are the last close on {asOf}. Check live prices when you place orders, as quantities can shift. {usd ? "Brokerage, exchange fees and currency conversion charges are" : "Brokerage, STT, exchange charges and GST are"}
             extra. A calculation to help you place your own orders, not a recommendation. Nothing is sent to your broker.
           </p>
         </div>

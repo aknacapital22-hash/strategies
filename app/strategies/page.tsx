@@ -16,7 +16,7 @@ export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path:
 
 export default function Strategies() {
   const list = [...forSale].sort((a, b) => b.cagr - a.cagr);
-  const cards = list.map((s) => ({ ...cardData(s), cagr: s.cagr, maxDd: s.maxDd, minimumValue: minimumFor(s.slug), sharpe: sharpeRatio(s.monthly) }));
+  const cards = list.map((s) => ({ ...cardData(s), cagr: s.cagr, maxDd: s.maxDd, minimumValue: minimumFor(s.slug), sharpe: sharpeRatio(s.monthly, s.currency === "USD" ? 0.04 : 0.065) }));
   return (
     <div className="wrap py-10 md:py-14">
       <JsonLd data={graph(
@@ -27,7 +27,7 @@ export default function Strategies() {
         breadcrumbs(["All baskets", "/strategies"]),
       )} />
       <p className="eyebrow">All baskets</p>
-      <h1 className="h1 mt-4 max-w-4xl !text-[clamp(1.75rem,3.4vw,2.5rem)]">Pick your basket. See what ₹1 lakh would have become.</h1>
+      <h1 className="h1 mt-4 max-w-4xl !text-[clamp(1.75rem,3.4vw,2.5rem)]">Pick your basket. See what ₹1 lakh would have become (US baskets: $1,000).</h1>
       <p className="lead mt-4 max-w-3xl">
         {list.length} ready-made share lists. Tap one to see every number. The number of years is different for each, so check that too. Prices up to {DATA_AS_OF}.
       </p>

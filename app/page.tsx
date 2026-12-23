@@ -34,9 +34,9 @@ const more: [string, string, string][] = [
 ];
 
 export default function Home() {
-  const list = [...forSale].sort((a, b) => b.cagr - a.cagr);
+  const list = [...forSale].filter((s) => s.currency !== "USD").sort((a, b) => b.cagr - a.cagr); // US baskets are in dollars: found under All baskets and /us-stocks
   const cards = list.map(cardData);
-  const tested = list.filter((s) => s.tested && s.slug !== "us-momentum-15"); // only these have past results to draw or compare; the US basket is measured against the S&P 500, not the Nifty, so it is left out of the Nifty race
+  const tested = list.filter((s) => s.tested); // only these have past results to draw or compare
   const testedCards = cards.filter((c) => c.tested);
   const best = testedCards.reduce((a, b) => (b.value > a.value ? b : a));
 
@@ -102,6 +102,7 @@ export default function Home() {
           <p className="text-xs text-pmuted">Prices up to {DATA_AS_OF}. Swipe to see more.</p>
           <Link href="/strategies" className="btn btn-ghost !py-1.5">See all {list.length} →</Link>
         </div>
+        <p className="mt-3 text-xs text-pmuted">Investing from outside India, or want US stocks? <Link href="/us-stocks" className="font-medium text-aink hover:underline">See our US stock baskets</Link>.</p>
       </section>
 
       <section className="wrap defer py-8 md:py-10" aria-labelledby="more">

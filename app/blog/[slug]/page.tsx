@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = bySlug(slug);
   if (!p) return { title: "Article not found", robots: { index: false } };
-  const base = pageMeta({ title: p.title, description: p.description, path: `/blog/${p.slug}`, ownImage: true });
+  const base = pageMeta({ title: p.title, description: p.description, path: `/blog/${p.slug}`, ownImage: true, global: p.global });
   return {
     ...base,
     keywords: p.keywords,
@@ -29,6 +29,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   const p = bySlug(slug);
   if (!p) notFound();
   const related = p.related.map(bySlug).filter((x) => x !== undefined);
+  const cta = p.cta ?? { title: "Put it into practice", text: "See what each basket would have done in the past, and how far it fell.", href: "/strategies", label: "See all baskets →" };
 
   return (
     <article className="wrap py-10 md:py-14">
@@ -38,7 +39,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           {
             "@type": "BlogPosting", headline: p.title, description: p.description, keywords: p.keywords.join(", "),
             datePublished: p.date, dateModified: p.updated ?? p.date, mainEntityOfPage: abs(`/blog/${p.slug}`),
-            url: abs(`/blog/${p.slug}`), inLanguage: "en-IN", isAccessibleForFree: true, articleSection: p.category, image: abs(`/blog/${p.slug}/opengraph-image`),
+            url: abs(`/blog/${p.slug}`), inLanguage: p.global ? "en" : "en-IN", isAccessibleForFree: true, articleSection: p.category, image: abs(`/blog/${p.slug}/opengraph-image`),
             author: { "@type": "Organization", name: AUTHOR, url: abs("/about") }, publisher: { "@id": ORG_ID },
           },
           {
@@ -71,11 +72,11 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
         ))}
 
         <aside className="card mt-12 p-6">
-          <p className="font-semibold">Put it into practice</p>
-          <p className="mt-1 text-sm text-pmuted">See what each basket would have done in the past, and how far it fell.</p>
+          <p className="font-semibold">{cta.title}</p>
+          <p className="mt-1 text-sm text-pmuted">{cta.text}</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/strategies" className="btn btn-primary">See all baskets →</Link>
-            <Link href="/start" className="btn btn-ghost">See what suits you</Link>
+            <Link href={cta.href} className="btn btn-primary">{cta.label}</Link>
+            {p.cta ? <Link href="/strategies" className="btn btn-ghost">See all baskets</Link> : <Link href="/start" className="btn btn-ghost">See what suits you</Link>}
           </div>
         </aside>
 

@@ -12,17 +12,24 @@ type PageMeta = {
   path: string;
   /** True when the route folder has its own opengraph-image file, which Next adds by itself. */
   ownImage?: boolean;
+  /** True for pages meant for readers in any country (the US baskets and their guides), not only India. */
+  global?: boolean;
+  keywords?: string[];
 };
 
 // Next merges metadata shallowly: a page that sets openGraph replaces the layout's whole object, and a page that
 // does not set it shows the home page's title and URL. So every public page sets the complete object here.
-export function pageMeta({ title, description, path, ownImage }: PageMeta): Metadata {
+export function pageMeta({ title, description, path, ownImage, global, keywords }: PageMeta): Metadata {
   const images = ownImage ? {} : { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE_NAME}: systematic investing for wealth creation` }] };
   return {
     title,
     description,
+    ...(keywords ? { keywords } : {}),
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", url: path, title, description, ...images },
+    openGraph: {
+      type: "website", siteName: SITE_NAME, url: path, title, description, ...images,
+      ...(global ? { locale: "en_US", alternateLocale: ["en_IN", "en_GB"] } : { locale: "en_IN" }),
+    },
     twitter: { card: "summary_large_image", title, description, ...images },
   };
 }
@@ -36,8 +43,9 @@ export const breadcrumbs = (...trail: [name: string, path: string][]) => ({
   itemListElement: ([["Home", "/"], ...trail] as [string, string][]).map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(path) })),
 });
 
-export const webPage = (type: string, name: string, description: string, path: string) => ({
-  "@type": type, "@id": abs(`${path}#page`), url: abs(path), name, description, inLanguage: "en-IN",
+/** inLanguage is plain "en" for pages meant for readers in any country. */
+export const webPage = (type: string, name: string, description: string, path: string, global = false) => ({
+  "@type": type, "@id": abs(`${path}#page`), url: abs(path), name, description, inLanguage: global ? "en" : "en-IN",
   isPartOf: { "@id": SITE_ID }, publisher: { "@id": ORG_ID },
 });
 

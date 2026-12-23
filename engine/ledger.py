@@ -15,7 +15,7 @@ from the last calculation show what has changed in the data since.
 """
 import copy
 
-FUNDS = {"LIQUIDCASE", "GOLDBEES"}
+FUNDS = {"LIQUIDCASE", "GOLDBEES", "SHV", "GLD"}
 KEEP = 8  # rebalances shown in the log
 
 

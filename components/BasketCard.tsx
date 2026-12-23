@@ -2,12 +2,12 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SparkSvg } from "./Sparkline";
 import NextRebalance from "./NextRebalance";
-import { NOT_SHOWN, duration, kindWord, lakh, riskWord } from "@/lib/plain";
+import { NOT_SHOWN, baseLabel, duration, kindWord, money, riskWord, type Currency } from "@/lib/plain";
 
 /** Only the fields a card shows, so the full strategy data never ships to the browser. */
-export type CardData = { slug: string; name: string; kind: string; risk: string; about: string; minimum: string; spark: string; tested: boolean; value: number; start: string; end: string; bmName: string; bmValue: number; every: string; nextIso: string; weeks: number };
+export type CardData = { slug: string; name: string; currency: Currency; kind: string; risk: string; about: string; minimum: string; spark: string; tested: boolean; value: number; start: string; end: string; bmName: string; bmValue: number; every: string; nextIso: string; weeks: number };
 
-/** One basket, told the simple way: what ₹1 lakh would have become, next to the index over the same time. */
+/** One basket, told the simple way: what ₹1 lakh (or $1,000 for US baskets) would have become, next to the index over the same time. */
 export default function BasketCard({ s, extra, level = "h3" }: { s: CardData; extra?: ReactNode; level?: "h2" | "h3" }) {
   const Title = level;
   return (
@@ -19,11 +19,11 @@ export default function BasketCard({ s, extra, level = "h3" }: { s: CardData; ex
       {s.tested ? (
         <>
           <div className="mt-4 rounded-xl bg-[var(--gain-ink)]/10 p-4">
-            <p className="text-xs text-pmuted">₹1 lakh would have become</p>
+            <p className="text-xs text-pmuted">{baseLabel(s.currency)} would have become</p>
             <p className="text-xs text-pmuted">Figures don&apos;t include fee</p>
-            <p className="num up mt-1 text-3xl font-extrabold">{lakh(s.value)}</p>
+            <p className="num up mt-1 text-3xl font-extrabold">{money(s.value, s.currency)}</p>
             <p className="text-xs text-pmuted">in {duration(s.start, s.end)}</p>
-            <p className="num mt-2 border-t border-pline pt-2 text-xs text-pmuted">{s.bmName} gave: {lakh(s.bmValue)}</p>
+            <p className="num mt-2 border-t border-pline pt-2 text-xs text-pmuted">{s.bmName} gave: {money(s.bmValue, s.currency)}</p>
           </div>
           <div className="mt-3"><SparkSvg line={s.spark} /></div>
         </>

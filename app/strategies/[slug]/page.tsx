@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DATA_AS_OF, forSale, strategies, pct } from "@/lib/strategies";
 import { SELECTION_NOTE, isOnSale } from "@/lib/offer";
-import { NOT_SHOWN, PAST_LISTS_NOTE, PAST_NOTE, RULES_NOTE, aboutBasket, duration, howOften, kindWord, lakh, riskWord } from "@/lib/plain";
+import { NOT_SHOWN, PAST_LISTS_NOTE, PAST_NOTE, RULES_NOTE, aboutBasket, duration, howOften, kindWord, baseLabel, money, riskWord } from "@/lib/plain";
 import OpenOnJump from "@/components/OpenOnJump";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbs, faqPage, graph, isoDate, pageMeta, webPage } from "@/lib/seo";
@@ -18,7 +18,8 @@ import NextRebalance from "@/components/NextRebalance";
 import PastTrades from "@/components/PastTrades";
 import { Locked } from "@/components/HoldingsGate";
 import { FallBars, RiskMeter, RollingRange, YearBars } from "@/components/Bars";
-import { US_BASKET_DESCRIPTION, US_BASKET_TITLE, US_FAQS, US_PATH, US_SLUG } from "@/lib/usBasket";
+import { US_BASKETS, US_PATH, isUsBasket, usFaqs } from "@/lib/usBasket";
+import { bySlug } from "@/lib/blog";
 import type { ReactNode } from "react";
 
 export function generateStaticParams() {
@@ -27,7 +28,8 @@ export function generateStaticParams() {
 
 /** Search title, description and address for one basket. */
 function seoFor(s: (typeof strategies)[number]) {
-  if (s.slug === US_SLUG) return { title: US_BASKET_TITLE, description: US_BASKET_DESCRIPTION, path: `/strategies/${s.slug}` };
+  const us = US_BASKETS[s.slug];
+  if (us) return { title: us.title, description: us.description, path: `/strategies/${s.slug}`, global: true, keywords: us.keywords };
   const kind = /basket$/i.test(s.name) ? s.name : `${s.name} Stock Basket`;
   return {
     title: `${kind}: Past Returns and Risk`,
@@ -100,23 +102,24 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
   const model = grown.model;
   const nifty = s.benchmark.growth; // the comparison index, which the panel names
   const time = duration(grown.start, grown.end);
+  const cur = s.currency ?? "INR";
   const top = Math.max(model, nifty);
   const facts: [string, string, string][] = [
     ["◎", "Risk", riskWord(s.risk)],
-    ["₹", "Start with just", s.minimum],
+    [cur === "USD" ? "$" : "₹", "Start with just", s.minimum],
     ["↻", "List is checked", howOften(s.universe)],
     ["▣", "What is inside", kindWord(s.kind)],
   ];
-  const others = forSale.filter((x) => x.slug !== s.slug && x.kind === s.kind).slice(0, 3);
+  const others = forSale.filter((x) => x.slug !== s.slug && x.kind === s.kind && (x.currency ?? "INR") === cur).slice(0, 3);
   const seo = seoFor(s);
 
   return (
     <BasketProvider slug={s.slug}>
     <div>
       <JsonLd data={graph(
-        { ...webPage("WebPage", seo.title, seo.description, seo.path), dateModified: isoDate(DATA_AS_OF) },
+        { ...webPage("WebPage", seo.title, seo.description, seo.path, "global" in seo), dateModified: isoDate(DATA_AS_OF) },
         breadcrumbs(["All baskets", "/strategies"], [s.name, seo.path]),
-        ...(s.slug === US_SLUG ? [faqPage(US_FAQS)] : []),
+        ...(isUsBasket(s.slug) ? [faqPage(usFaqs(s.slug))] : []),
       )} />
       <div className="wrap pt-8 md:pt-12">
         <Link href="/strategies" className="text-sm font-medium text-aink hover:underline">← All baskets</Link>
@@ -156,14 +159,14 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
             <div className="grid-lines absolute inset-0" aria-hidden />
             {s.tested ? (
               <div className="relative">
-                <p className="text-sm text-teal-100/90">₹1 lakh in this basket would have become</p>
+                <p className="text-sm text-teal-100/90">{baseLabel(cur)} in this basket would have become</p>
                 <p className="text-xs text-teal-100/70">Figures don&apos;t include fee</p>
-                <p className="num gold mt-1 text-5xl font-extrabold">{lakh(model)}</p>
+                <p className="num gold mt-1 text-5xl font-extrabold">{money(model, cur)}</p>
                 <p className="mt-1 text-sm text-teal-100/90">in {time} ({grown.start} to {grown.end})</p>
                 <ul className="mt-6 space-y-4">
                   {([[s.name, model, "bg-[#fcd34d]"], [`Market (${s.benchmark.name}), same time`, nifty, "bg-white/60"]] as const).map(([label, v, tone]) => (
                     <li key={label} className="text-sm">
-                      <div className="flex justify-between gap-3 text-white"><span>{label}</span><b className="num">{lakh(v)}</b></div>
+                      <div className="flex justify-between gap-3 text-white"><span>{label}</span><b className="num">{money(v, cur)}</b></div>
                       <div className="mt-1.5 h-3 rounded-full bg-white/15" aria-hidden><div className={`h-3 rounded-full ${tone}`} style={{ width: `${(v / top) * 100}%` }} /></div>
                     </li>
                   ))}
@@ -189,9 +192,9 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
         {s.trades && <PastTrades trades={s.trades} />}
 
         <section id="performance" className="scroll-mt-32 pt-14">
-          <h2 className="h2 !text-[clamp(1.5rem,2.8vw,2rem)]">How ₹1 lakh grew</h2>
+          <h2 className="h2 !text-[clamp(1.5rem,2.8vw,2rem)]">How {baseLabel(cur)} grew</h2>
           <p className="mt-2 max-w-3xl text-pmuted">Touch the chart to see the amount in any month. Figures don&apos;t include fee.</p>
-          <div className="mt-6"><Curve s={{ name: s.name, slug: s.slug, growth: s.growth, monthly: s.monthly, benchmark: s.benchmark }} /></div>
+          <div className="mt-6"><Curve s={{ name: s.name, slug: s.slug, growth: s.growth, monthly: s.monthly, benchmark: s.benchmark, currency: cur }} /></div>
 
           <p className="mt-10 font-semibold">Want every detail? Tap a box below.</p>
           <More id="numbers" title="All the numbers" hint="Every year and every month">
@@ -294,15 +297,21 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
           </div>
         </section>
 
-        {s.slug === US_SLUG && (
+        {isUsBasket(s.slug) && (
           <section id="faq" className="scroll-mt-32 pt-16">
             <h2 className="h2 !text-[clamp(1.5rem,2.8vw,2rem)]">Investing in US stocks: common questions</h2>
             <div className="mt-5 max-w-3xl divide-y divide-[var(--page-line)] rounded-2xl border border-pline">
-              {US_FAQS.map(([q, a]) => (
+              {usFaqs(s.slug).map(([q, a]) => (
                 <details key={q} className="p-4"><summary className="font-semibold">{q}</summary><p className="mt-2 text-sm leading-relaxed text-pmuted">{a}</p></details>
               ))}
             </div>
-            <p className="mt-4 text-sm text-pmuted">Read the full guide: <Link href={US_PATH} className="font-medium text-aink hover:underline">US stocks for Indian investors</Link>.</p>
+            <h3 className="mt-8 text-lg font-semibold">Guides</h3>
+            <ul className="mt-3 grid max-w-3xl gap-2 text-sm">
+              <li><Link href={US_PATH} className="font-medium text-aink hover:underline">US stock portfolios for investors worldwide</Link></li>
+              {US_BASKETS[s.slug].guides.map(bySlug).filter((g) => g !== undefined).map((g) => (
+                <li key={g.slug}><Link href={`/blog/${g.slug}`} className="font-medium text-aink hover:underline">{g.title}</Link></li>
+              ))}
+            </ul>
           </section>
         )}
 
@@ -315,8 +324,8 @@ async function StrategyContent({ params }: { params: Promise<{ slug: string }> }
                   <h3 className="font-semibold">{o.name}</h3>
                   {o.net ? (
                     <>
-                      <p className="mt-2 text-xs text-pmuted">₹1 lakh would have become</p>
-                      <p className="num up text-xl font-bold">{lakh(o.growth!.model)}</p>
+                      <p className="mt-2 text-xs text-pmuted">{baseLabel(o.currency)} would have become</p>
+                      <p className="num up text-xl font-bold">{money(o.growth!.model, o.currency)}</p>
                       <p className="text-xs text-pmuted">in {duration(o.growth!.start, o.growth!.end)}, tested on past data</p>
                     </>
                   ) : (

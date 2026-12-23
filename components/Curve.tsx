@@ -3,12 +3,12 @@
 import { useRef, useState } from "react";
 import type { Strategy } from "@/lib/strategies";
 import { growthSeries } from "@/lib/growth";
-import { lakh } from "@/lib/plain";
+import { axisLabel, baseLabel, money } from "@/lib/plain";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 // Compounds the strategy's published monthly model returns into a growth-of-100 line. Hover or drag to read values.
-export default function Curve({ s }: { s: Pick<Strategy, "name" | "slug" | "growth" | "monthly" | "benchmark"> }) {
+export default function Curve({ s }: { s: Pick<Strategy, "name" | "slug" | "growth" | "monthly" | "benchmark" | "currency"> }) {
   const vals = growthSeries(s);
   const bm = growthSeries(s.benchmark);
   const first = s.monthly[0];
@@ -46,8 +46,8 @@ export default function Curve({ s }: { s: Pick<Strategy, "name" | "slug" | "grow
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs text-pmuted">{label(cur)}</p>
-          <p className="num text-3xl font-bold">{lakh(value)} <span className="text-sm font-medium text-pmuted">from ₹1 lakh</span></p>
-          <p className="num mt-1 text-sm text-pmuted">Market ({s.benchmark.name}): {lakh(bmValue)}</p>
+          <p className="num text-3xl font-bold">{money(value, s.currency)} <span className="text-sm font-medium text-pmuted">from {baseLabel(s.currency)}</span></p>
+          <p className="num mt-1 text-sm text-pmuted">Market ({s.benchmark.name}): {money(bmValue, s.currency)}</p>
         </div>
       </div>
       <svg
@@ -55,7 +55,7 @@ export default function Curve({ s }: { s: Pick<Strategy, "name" | "slug" | "grow
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full touch-pan-y"
         role="img"
-        aria-label={`How ₹1 lakh grew in ${s.name}, tested on past data.`}
+        aria-label={`How ${baseLabel(s.currency)} grew in ${s.name}, tested on past data.`}
         onPointerMove={(e) => move(e.clientX)}
         onPointerLeave={() => setHov(null)}
       >
@@ -68,7 +68,7 @@ export default function Curve({ s }: { s: Pick<Strategy, "name" | "slug" | "grow
         {ticks.map((t) => (
           <g key={t}>
             <line x1={PL} x2={W - PR} y1={y(t)} y2={y(t)} stroke="var(--page-line)" strokeDasharray="3 4" />
-            <text x={W - PR} y={y(t) - 4} textAnchor="end" fontSize="10" fill="var(--page-muted)">{`₹${t / 100} lakh`}</text>
+            <text x={W - PR} y={y(t) - 4} textAnchor="end" fontSize="10" fill="var(--page-muted)">{axisLabel(t, s.currency)}</text>
           </g>
         ))}
         <path d={`${line}L${x(vals.length - 1)},${H - PB}L${x(0)},${H - PB}Z`} fill={`url(#g-${s.slug})`} />

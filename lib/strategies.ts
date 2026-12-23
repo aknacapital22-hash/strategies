@@ -6,6 +6,8 @@ export type PastTrade = { symbol: string; bought: string; sold: string; change: 
 export type Strategy = {
   slug: string;
   name: string;
+  /** What the basket is run and shown in. Missing means rupees. */
+  currency?: Currency;
   kind: string;
   risk: string;
   universe: string;
@@ -34,7 +36,8 @@ export type Strategy = {
   rebalances: { count?: string; latest?: string; next?: string };
 };
 
-import { fullLabel, minimumFor, shortLabel } from "./minimum";
+import { currencyOf, fullLabel, minimumFor, shortLabel } from "./minimum";
+import type { Currency } from "./plain";
 import { isOnSale } from "./offer";
 
 // The source data lists its own minimum for each strategy. Here each basket's minimum is worked out from the
@@ -44,10 +47,12 @@ export const DATA_AS_OF = (raw as Strategy[])[0].growth!.end;
 
 export const strategies = (raw as Strategy[]).map((s) => {
   const min = minimumFor(s.slug);
+  const currency = currencyOf(s.slug);
   return {
     ...s,
-    minimum: shortLabel(min),
-    summary: s.summary.replace(/minimum about ₹[0-9,]+( \(as of [^)]*\))?/, `minimum investment ${fullLabel(min)}`),
+    currency,
+    minimum: shortLabel(min, currency),
+    summary: s.summary.replace(/minimum about [₹$][0-9,]+( \(as of [^)]*\))?/, `minimum investment ${fullLabel(min, currency)}`),
   };
 });
 
@@ -56,7 +61,7 @@ export const forSale = strategies.filter((s) => isOnSale(s.slug));
 
 /** Lowest and highest minimum across the baskets on sale, for headings. */
 export const minimumRange = () => {
-  const all = forSale.map((s) => minimumFor(s.slug));
+  const all = forSale.filter((s) => s.currency !== "USD").map((s) => minimumFor(s.slug)); // rupee baskets only
   return { low: Math.min(...all), high: Math.max(...all) };
 };
 

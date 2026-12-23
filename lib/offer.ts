@@ -12,7 +12,7 @@ export const RETIRED: ReadonlySet<string> = new Set(["focused-alpha-5", "focused
 export const isOnSale = (slug: string) => !RETIRED.has(slug);
 
 /** Baskets with no listed plan price. People contact the business team (WhatsApp or email) to get access. */
-export const CONTACT_ONLY: ReadonlySet<string> = new Set(["us-momentum-15"]);
+export const CONTACT_ONLY: ReadonlySet<string> = new Set(["us-momentum-15", "atlas-us", "us-ai-semiconductors-10"]);
 export const isContactOnly = (slug: string) => CONTACT_ONLY.has(slug);
 
 /** Must stay beside the past results: showing only the baskets that did well would otherwise mislead. */

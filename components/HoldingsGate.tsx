@@ -100,7 +100,7 @@ export default function HoldingsGate({ slug, returnTo, viewer }: { slug: string;
         {e.portfolio.length} picks in the latest list ({e.portfolioAsOf}). The list is checked every {e.config.everyWeeks} week
         {e.config.everyWeeks > 1 ? "s" : ""}. It follows fixed rules. It is not advice made for you.
       </p>
-      <div className="mt-6"><PortfolioTable rows={e.portfolio} /></div>
+      <div className="mt-6"><PortfolioTable rows={e.portfolio} currency={s.currency} /></div>
       <div className="mt-10"><RebalanceLog log={e.changes} schedule={e.schedule} /></div>
       <div className="mt-8">
         <Rebalance
@@ -108,6 +108,7 @@ export default function HoldingsGate({ slug, returnTo, viewer }: { slug: string;
           asOf={e.portfolioAsOf}
           minimum={s.minimum}
           minimumAmount={minimumFor(slug)}
+          currency={s.currency}
           targets={e.portfolio.map((r) => ({ symbol: r.symbol, weight: r.weight, price: r.price }))}
         />
       </div>

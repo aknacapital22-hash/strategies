@@ -28,7 +28,7 @@ export type Result = {
 const clean = (s: string) => s.trim().toUpperCase().replace(/\.(NS|BO|NSE|BSE)$/, "").replace(/-EQ$/, "");
 
 /** Parses "SYMBOL qty" lines (space, comma, semicolon or tab separated). Returns the holdings and any line problems. */
-export function parseHoldings(text: string): { held: Held[]; errors: string[] } {
+export function parseHoldings(text: string, fractional = false): { held: Held[]; errors: string[] } {
   const map = new Map<string, number>();
   const errors: string[] = [];
   text.split(/\r?\n/).forEach((raw, i) => {
@@ -44,8 +44,8 @@ export function parseHoldings(text: string): { held: Held[]; errors: string[] } 
       errors.push(`Line ${i + 1}: expected "SYMBOL quantity", got "${line.slice(0, 40)}"`);
       return;
     }
-    if (!Number.isInteger(qty) || qty <= 0) {
-      errors.push(`Line ${i + 1}: quantity must be a whole number above zero`);
+    if ((!fractional && !Number.isInteger(qty)) || !(qty > 0)) {
+      errors.push(`Line ${i + 1}: quantity must be a ${fractional ? "number" : "whole number"} above zero`);
       return;
     }
     const sym = clean(parts[0]);
@@ -63,7 +63,7 @@ export function parseHoldings(text: string): { held: Held[]; errors: string[] } 
  * Whole shares only: every stock gets floor(target value / price), then leftover cash goes one share at a time
  * to the stock furthest below its target (never past half a share over).
  */
-export function computeRebalance(targets: Target[], held: Held[], capital: number, bufferPct: number, priceOverrides: Record<string, number> = {}): Result {
+export function computeRebalance(targets: Target[], held: Held[], capital: number, bufferPct: number, priceOverrides: Record<string, number> = {}, fractional = false): Result {
   const cap = Number.isFinite(capital) ? Math.max(0, capital) : 0;
   const buf = Number.isFinite(bufferPct) ? Math.min(Math.max(bufferPct, 0), 50) : 0;
   const investable = cap * (1 - buf / 100);
@@ -73,11 +73,12 @@ export function computeRebalance(targets: Target[], held: Held[], capital: numbe
   const rows = targets.map((t) => {
     const price = priceOverrides[t.symbol] > 0 ? priceOverrides[t.symbol] : t.price && t.price > 0 ? t.price : null;
     const tv = (investable * t.weight) / wSum;
-    return { t, price, tv, qty: price ? Math.floor(tv / price) : 0 };
+    return { t, price, tv, qty: price ? (fractional ? Math.floor((tv / price) * 100) / 100 : Math.floor(tv / price)) : 0 };
   });
 
   let cash = investable - rows.reduce((a, r) => a + (r.price ? r.qty * r.price : 0), 0);
-  for (let guard = 0; guard < 100000; guard++) {
+  // with part shares the money is spent to the cent, so there is no leftover to hand out
+  for (let guard = 0; guard < (fractional ? 0 : 100000); guard++) {
     let best = -1, bestGap = 0;
     rows.forEach((r, i) => {
       if (!r.price || r.price > cash) return;
@@ -97,7 +98,7 @@ export function computeRebalance(targets: Target[], held: Held[], capital: numbe
       lines.push({ symbol: r.t.symbol, action: "HOLD", qty: 0, currentQty, targetQty: 0, price: null, value: null, note: "Enter a price to size this line" });
       continue;
     }
-    const delta = r.qty - currentQty;
+    const delta = Math.round((r.qty - currentQty) * 100) / 100;
     lines.push({
       symbol: r.t.symbol,
       action: delta > 0 ? "BUY" : delta < 0 ? "SELL" : "HOLD",

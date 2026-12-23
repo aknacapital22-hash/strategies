@@ -4,6 +4,14 @@
 /** A value on the "100 became" scale, read as what ₹1 lakh became: 355 is "₹3.55 lakh". */
 export const lakh = (per100: number) => `₹${(per100 / 100).toFixed(2)} lakh`;
 
+export type Currency = "INR" | "USD";
+/** A value on the "100 became" scale, read in the basket's own currency: Indian baskets start from ₹1 lakh, US baskets from $1,000. */
+export const money = (per100: number, cur: Currency = "INR") => (cur === "USD" ? `$${Math.round(per100 * 10).toLocaleString("en-US")}` : lakh(per100));
+/** The amount every "would have become" figure starts from. */
+export const baseLabel = (cur: Currency = "INR") => (cur === "USD" ? "$1,000" : "₹1 lakh");
+/** A chart axis label for the value `t` on the "100 became" scale. */
+export const axisLabel = (t: number, cur: Currency = "INR") => (cur === "USD" ? `$${(t * 10).toLocaleString("en-US")}` : `₹${t / 100} lakh`);
+
 /** How long the past-data test ran, from dates like "22 Nov 2021": "5 years" or "4.3 years". */
 export function duration(start: string, end: string): string {
   const years = (Date.parse(end) - Date.parse(start)) / (365.25 * 24 * 3600 * 1000);
@@ -53,7 +61,9 @@ const ABOUT: Record<string, string> = {
   "largecap-multi-asset": "Shares of large companies, plus a debt fund and a gold fund.",
   "largecap-hybrid": "Shares of large companies, plus a debt fund.",
   "allcap-multi-asset": "Shares of all sizes of company, plus a debt fund and a gold fund.",
-  "us-momentum-15": "Shares picked from the 500 largest US companies, priced in rupees.",
+  "us-momentum-15": "15 shares picked from the 500 largest US companies. Shares only.",
+  "us-ai-semiconductors-10": "10 shares of US chip, chip equipment and AI hardware companies. One theme only.",
+  "atlas-us": "15 shares picked from the 500 largest US companies, with 10% in US Treasury bills and 10% in gold.",
 };
 export const aboutBasket = (slug: string) => ABOUT[slug] ?? "A ready-made list of shares that follows fixed rules.";
 
@@ -75,6 +85,6 @@ export const WORDS: [string, string][] = [
   ["Test on old prices (back test)", "We use the rules on old prices to see what would have happened. No real money was used."],
   ["Growth per year (CAGR)", "The steady yearly growth that would turn the first amount into the final amount. Real years are never this even."],
   ["Sharpe ratio", "A score that compares the growth with the ups and downs. A higher number means more growth for the same ups and downs."],
-  ["Biggest fall (drawdown)", "The largest drop from a high point. After a 25% fall, ₹1 lakh would be ₹75,000."],
+  ["Biggest fall (drawdown)", "The largest drop from a high point. After a 25% fall, ₹1 lakh would be ₹75,000 (or $1,000 would be $750)."],
   ["Does the start day matter? (rolling returns)", "The results for every possible starting day, not just one."],
 ];

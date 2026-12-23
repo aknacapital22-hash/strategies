@@ -45,7 +45,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           "@graph": [
             {
               "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, alternateName: ["15Stocks", "AKNA Capital"], url: abs("/"), logo: abs("/logo.png"),
-              description: HOME_DESCRIPTION, areaServed: "IN",
+              description: HOME_DESCRIPTION, areaServed: ["India", "Worldwide"],
+              knowsAbout: ["Quantitative investing", "Momentum investing", "Indian stocks", "US stocks", "S&P 500", "Semiconductor stocks"],
               contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL },
             },
             { "@type": "WebSite", "@id": SITE_ID, url: abs("/"), name: SITE_NAME, alternateName: "15Stocks", description: HOME_DESCRIPTION, publisher: { "@id": ORG_ID }, inLanguage: "en-IN" },

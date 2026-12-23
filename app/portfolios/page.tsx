@@ -6,7 +6,7 @@ import { getViewer } from "@/lib/auth/basket";
 import { basketState, payHref } from "@/lib/subscription";
 import { dateIN } from "@/lib/pricing";
 import { scheduleFor } from "@/lib/engine";
-import { aboutBasket, duration, lakh, riskWord, kindWord } from "@/lib/plain";
+import { aboutBasket, baseLabel, duration, money, riskWord, kindWord } from "@/lib/plain";
 import Sparkline from "@/components/Sparkline";
 
 export const metadata = { title: "My baskets", robots: { index: false, follow: true } };
@@ -80,7 +80,7 @@ async function Baskets() {
 
                   <dl className="num mt-4 grid grid-cols-3 gap-2 border-t border-pline pt-4 text-sm">
                     {s.net ? (
-                      <div><dt className="text-xs text-pmuted">₹1 lakh became*</dt><dd className="up font-bold">{lakh(s.growth!.model)}</dd><dd className="text-xs text-pmuted">in {duration(s.growth!.start, s.growth!.end)}</dd></div>
+                      <div><dt className="text-xs text-pmuted">{baseLabel(s.currency)} became*</dt><dd className="up font-bold">{money(s.growth!.model, s.currency)}</dd><dd className="text-xs text-pmuted">in {duration(s.growth!.start, s.growth!.end)}</dd></div>
                     ) : (
                       <div><dt className="text-xs text-pmuted">Past results</dt><dd className="font-bold">Not shown yet</dd></div>
                     )}

@@ -9,7 +9,7 @@ me = ix.groupby([ix.index.year, ix.index.month]).last()   # month-end (latest cl
 ret = me.pct_change()
 d = json.load(open(P, encoding="utf8"))
 for e in d:
-    if e["slug"] == "us-momentum-15":  # has its own S&P 500 benchmark, set by us_basket.py
+    if e.get("currency") == "USD":  # the US baskets have their own S&P 500 benchmark, set by us_basket.py
         continue
     label, comps, note = BROAD
     e["startDate"] = e["growth"]["start"]

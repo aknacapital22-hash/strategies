@@ -1,6 +1,6 @@
 import type { EnginePortfolioRow } from "@/lib/engine";
 
-export default function PortfolioTable({ rows }: { rows: EnginePortfolioRow[] }) {
+export default function PortfolioTable({ rows, currency = "INR" }: { rows: EnginePortfolioRow[]; currency?: "INR" | "USD" }) {
   return (
     <div className="card overflow-x-auto">
       <table className="num w-full min-w-[480px] text-left text-sm">
@@ -19,7 +19,7 @@ export default function PortfolioTable({ rows }: { rows: EnginePortfolioRow[] })
               <th scope="row" className="p-3 font-semibold">{r.symbol}</th>
               <td className="p-3">{r.weight.toFixed(2)}%</td>
               <td className="p-3 text-pmuted">{r.sector ?? "-"}</td>
-              <td className="p-3 text-right text-pmuted">{r.price ? `₹${r.price.toLocaleString("en-IN")}` : "-"}</td>
+              <td className="p-3 text-right text-pmuted">{r.price ? (currency === "USD" ? `$${r.price.toLocaleString("en-US", { minimumFractionDigits: 2 })}` : `₹${r.price.toLocaleString("en-IN")}`) : "-"}</td>
             </tr>
           ))}
         </tbody>

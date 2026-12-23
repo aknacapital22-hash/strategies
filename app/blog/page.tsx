@@ -6,8 +6,8 @@ import { sorted, readingMinutes, fmtDate } from "@/lib/blog";
 import { SITE_NAME, abs } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Investing Blog: Quant, Back Tests and Risk",
-  description: "Plain-English articles on quant investing, back tests, drawdowns, CAGR, momentum and rebalancing for Indian investors.",
+  title: "Investing Blog: US Stocks, AI Stocks, Momentum and Risk",
+  description: "Plain-English guides on investing in US stocks from anywhere, AI and semiconductor stocks, S&P 500 momentum, quant investing, back tests, drawdowns and rebalancing.",
   path: "/blog",
 });
 
