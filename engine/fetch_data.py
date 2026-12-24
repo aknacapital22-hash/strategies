@@ -30,6 +30,26 @@ for i in range(0, len(tickers), CH):
 adj = pd.concat(adj, axis=1).sort_index()
 raw = pd.concat(raw, axis=1).sort_index()
 adj = adj.dropna(axis=1, how="all")
+# A batch download now and then drops a stock that is still trading (ATGL in Dec 2026). One missing index member
+# reshuffles the rankings, and the safety check then blocks the run. So ask again for each missing one, on its own.
+for attempt in range(2):
+    missing = sorted(set(tickers) - set(adj.columns))
+    if not missing:
+        break
+    got_adj, got_raw = [], []
+    for t in missing:
+        d = yf.download(t, start=START, auto_adjust=False, progress=False, threads=False)
+        if d is None or d.empty or d["Adj Close"].dropna(how="all").empty:
+            continue
+        a, r = d["Adj Close"], d["Close"]
+        got_adj.append(a.rename(columns={a.columns[0]: t}) if isinstance(a, pd.DataFrame) else a.rename(t))
+        got_raw.append(r.rename(columns={r.columns[0]: t}) if isinstance(r, pd.DataFrame) else r.rename(t))
+    if got_adj:
+        print("retry", attempt + 1, "found", len(got_adj), "of", len(missing), "missing tickers")
+        adj = pd.concat([adj] + got_adj, axis=1).sort_index()
+        raw = pd.concat([raw] + got_raw, axis=1).sort_index()
+    else:
+        break  # the rest are delisted or renamed, not a passing failure
 raw = raw[adj.columns]
 missing = sorted(set(tickers) - set(adj.columns))
 print("no data for", len(missing), "tickers:", missing[:40])
