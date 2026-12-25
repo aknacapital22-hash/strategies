@@ -1,6 +1,13 @@
 // Educational articles for /blog. Not investment advice.
 import { usPosts } from "./blogUs";
+import { indiaPosts } from "./blogIndia";
+import { nriPosts } from "./blogNri";
+import { worldPosts } from "./blogWorld";
+import { learnPosts } from "./blogLearn";
+import { extraSections } from "./blogDepth";
 export type Section = { h: string; p: string[] };
+/** The three topic groups: articles for people investing in India, in US stocks, and the basics that apply to both. */
+export type Hub = "india" | "us" | "learn";
 export type Post = {
   slug: string;
   title: string;
@@ -14,13 +21,19 @@ export type Post = {
   related: string[];
   /** For readers in any country (the US guides), not only India: changes the page language tag and locale. */
   global?: boolean;
+  /** The topic group. Defaults to "us" for the US guides and "learn" for everything else. */
+  hub?: Hub;
+  /** Three or four short points, shown at the top: the answer for people (and AI tools) who read only that. */
+  takeaways?: string[];
+  /** Questions people ask, with short answers. Shown at the end and sent to search engines as FAQ data. */
+  faq?: [string, string][];
   /** The box at the end of the article. Defaults to all baskets. */
-  cta?: { title: string; text: string; href: string; label: string };
+  cta?: { title: string; text: string; href: string; label: string; secondary?: { href: string; label: string } };
 };
 
 export const AUTHOR = "AKNA Capital research team";
 
-export const posts: Post[] = [
+const base: Post[] = [
   {
     slug: "what-is-quant-investing",
     title: "What is quant investing? A simple guide",
@@ -181,10 +194,65 @@ export const posts: Post[] = [
     related: ["momentum-investing-explained", "what-is-quant-investing", "how-to-read-a-backtest"],
   },
   ...usPosts,
+  ...indiaPosts,
+  ...nriPosts,
+  ...worldPosts,
+  ...learnPosts,
 ];
+
+/** Worked examples and checklists from blogDepth.ts are added to the end of the article with the same slug. */
+export const posts: Post[] = base.map((p) => (extraSections[p.slug] ? { ...p, sections: [...p.sections, ...extraSections[p.slug]] } : p));
+
+export const hubOf = (p: Post): Hub => p.hub ?? (p.global || p.category === "US stocks" ? "us" : "learn");
+
+export const HUBS: Record<Hub, { name: string; title: string; description: string; intro: string; cta: NonNullable<Post["cta"]> }> = {
+  india: {
+    name: "Investing in India",
+    title: "Investing in Indian Stocks: Guides for Residents, NRIs and Abroad",
+    description: "Plain guides to the Indian stock market: opening a demat account, tax on shares, costs, scams to avoid, and how NRIs and people in the US can invest in India.",
+    intro: "How the Indian market works, what it costs and how it is taxed, and the routes open to people who live in India and to those who live abroad.",
+    cta: { title: "See the Indian baskets", text: "Ready-made lists of Indian shares, with past results, the biggest falls and how often each list changes. Past results are not a promise.", href: "/strategies", label: "See all baskets →", secondary: { href: "/start", label: "See what suits you" } },
+  },
+  us: {
+    name: "Investing in US stocks",
+    title: "Investing in US Stocks from Anywhere: S&P 500, AI, Tax, Brokers",
+    description: "Guides to buying US stocks from India, the UAE, the UK, Singapore and elsewhere: brokers, tax, the S&P 500, momentum, AI stocks, part shares and hours.",
+    intro: "How to buy US shares from outside the US, what the main indices are, what the tax forms mean, and how rules-based lists of US shares work.",
+    cta: { title: "See the US baskets", text: "Three rules-based baskets of S&P 500 shares, with past results and biggest falls in US dollars. Contact our team for access.", href: "/us-stocks", label: "See US stock baskets →", secondary: { href: "/strategies", label: "See all baskets" } },
+  },
+  learn: {
+    name: "Investing basics",
+    title: "Investing Basics: Risk, Diversification and How Baskets Work",
+    description: "Short guides to the ideas behind sensible investing: what a stock basket is, risk, diversification, volatility, compounding and how to read past results.",
+    intro: "The ideas that apply in every market: how to measure risk, how to read past results and how to avoid the habits that cost investors money.",
+    cta: { title: "See it in a real basket", text: "Every basket page shows past results, the biggest fall and how often the list changes. Past results are not a promise.", href: "/strategies", label: "See Indian baskets →", secondary: { href: "/us-stocks", label: "See US baskets" } },
+  },
+};
+export const HUB_KEYS = Object.keys(HUBS) as Hub[];
+export const hubPath = (h: Hub) => `/blog/topic/${h}`;
 
 export const bySlug = (slug: string) => posts.find((p) => p.slug === slug);
 export const sorted = () => [...posts].sort((a, b) => b.date.localeCompare(a.date));
+export const inHub = (h: Hub) => sorted().filter((p) => hubOf(p) === h);
+
+/** The author's own picks first, then newer articles from the same topic group, up to four. */
+export const relatedFor = (p: Post, n = 4): Post[] => {
+  const own = p.related.map(bySlug).filter((x) => x !== undefined);
+  const more = inHub(hubOf(p)).filter((x) => x.slug !== p.slug && !own.includes(x));
+  return [...own, ...more].slice(0, Math.max(n, own.length));
+};
+
+/** The article as plain Markdown, for AI tools and anyone who wants the text without the page around it. */
+export const postMarkdown = (p: Post, url: string) =>
+  [
+    `# ${p.title}`,
+    `${p.description}`,
+    `Published ${p.date}${p.updated ? `, updated ${p.updated}` : ""}. By ${AUTHOR}. Educational only, not investment advice. Page: ${url}`,
+    ...(p.takeaways?.length ? [`## In short\n\n${p.takeaways.map((t) => `- ${t}`).join("\n")}`] : []),
+    p.intro,
+    ...p.sections.map((s) => `## ${s.h}\n\n${s.p.join("\n\n")}`),
+    ...(p.faq?.length ? [`## Questions people ask\n\n${p.faq.map(([q, a]) => `### ${q}\n\n${a}`).join("\n\n")}`] : []),
+  ].join("\n\n") + "\n";
 export const readingMinutes = (p: Post) => {
   const words = [p.intro, ...p.sections.flatMap((s) => [s.h, ...s.p])].join(" ").split(/\s+/).length;
   return Math.max(2, Math.round(words / 200));

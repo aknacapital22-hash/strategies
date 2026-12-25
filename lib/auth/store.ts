@@ -5,7 +5,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import strategies from "../strategies.json";
 import { isOnSale } from "../offer";
-import { PLANS, planFits, type PlanId } from "../pricing";
+import { ALL_ACCESS, PLANS, planFits, type PlanId } from "../pricing";
 import { query, transaction, uniqueViolation } from "../db";
 import { callBackend, usesRemoteBackend } from "../backend";
 
@@ -192,7 +192,7 @@ export async function decideRequest(id: string, approve: boolean, adminId: strin
     const r = found.rows[0];
     if (!r) return false;
     if (approve) {
-      if (!isProduct(r.slug)) return false;
+      if (!isProduct(r.slug) && r.slug !== ALL_ACCESS) return false; // All Access is no longer sold, but old requests can still be approved
       await c.query(`insert into subscriptions (user_id, slug, expires) values ($1, $2, now() + make_interval(days => $3)) ${GRANT_CONFLICT}`, [r.user_id, r.slug, PLANS[r.plan].days]);
     }
     await c.query("update requests set status = $2, decided_at = now(), decided_by = $3, note = coalesce($4, note) where id = $1", [
@@ -265,4 +265,71 @@ export async function allUsers(): Promise<AdminUser[]> {
       expired: u.subs.filter((s) => !active.includes(s)),
     };
   });
+}
+
+// ---------------------------------------------------------------- admin: manage clients (create, edit, delete)
+// Admin accounts themselves are never touched by these: every statement is limited to role <> 'admin'.
+
+export type ClientResult = "ok" | "invalid" | "email" | "phone";
+
+/** Admin adds a client. The caller hashes the password (hashPassword), so it never travels in clear. */
+export async function adminCreateUser(name: string, email: string, phone: string, salt: string, hash: string): Promise<ClientResult> {
+  if (usesRemoteBackend()) return callBackend("adminCreateUser", [name, email, phone, salt, hash]);
+  try {
+    await query("insert into users (id, name, email, phone, salt, hash) values ($1, $2, $3, $4, $5, $6)", [crypto.randomUUID(), name, email.trim().toLowerCase(), phone || null, salt, hash]);
+    return "ok";
+  } catch (e) {
+    const rule = uniqueViolation(e);
+    if (rule === "users_email_key") return "email";
+    if (rule === "users_phone_key") return "phone";
+    throw e;
+  }
+}
+
+/** Admin edits a client's name, email and mobile number. */
+export async function adminUpdateUser(userId: string, name: string, email: string, phone: string): Promise<ClientResult> {
+  if (usesRemoteBackend()) return callBackend("adminUpdateUser", [userId, name, email, phone]);
+  if (!isUuid(userId)) return "invalid";
+  try {
+    const rows = await query("update users set name = $2, email = $3, phone = $4 where id = $1 and role <> 'admin' returning id", [userId, name, email.trim().toLowerCase(), phone || null]);
+    return rows.length ? "ok" : "invalid";
+  } catch (e) {
+    const rule = uniqueViolation(e);
+    if (rule === "users_email_key") return "email";
+    if (rule === "users_phone_key") return "phone";
+    throw e;
+  }
+}
+
+/** Admin sets a new password for a client (already hashed by the caller). */
+export async function adminSetPassword(userId: string, salt: string, hash: string): Promise<boolean> {
+  if (usesRemoteBackend()) return callBackend("adminSetPassword", [userId, salt, hash]);
+  if (!isUuid(userId)) return false;
+  return (await query("update users set salt = $2, hash = $3 where id = $1 and role <> 'admin' returning id", [userId, salt, hash])).length > 0;
+}
+
+/** Admin deletes a client. Their plans, requests and reset links go with them (foreign keys cascade). */
+export async function adminDeleteUser(userId: string): Promise<boolean> {
+  if (usesRemoteBackend()) return callBackend("adminDeleteUser", [userId]);
+  if (!isUuid(userId)) return false;
+  return (await query("delete from users where id = $1 and role <> 'admin' returning id", [userId])).length > 0;
+}
+
+/** Admin moves the end date of a client's plan (a day, as YYYY-MM-DD; the plan ends at the end of that day, India time). */
+export async function adminSetExpiry(userId: string, slug: string, day: string): Promise<boolean> {
+  if (usesRemoteBackend()) return callBackend("adminSetExpiry", [userId, slug, day]);
+  if (!isUuid(userId) || !isProduct(slug) || !/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(Date.parse(day))) return false;
+  const rows = await query(
+    `update subscriptions set expires = (($3::date + 1)::timestamp at time zone 'Asia/Kolkata')
+     where user_id = $1 and slug = $2 and exists (select 1 from users where id = $1 and role <> 'admin') returning slug`,
+    [userId, slug, day],
+  );
+  return rows.length > 0;
+}
+
+/** Admin removes a request from the history (a plan it already granted stays; revoke that separately). */
+export async function adminDeleteRequest(id: string): Promise<boolean> {
+  if (usesRemoteBackend()) return callBackend("adminDeleteRequest", [id]);
+  if (!isUuid(id)) return false;
+  return (await query("delete from requests where id = $1 returning id", [id])).length > 0;
 }

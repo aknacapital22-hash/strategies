@@ -53,7 +53,8 @@ export const yearlyCost = (plan: PlanId, baskets = 1) => PLANS[plan].price * (12
 export const costPercent = (plan: PlanId, capital: number, baskets = 1) => (capital > 0 ? (yearlyCost(plan, baskets) / capital) * 100 : 0);
 export const perMonth = (plan: PlanId, baskets = 1) => Math.round((PLANS[plan].price * baskets) / PLANS[plan].months);
 
-export const dateIN = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+/** Admins' access has no end date (see lib/auth/session.ts), so it is never shown as a date in the year 9999. */
+export const dateIN = (iso: string) => iso.startsWith("9999") ? "no end date (admin)" : new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 
 // Each basket's minimum is worked out from its own stocks (see lib/minimum.ts) and no basket may go above this.
 export const MAX_MINIMUM_INVESTMENT = 200000;

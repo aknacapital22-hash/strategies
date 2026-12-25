@@ -1,7 +1,7 @@
 // The backend API (served by Render). Only the frontend server may call it, using the shared BACKEND_API_KEY.
 // It trusts that caller completely: the frontend checks who is signed in and who is an admin before calling.
 import crypto from "node:crypto";
-import { activatePlan, allRequests,allUsers, createRequest, decideRequest, demoEnabled, findByEmail, findById, getRequest, inbox, requestsFor, setRequestUtr, setSubscription } from "@/lib/auth/store";
+import { activatePlan, adminCreateUser, adminDeleteRequest, adminDeleteUser, adminSetExpiry, adminSetPassword, adminUpdateUser, allRequests,allUsers, createRequest, decideRequest, demoEnabled, findByEmail, findById, getRequest, inbox, requestsFor, setRequestUtr, setSubscription } from "@/lib/auth/store";
 import { completeReset, loginAttempt, loginSucceeded, resendSignupCode, startReset, startSignup, verifySignup } from "@/lib/auth/otp";
 import { usesRemoteBackend } from "@/lib/backend";
 
@@ -10,6 +10,7 @@ const OPERATIONS = new Map(
   Object.entries({
     activatePlan, allRequests, allUsers,createRequest, decideRequest, findByEmail, findById, getRequest, inbox, requestsFor,
     setRequestUtr, setSubscription,
+    adminCreateUser, adminDeleteRequest, adminDeleteUser, adminSetExpiry, adminSetPassword, adminUpdateUser,
     completeReset, loginAttempt, loginSucceeded, resendSignupCode, startReset, startSignup, verifySignup,
   }) as [string, (...args: unknown[]) => Promise<unknown>][],
 );

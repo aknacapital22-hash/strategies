@@ -13,18 +13,22 @@ const BASKETS = (strategies as { slug: string }[]).map((s) => s.slug);
 // Renamed from akna_session when the hint cookie arrived, so every signed-in person gets both on their next log-in.
 export const COOKIE = "akna_sid";
 const TTL = 60 * 60 * 24 * 7; // 7 days
+const ADMIN_UNTIL = "9999-12-31T00:00:00.000Z"; // "never ends" for admin access
 
 /** `subs` and `subExp` are what is open (All Access included). `paidBaskets` are the baskets with a plan of their own. */
 export type PublicUser = { id: string; name: string; email: string; subs: string[]; subExp: Record<string, string>; allAccessUntil?: string; paidBaskets: string[]; role: "admin" | "user"; phone: string };
 
 const mac = (body: string) => crypto.createHmac("sha256", authSecret()).update(body).digest("base64url");
 
-function makeToken(uid: string) {
-  const body = Buffer.from(JSON.stringify({ uid, exp: Math.floor(Date.now() / 1000) + TTL })).toString("base64url");
+/** Ties a session to the password it was made with, so changing the password signs out every other session. */
+const pwTag = (hash: string) => mac(`pw:${hash}`).slice(0, 16);
+
+function makeToken(uid: string, hash: string) {
+  const body = Buffer.from(JSON.stringify({ uid, pv: pwTag(hash), exp: Math.floor(Date.now() / 1000) + TTL })).toString("base64url");
   return `${body}.${mac(body)}`;
 }
 
-function readToken(t: string | undefined): string | null {
+function readToken(t: string | undefined): { uid: string; pv: string } | null {
   if (!t) return null;
   const [body, sig] = t.split(".");
   if (!body || !sig) return null;
@@ -32,8 +36,8 @@ function readToken(t: string | undefined): string | null {
   const b = Buffer.from(mac(body));
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
   try {
-    const { uid, exp } = JSON.parse(Buffer.from(body, "base64url").toString());
-    return typeof uid === "string" && exp > Date.now() / 1000 ? uid : null;
+    const { uid, pv, exp } = JSON.parse(Buffer.from(body, "base64url").toString());
+    return typeof uid === "string" && typeof pv === "string" && exp > Date.now() / 1000 ? { uid, pv } : null;
   } catch {
     return null;
   }
@@ -43,15 +47,21 @@ function readToken(t: string | undefined): string | null {
 export const getUser = cache(async (): Promise<PublicUser | null> => {
   const token = (await cookies()).get(COOKIE)?.value;
   await connection(); // the expiry check reads the clock, so this must run at request time, never in a prerender
-  const uid = readToken(token);
-  const u = uid ? await findById(uid) : null;
-  if (!u) return null;
+  const t = readToken(token);
+  const u = t ? await findById(t.uid) : null;
+  if (!u || t?.pv !== pwTag(u.hash)) return null; // the password changed since this session began
+  // Admins have every basket open for good. Nothing is stored for this: it is decided here, on every request.
+  if (u.role === "admin") {
+    const subExp = Object.fromEntries([...BASKETS, ALL_ACCESS].map((s) => [s, ADMIN_UNTIL]));
+    return { id: u.id, name: u.name, email: u.email, subs: [...BASKETS, ALL_ACCESS], subExp, allAccessUntil: ADMIN_UNTIL, paidBaskets: BASKETS, role: "admin", phone: u.phone ?? "" };
+  }
   const own = activeSubs(u);
-  return { id: u.id, name: u.name, email: u.email, ...withAllAccess(own, u.subExp ?? {}, BASKETS), paidBaskets: own.filter((s) => s !== ALL_ACCESS), role: u.role === "admin" ? "admin" : "user", phone: u.phone ?? "" };
+  return { id: u.id, name: u.name, email: u.email, ...withAllAccess(own, u.subExp ?? {}, BASKETS), paidBaskets: own.filter((s) => s !== ALL_ACCESS), role: "user", phone: u.phone ?? "" };
 });
 
 export async function startSession(uid: string) {
   const u = await findById(uid);
+  if (!u) throw new Error("startSession: no such user");
   const jar = await cookies();
   const options = {
     sameSite: "lax" as const,
@@ -59,7 +69,7 @@ export async function startSession(uid: string) {
     path: "/",
     maxAge: TTL,
   };
-  jar.set(COOKIE, makeToken(uid), { ...options, httpOnly: true });
+  jar.set(COOKIE, makeToken(uid, u.hash), { ...options, httpOnly: true });
   // What the header shows. The browser can read it, so showing it needs no server call. It grants nothing.
   jar.set(HINT_COOKIE, JSON.stringify([u?.name.split(" ")[0] ?? "", u?.role === "admin" ? 1 : 0, Date.now()]), options);
 }

@@ -189,8 +189,8 @@ export default function Rebalance({ basket, asOf, targets, minimum, minimumAmoun
                     </td>
                     <th scope="row" className="p-3 font-semibold">{l.symbol}{l.note && <span className="ml-2 text-xs font-normal text-pmuted">{l.note}</span>}</th>
                     <td className="p-3 text-right font-bold">{l.qty > 0 ? l.qty.toLocaleString(locale, { maximumFractionDigits: 2 }) : "-"}</td>
-                    <td className="p-3 text-right text-pmuted">{l.currentQty.toLocaleString("en-IN")}</td>
-                    <td className="p-3 text-right text-pmuted">{l.targetQty.toLocaleString("en-IN")}</td>
+                    <td className="p-3 text-right text-pmuted">{l.currentQty.toLocaleString(locale)}</td>
+                    <td className="p-3 text-right text-pmuted">{l.targetQty.toLocaleString(locale)}</td>
                     <td className="p-3 text-right text-pmuted">{l.price ? inr(l.price, 2) : "-"}</td>
                     <td className="p-3 text-right text-pmuted">{l.value ? inr(l.value) : "-"}</td>
                   </tr>
@@ -230,7 +230,7 @@ export default function Rebalance({ basket, asOf, targets, minimum, minimumAmoun
             </p>
           </details>}
           <p className="mt-4 max-w-3xl text-xs leading-relaxed text-pmuted">
-            Prices are the last close on {asOf}. Check live prices when you place orders, as quantities can shift. {usd ? "Brokerage, exchange fees and currency conversion charges are" : "Brokerage, STT, exchange charges and GST are"}
+            Prices are the last close on {asOf}. Check live prices when you place orders, as quantities can shift. {usd ? "Brokerage, exchange fees and currency conversion charges are" : "Brokerage, STT, exchange charges and GST are"}{" "}
             extra. A calculation to help you place your own orders, not a recommendation. Nothing is sent to your broker.
           </p>
         </div>

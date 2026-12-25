@@ -2,9 +2,9 @@
 import type { Metadata } from "next";
 import { SITE_NAME, abs } from "./site";
 
-export const HOME_TITLE = "15Stocks by AKNA Capital: Rules-Based Stock Baskets in India";
+export const HOME_TITLE = "15Stocks by AKNA Capital: Stock Baskets for India and US Stocks";
 export const HOME_DESCRIPTION =
-  "Rules-based stock baskets for Indian investors. See what to buy and sell, check past returns and risks, and place orders in your own demat account.";
+  "Rules-based stock baskets for investors in India, and US stock baskets for investors in any country. See what to buy and sell, check past returns and risks, and place orders in your own account.";
 
 type PageMeta = {
   title: string;

@@ -17,7 +17,7 @@ async function Account() {
   const { user, requests: reqs, pending: waiting } = await getViewer();
   if (!user) redirect("/login?next=/account");
   // everything on sale, plus a basket this person has (or had a request for) that is no longer sold
-  const list = strategies.filter((s) => isOnSale(s.slug)).sort((a, b) => b.cagr - a.cagr);
+  const list = strategies.filter((s) => isOnSale(s.slug) || user.subs.includes(s.slug) || waiting.some((r) => r.slug === s.slug)).sort((a, b) => b.cagr - a.cagr);
   const mine = list.filter((s) => user.subs.includes(s.slug));
   const pending = new Map(waiting.map((r) => [r.slug, r]));
   const rejected = new Map(reqs.filter((r) => r.status === "rejected").reverse().map((r) => [r.slug, r]));

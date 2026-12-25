@@ -8,7 +8,6 @@ import { query } from "./db";
 import { engine } from "./engine";
 import { deliverMail, sendMail } from "./mail";
 import { noticeEmail } from "./noticeEmail";
-import { isOnSale } from "./offer";
 import { CONTACT_EMAIL } from "./payment";
 import { RESEARCH_PATH } from "./research";
 import { SITE_URL } from "./site";
@@ -94,7 +93,8 @@ export async function alertAdmins(runUrl: string): Promise<{ alerted: number }> 
 }
 
 export async function sendRebalanceNotices(): Promise<{ sent: number; failed: number; unconfirmed: number; remaining: number; limitReached: boolean }> {
-  const recent = dueSignals().filter((d) => isOnSale(d.slug));
+  // Retired baskets included: people with a plan keep getting their update emails until it ends.
+  const recent = dueSignals();
   const summary = { sent: 0, failed: 0, unconfirmed: 0, remaining: 0, limitReached: false };
   if (!recent.length) return summary;
   const due = await stillOpen(recent);

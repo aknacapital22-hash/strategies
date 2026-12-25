@@ -7,7 +7,7 @@ import { allRequests, allUsers } from "@/lib/auth/store";
 import { strategies } from "@/lib/strategies";
 import { PLANS, dateIN, inr } from "@/lib/pricing";
 import { shortId } from "@/lib/payment";
-import { activateSubscription, approveRequest, rejectRequest, revokeSubscription } from "./actions";
+import { activateSubscription, approveRequest, changeExpiry, createClient, deleteClient, deleteRequest, rejectRequest, revokeSubscription, updateClient } from "./actions";
 import ActivatePlanForm from "@/components/ActivatePlanForm";
 import ConfirmButton from "@/components/ConfirmButton";
 
@@ -17,6 +17,15 @@ type SP = { tab?: string; status?: string; q?: string; result?: string; user?: s
 const problems: Record<string, string> = {
   active: "That basket is already active for this user. Nothing was changed.",
   used: "That transaction ID is already attached to another request. Nothing was changed.",
+  "client-added": "Client added. They can log in with the password you set.",
+  "client-saved": "Client saved.",
+  "client-deleted": "Client deleted, with their plans and requests.",
+  "client-invalid": "Check the name (2 to 60 characters), email, and a 10-digit mobile number (optional). A new password needs 8+ characters with a letter and a number. Nothing was changed.",
+  "client-email": "That email already belongs to another account. Nothing was changed.",
+  "client-phone": "That mobile number already belongs to another account. Nothing was changed.",
+  "client-password": "Details saved, but the new password was not set: use 8+ characters with a letter and a number.",
+  "expiry-saved": "End date updated.",
+  "expiry-invalid": "Pick a valid date. Nothing was changed.",
   invalid: "Check the basket, plan, amount (whole rupees) and transaction ID (6 to 30 letters or digits). Nothing was changed.",
 };
 const names: Record<string, string> = Object.fromEntries(strategies.map((s) => [s.slug, s.name]));
@@ -30,6 +39,29 @@ function Tab({ href, active, children }: { href: string; active: boolean; childr
     <Link href={href} aria-current={active ? "page" : undefined} className={`rounded-full px-4 py-2 text-sm font-medium ${active ? "bg-ptext text-page" : "bg-page3 text-pmuted hover:text-ptext"}`}>
       {children}
     </Link>
+  );
+}
+
+const inputCls = "w-full rounded-lg border border-pline bg-page px-2 py-1.5 text-sm text-ptext";
+
+/** Edit or delete one client. Leave the password empty to keep the current one. */
+function ClientEditor({ u, tab, q }: { u: { id: string; name: string; email: string; phone: string }; tab: string; q: string }) {
+  return (
+    <details className="mt-2 text-xs">
+      <summary className="cursor-pointer font-medium text-aink">Edit / delete</summary>
+      <form action={updateClient} className="mt-2 grid max-w-xs gap-2">
+        <input type="hidden" name="userId" value={u.id} /><input type="hidden" name="tab" value={tab} /><input type="hidden" name="q" value={q} />
+        <label>Name<input name="name" defaultValue={u.name} required minLength={2} maxLength={60} className={inputCls} /></label>
+        <label>Email<input name="email" type="email" defaultValue={u.email} required className={inputCls} /></label>
+        <label>Mobile<input name="phone" defaultValue={u.phone} inputMode="tel" className={inputCls} /></label>
+        <label>New password (optional)<input name="password" type="password" autoComplete="new-password" className={inputCls} /></label>
+        <button className="btn btn-primary !min-h-0 !py-1.5 text-xs">Save client</button>
+      </form>
+      <form action={deleteClient} className="mt-2">
+        <input type="hidden" name="userId" value={u.id} /><input type="hidden" name="tab" value={tab} /><input type="hidden" name="q" value={q} />
+        <ConfirmButton message={`Delete ${u.name} for good, with all their plans and requests?`} className="chip !py-0.5 text-xs down">Delete client</ConfirmButton>
+      </form>
+    </details>
   );
 }
 
@@ -51,18 +83,22 @@ async function Panel({ searchParams }: { searchParams: Promise<SP> }) {
   const revenue = reqs.filter((r) => r.status === "approved").reduce((a, r) => a + r.amount, 0);
   // A mobile number is only searched when the query looks like one (with or without +91, spaces or dashes).
   const digits = /^[+\d\s-]+$/.test(q) ? q.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "") : "";
-  const match = (u?: { name: string; email: string; phone?: string }) => !q || (!!u && (u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q) || (digits !== "" && (u.phone ?? "").includes(digits))));
+  const basketHit = (slugs: string[]) => slugs.some((s) => s.includes(q) || (names[s] ?? "").toLowerCase().includes(q));
+  const match = (u?: { name: string; email: string; phone?: string; subs?: { slug: string }[]; expired?: string[] }) =>
+    !q || (!!u && (u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q) || (digits !== "" && (u.phone ?? "").includes(digits)) || basketHit([...(u.subs ?? []).map((x) => x.slug), ...(u.expired ?? [])])));
   const options = strategies.filter((s) => isOnSale(s.slug)).map((s) => ({ slug: s.slug, name: s.name })).sort((a, b) => a.name.localeCompare(b.name));
   // The success message is read back from the stored plan, so a hand-typed address cannot claim an activation.
   const done = sp.result === "ok" ? byId.get(sp.user ?? "") : undefined;
   const doneSub = done?.subs.find((s) => s.slug === sp.basket);
   const problem = Object.hasOwn(problems, sp.result ?? "") ? problems[sp.result as string] : "";
   const subscriberHits = q ? subscribers.filter(match).length : 0;
+  const otherHits = q ? others.filter(match).length : 0;
 
   const link = (t: string, extra = "") => `/admin?tab=${t}${extra}${q ? `&q=${encodeURIComponent(q)}` : ""}`;
 
   const inScope = (r: { status: string }) => status === "all" || r.status === "pending";
-  const shownReqs = reqs.filter((r) => inScope(r) && (match(byId.get(r.userId)) || (q !== "" && ((r.utr ?? "").toLowerCase().includes(q) || shortId(r.id).toLowerCase() === q))));
+  const shownReqs = reqs.filter((r) => inScope(r) && (match(byId.get(r.userId)) || (q !== "" && ((r.utr ?? "").toLowerCase().includes(q) || shortId(r.id).toLowerCase() === q || basketHit([r.slug]) || r.status === q || PLANS[r.plan].name.toLowerCase().includes(q) || String(r.amount) === q || (r.note ?? "").toLowerCase().includes(q)))));
+  const requestHits = q ? reqs.filter((r) => match(byId.get(r.userId)) || (r.utr ?? "").toLowerCase().includes(q) || shortId(r.id).toLowerCase() === q || basketHit([r.slug]) || r.status === q || PLANS[r.plan].name.toLowerCase().includes(q) || String(r.amount) === q || (r.note ?? "").toLowerCase().includes(q)).length : 0;
 
   const stats: [string, string, string][] = [
     ["Pending requests", String(pendingN), "pending"],
@@ -88,25 +124,25 @@ async function Panel({ searchParams }: { searchParams: Promise<SP> }) {
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
         <nav aria-label="Admin sections" className="flex flex-wrap gap-2">
-          <Tab href={link("requests")} active={tab === "requests"}>Requests{pendingN > 0 ? ` (${pendingN})` : ""}</Tab>
-          <Tab href={link("subscribers")} active={tab === "subscribers"}>Subscribers ({subscribers.length})</Tab>
-          <Tab href={link("others")} active={tab === "others"}>Non-subscribers ({others.length})</Tab>
+          <Tab href={link("requests")} active={tab === "requests"}>Requests{q ? ` (${requestHits} found)` : pendingN > 0 ? ` (${pendingN})` : ""}</Tab>
+          <Tab href={link("subscribers")} active={tab === "subscribers"}>Subscribers ({q ? `${subscriberHits} found` : subscribers.length})</Tab>
+          <Tab href={link("others")} active={tab === "others"}>Non-subscribers ({q ? `${otherHits} found` : others.length})</Tab>
         </nav>
         <form action="/admin" className="flex w-full gap-2 sm:w-auto" role="search">
           <input type="hidden" name="tab" value={tab} />
           {tab === "requests" && <input type="hidden" name="status" value={status} />}
-          <label htmlFor="adm-q" className="sr-only">Search by name, email, mobile number, request ID or transaction ID</label>
-          <input id="adm-q" name="q" defaultValue={q} placeholder="Name, email, mobile…" className="w-full min-w-0 rounded-full sm:w-56 border border-pline bg-page2 px-4 py-2 text-sm outline-none focus:border-[var(--accent-ink)]" />
+          <label htmlFor="adm-q" className="sr-only">Search by name, email, mobile number, basket, plan, status, amount, request ID or transaction ID</label>
+          <input id="adm-q" name="q" defaultValue={q} placeholder="Name, email, mobile, basket, txn ID…" className="w-full min-w-0 rounded-full sm:w-56 border border-pline bg-page2 px-4 py-2 text-sm outline-none focus:border-[var(--accent-ink)]" />
           <button className="btn btn-ghost !min-h-0 !py-2">Search</button>
         </form>
       </div>
 
-      {tab !== "requests" && (done && doneSub || problem) && (
+      {(done && doneSub || problem || (sp.result ?? "").startsWith("client-") || (sp.result ?? "").startsWith("expiry-")) && (
         <div className="mt-6">
-          {done && doneSub && (
+          {tab !== "requests" && done && doneSub && (
             <p role="status" className="card mb-3 p-4 text-sm"><span className="up font-semibold">▲ Plan activated.</span> {done.name} has {names[doneSub.slug] ?? doneSub.slug} until {dateIN(doneSub.expires)}. {tab === "others" && <Link href={`/admin?tab=subscribers&q=${encodeURIComponent(done.email)}`} className="font-medium text-aink hover:underline">View in Subscribers →</Link>}</p>
           )}
-          {problem && <p role="alert" className="card down mb-3 p-4 text-sm font-medium">{problem}</p>}
+          {problem && <p role={/saved|added|deleted/.test(sp.result ?? "") ? "status" : "alert"} className={`card mb-3 p-4 text-sm font-medium ${/saved|added|deleted/.test(sp.result ?? "") && sp.result !== "client-password" ? "up" : "down"}`}>{problem}</p>}
         </div>
       )}
 
@@ -154,6 +190,10 @@ async function Panel({ searchParams }: { searchParams: Promise<SP> }) {
                             </form>
                           </div>
                         ) : <span className="text-xs text-pmuted">Decided</span>}
+                        <form action={deleteRequest} className="mt-2">
+                          <input type="hidden" name="id" value={r.id} />
+                          <ConfirmButton message={`Delete request ${shortId(r.id)} from the history? A plan it already granted stays active.`} className="chip !py-0.5 text-xs">Delete</ConfirmButton>
+                        </form>
                       </td>
                     </tr>
                   );
@@ -175,7 +215,7 @@ async function Panel({ searchParams }: { searchParams: Promise<SP> }) {
                 {subscribers.filter(match).length === 0 && <tr><td colSpan={3} className="p-6 text-center text-pmuted">No subscribers match.</td></tr>}
                 {subscribers.filter(match).map((u) => (
                   <tr key={u.id} className="border-b border-pline last:border-0" data-user={u.email}>
-                    <td className={td}><span className="font-medium">{u.name}</span><br /><span className="text-xs text-pmuted">{u.email}</span>{u.phone && <><br /><span className="text-xs text-pmuted">{u.phone}</span></>}</td>
+                    <td className={td}><span className="font-medium">{u.name}</span><br /><span className="text-xs text-pmuted">{u.email}</span>{u.phone && <><br /><span className="text-xs text-pmuted">{u.phone}</span></>}<ClientEditor u={u} tab="subscribers" q={q} /></td>
                     <td className={`${td} whitespace-nowrap text-pmuted`}>{dateIN(u.created)}</td>
                     <td className={td}>
                       <ul className="space-y-2">
@@ -183,6 +223,12 @@ async function Panel({ searchParams }: { searchParams: Promise<SP> }) {
                           <li key={sb.slug} className="flex flex-wrap items-center gap-2" data-sub={sb.slug}>
                             <span className="font-medium">{names[sb.slug] ?? sb.slug}</span>
                             <span className="text-xs text-pmuted">until {dateIN(sb.expires)}</span>
+                            <form action={changeExpiry} className="flex items-center gap-1">
+                              <input type="hidden" name="userId" value={u.id} /><input type="hidden" name="slug" value={sb.slug} /><input type="hidden" name="q" value={q} />
+                              <label className="sr-only" htmlFor={`exp-${u.id}-${sb.slug}`}>New end date</label>
+                              <input id={`exp-${u.id}-${sb.slug}`} name="day" type="date" required defaultValue={new Date(Date.parse(sb.expires) + 19800000 - 1).toISOString().slice(0, 10)} className="rounded-lg border border-pline bg-page px-1 py-0.5 text-xs" />
+                              <button className="chip !py-0.5 text-xs">Set end date</button>
+                            </form>
                             <form action={revokeSubscription}>
                               <input type="hidden" name="userId" value={u.id} /><input type="hidden" name="slug" value={sb.slug} />
                               <ConfirmButton message={`Revoke ${u.name}'s ${names[sb.slug] ?? sb.slug} subscription?`} className="chip !py-0.5 text-xs">Revoke</ConfirmButton>
@@ -225,6 +271,17 @@ async function Panel({ searchParams }: { searchParams: Promise<SP> }) {
             {q && <> Showing results for “{q}”. <Link href="/admin?tab=others" className="font-medium text-aink hover:underline">Clear search</Link>.</>}
             {subscriberHits > 0 && <> Also matching: <Link href={link("subscribers")} className="font-medium text-aink hover:underline">{subscriberHits} subscriber{subscriberHits === 1 ? "" : "s"} →</Link></>}
           </p>
+          <details className="card mb-3 p-4 text-sm">
+            <summary className="cursor-pointer font-medium text-aink">+ Add client</summary>
+            <form action={createClient} className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              <input type="hidden" name="q" value="" />
+              <label>Name<input name="name" required minLength={2} maxLength={60} className={inputCls} /></label>
+              <label>Email<input name="email" type="email" required className={inputCls} /></label>
+              <label>Mobile (optional)<input name="phone" inputMode="tel" className={inputCls} /></label>
+              <label>Password<input name="password" type="password" required autoComplete="new-password" className={inputCls} /></label>
+              <button className="btn btn-primary !min-h-0 !py-1.5 text-xs sm:col-span-2 lg:col-span-4 sm:w-fit">Add client</button>
+            </form>
+          </details>
           <div className="card overflow-x-auto">
             <table className="num w-full min-w-[920px] text-sm">
               <caption className="sr-only">Users without an active subscription</caption>
@@ -233,7 +290,7 @@ async function Panel({ searchParams }: { searchParams: Promise<SP> }) {
                 {others.filter(match).length === 0 && <tr><td colSpan={5} className="p-6 text-center text-pmuted">No non-subscribers match.</td></tr>}
                 {others.filter(match).map((u) => (
                   <tr key={u.id} className="border-b border-pline last:border-0" data-user={u.email}>
-                    <td className={td}><span className="font-medium">{u.name}</span><br /><span className="text-xs text-pmuted">{u.email}</span>{u.phone && <><br /><span className="text-xs text-pmuted">{u.phone}</span></>}</td>
+                    <td className={td}><span className="font-medium">{u.name}</span><br /><span className="text-xs text-pmuted">{u.email}</span>{u.phone && <><br /><span className="text-xs text-pmuted">{u.phone}</span></>}<ClientEditor u={u} tab="others" q={q} /></td>
                     <td className={`${td} whitespace-nowrap text-pmuted`}>{dateIN(u.created)}</td>
                     <td className={`${td} text-pmuted`}>{u.expired.length ? u.expired.map((s) => names[s] ?? s).join(", ") + " (expired)" : "-"}</td>
                     <td className={td}>{reqs.filter((r) => r.userId === u.id && r.status === "pending").length || "-"}</td>

@@ -3,7 +3,7 @@
 // Public information only: never add holdings, sectors or rebalance changes here, as subscribers pay for those.
 import { DATA_AS_OF, forSale, strategies, pct } from "./strategies";
 import { SELECTION_NOTE } from "./offer";
-import { sorted } from "./blog";
+import { HUBS, HUB_KEYS, hubOf, hubPath, inHub, sorted } from "./blog";
 import { paths, topics } from "./learn";
 import { HOME_FAQS, PRICING_FAQS } from "./faqs";
 import { PRICE_LINE, RETURNS_NOTE } from "./pricing";
@@ -55,9 +55,11 @@ ${[
 
 ${list().map((s) => link(s.name, `/strategies/${s.slug}`, `${aboutBasket(s.slug)} Risk: ${riskWord(s.risk).toLowerCase()}. ${s.net ? `Biggest fall in the back test: ${pct(s.maxDd)}.` : "Past results are not shown yet."}`)).join("\n")}
 
-## Articles
+## Guides
 
-${sorted().map((p) => link(p.title, `/blog/${p.slug}`, p.description)).join("\n")}
+Each guide has a plain Markdown version (the links below). The normal web page is at ${abs("/blog")}/<guide name>. Topic pages: ${HUB_KEYS.map((h) => `[${HUBS[h].name}](${abs(hubPath(h))})`).join(", ")}.
+
+${HUB_KEYS.map((h) => `### ${HUBS[h].name}\n\n${HUBS[h].intro}\n\n${inHub(h).map((p) => `- [${p.title}](${abs(`/blog/${p.slug}/md`)}): ${p.description}`).join("\n")}`).join("\n\n")}
 
 ## Optional
 
@@ -114,7 +116,7 @@ ${[...paths.map((p) => lesson(p.title, p.blurb, p.stops)), ...topics.map((t) => 
 
 ## Articles
 
-${sorted().map((p) => `### ${p.title}\n\nPage: ${abs(`/blog/${p.slug}`)} (published ${p.date})\n\n${p.intro}\n\n${p.sections.map((s) => `#### ${s.h}\n\n${s.p.join("\n\n")}`).join("\n\n")}`).join("\n\n")}
+${sorted().map((p) => `### ${p.title}\n\nPage: ${abs(`/blog/${p.slug}`)} (published ${p.date}${p.updated ? `, updated ${p.updated}` : ""}). Topic: ${HUBS[hubOf(p)].name}.\n\n${p.takeaways?.length ? `In short:\n${p.takeaways.map((t) => `- ${t}`).join("\n")}\n\n` : ""}${p.intro}\n\n${p.sections.map((s) => `#### ${s.h}\n\n${s.p.join("\n\n")}`).join("\n\n")}${p.faq?.length ? `\n\n#### Questions people ask\n\n${p.faq.map(([q, a]) => `**${q}** ${a}`).join("\n\n")}` : ""}`).join("\n\n")}
 `;
 
 /** Served as plain text. Kept out of Google's results so it never competes with the real pages. */

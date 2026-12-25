@@ -127,6 +127,24 @@ def problems_with(history, today):
     return bad
 
 
+def extend_history(saved, fresh):
+    """The saved history, plus only what the source records after the saved history's newest change.
+
+    The source is rebuilt by its author now and then, and each rebuild can move the start date of a company that has
+    been in an index for years. Taking its copy whole would change who was eligible on past dates, and so which stocks
+    past rebalances picked: the back test of a published basket would shift under it. So the past stays as saved."""
+    cutoff = pd.Timestamp(as_of(saved, date.today()))
+    out = saved.copy()
+    for i, row in out[out.valid_to.isna()].iterrows():  # a company the source now says has left, after the cutoff
+        left = fresh[(fresh.index_name == row.index_name) & (fresh.symbol == row.symbol) & (fresh.valid_to > cutoff)].valid_to
+        if len(left) and not (fresh[(fresh.index_name == row.index_name) & (fresh.symbol == row.symbol)].valid_to.isna()).any():
+            out.loc[i, "valid_to"] = left.max()
+    have = set(zip(out.index_name, out.symbol, out.valid_from))
+    new = fresh[fresh.valid_from > cutoff]
+    new = new[[k not in have for k in zip(new.index_name, new.symbol, new.valid_from)]]
+    return pd.concat([out, new]).sort_values(["index_name", "symbol", "valid_from"]).reset_index(drop=True)
+
+
 def warn(message):
     print(f"::warning title=Index lists::{message}" if os.environ.get("GITHUB_ACTIONS") else f"WARNING: {message}")
 
@@ -150,6 +168,8 @@ def update(today=None, text=None):
         warn(f"The newest change in the source is from {newest}. Check the lists on niftyindices.com.")
     keep = fresh[fresh.index_name.isin(INDEXES) & (fresh.valid_to.isna() | (fresh.valid_to >= KEEP_FROM))]
     keep = keep[~keep.symbol.str.startswith("DUMMY")].sort_values(["index_name", "symbol", "valid_from"])
+    if os.path.exists(HISTORY):
+        keep = extend_history(read_history(), keep)
     os.makedirs(os.path.dirname(HISTORY), exist_ok=True)
     keep[["index_name", "symbol", "valid_from", "valid_to"]].to_csv(HISTORY, index=False, date_format="%Y-%m-%d", lineterminator="\n")
     saved = state()

@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { strategies } from "@/lib/strategies";
-import { isOnSale } from "@/lib/offer";
 import { getViewer } from "@/lib/auth/basket";
 import { basketState, payHref } from "@/lib/subscription";
 import { dateIN } from "@/lib/pricing";
@@ -28,7 +27,8 @@ async function Baskets() {
     );
   }
 
-  const mine = strategies.filter((s) => isOnSale(s.slug) && user.subs.includes(s.slug)).sort((a, b) => b.cagr - a.cagr);
+  // retired baskets included: a plan keeps its list until it ends
+  const mine = strategies.filter((s) => user.subs.includes(s.slug)).sort((a, b) => b.cagr - a.cagr);
   // A request still waiting is not a subscription yet, so it is not listed: just a way to follow it up.
   const waiting = pending.filter((r) => !user.subs.includes(r.slug));
   const nameOf = (slug: string) => strategies.find((s) => s.slug === slug)?.name ?? slug;

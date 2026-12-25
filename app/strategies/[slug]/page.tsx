@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DATA_AS_OF, forSale, strategies, pct } from "@/lib/strategies";
 import { SELECTION_NOTE, isOnSale } from "@/lib/offer";
-import { NOT_SHOWN, PAST_LISTS_NOTE, PAST_NOTE, RULES_NOTE, aboutBasket, duration, howOften, kindWord, baseLabel, money, riskWord } from "@/lib/plain";
+import { NOT_SHOWN, PAST_LISTS_NOTE, RULES_NOTE, aboutBasket, duration, howOften, kindWord, baseLabel, money, riskWord } from "@/lib/plain";
 import OpenOnJump from "@/components/OpenOnJump";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbs, faqPage, graph, isoDate, pageMeta, webPage } from "@/lib/seo";
@@ -11,7 +11,7 @@ import Words from "@/components/Words";
 import SectionNav from "@/components/SectionNav";
 import { BannerView, BarView, HeroView } from "@/components/BasketCta";
 import { BasketProvider, BasketSlot } from "@/components/BasketSlots";
-import { NOTIFY_LINE, dateIN } from "@/lib/pricing";
+import { NOTIFY_LINE } from "@/lib/pricing";
 import { engine, scheduleFor } from "@/lib/engine";
 import Curve from "@/components/Curve";
 import NextRebalance from "@/components/NextRebalance";
@@ -22,8 +22,9 @@ import { US_BASKETS, US_PATH, isUsBasket, usFaqs } from "@/lib/usBasket";
 import { bySlug } from "@/lib/blog";
 import type { ReactNode } from "react";
 
+// Retired baskets keep a page (not indexed, not in the sitemap): people with a plan still follow their list there.
 export function generateStaticParams() {
-  return forSale.map((s) => ({ slug: s.slug }));
+  return strategies.map((s) => ({ slug: s.slug }));
 }
 
 /** Search title, description and address for one basket. */
@@ -43,8 +44,9 @@ function seoFor(s: (typeof strategies)[number]) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const s = strategies.find((x) => x.slug === slug);
-  if (!s || !isOnSale(s.slug)) return { title: "Basket not found", robots: { index: false } };
-  return pageMeta({ ...seoFor(s), ownImage: true });
+  if (!s) return { title: "Basket not found", robots: { index: false } };
+  const meta = pageMeta({ ...seoFor(s), ownImage: true });
+  return isOnSale(s.slug) ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
 /** The page is built once, for visitors. A signed-in person's buttons and holdings are fetched by BasketProvider. */
@@ -93,7 +95,7 @@ export default function StrategyPage({ params }: { params: Promise<{ slug: strin
 async function StrategyContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const s = strategies.find((x) => x.slug === slug);
-  if (!s || !isOnSale(s.slug)) notFound();
+  if (!s) notFound();
   const sched = scheduleFor(s.slug); // dates only, no stock names
 
   const years = [...new Set(s.monthly.map((m) => m.y))];

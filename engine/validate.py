@@ -11,6 +11,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IST = timezone(timedelta(hours=5, minutes=30))
+FUNDS = ("LIQUIDCASE", "GOLDBEES", "SHV", "GLD")  # the funds a basket holds besides its stocks (India and US)
 KEY_SERIES = ["^NSEI", "^CRSLDX", "GOLDBEES.NS", "LIQUIDCASE.NS"]
 MIN_COVERAGE = 0.97  # share of all tickers that must have a price on the latest day
 # A rebalance replacing more of a basket than this is looked at by a person first. Real rebalances have replaced up to
@@ -69,7 +70,7 @@ def check_results(old, new, allow_large_swap=False):
             problems.append(f"{slug}: weights add up to {total:.1f}")
         if any(not p["price"] or p["price"] <= 0 for p in rows):
             problems.append(f"{slug}: a holding has no price")
-        stocks = [p for p in rows if p["symbol"] not in ("LIQUIDCASE", "GOLDBEES")]
+        stocks = [p for p in rows if p["symbol"] not in FUNDS]
         if len(stocks) != b["config"]["holdings"] and not (b["config"]["sleeves"] is None and len(stocks) <= b["config"]["holdings"]):
             problems.append(f"{slug}: {len(stocks)} stocks, expected {b['config']['holdings']}")
 
@@ -83,7 +84,7 @@ def check_results(old, new, allow_large_swap=False):
             gap = (datetime.fromisoformat(now_) - datetime.fromisoformat(was)).days
             if gap > max(b["schedule"]["everyWeeks"] * 7, MAX_MISSED_DAYS):  # a short gap is caught up automatically
                 problems.append(f"{slug}: nothing was published between {was} and {now_}")
-            old_stocks = {s for s in names(a) if s not in ("LIQUIDCASE", "GOLDBEES")}
+            old_stocks = {s for s in names(a) if s not in FUNDS}
             if len(old_stocks) >= 10 and b["config"]["sleeves"] is not None and not allow_large_swap:
                 swapped = len(old_stocks - names(b)) / len(old_stocks)
                 if swapped > MAX_SWAPPED:
